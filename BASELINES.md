@@ -8,6 +8,17 @@ python run.py train --model conv_baseline --epochs 1 --run baseline-check
 python run.py status --run baseline-check
 ```
 
+## 可离线阅读的 MMMamba
+
+MMMamba 的官方扫描与融合实现已放在 [本地源码](references/mmmamba/mmmamba.py)，出处和比较口径见 [参考说明](references/mmmamba/README.md)。它是可选阅读材料，当前未接入 `run.py`，也未用本地 NewPan 复测。
+
+| 模型 | 论文 WV2 PSNR | 论文 Params | 论文 FLOPs | 本地总 Params |
+|---|---:|---:|---:|---:|
+| MMMamba | 42.3120 dB | 0.2453 M | 5.0616 G | 330,460 |
+| Pan-Mamba | 42.2354 dB | 0.1827 M | 3.0088 G | 478,444 |
+
+论文表 1 报告 WV2 PSNR，表 5 报告 Params 和 FLOPs。本地总 Params 统计全部登记的 `nn.Parameter`，论文报告与本地全量参数计数给出的模型排序相反，差异来源尚未确认。MMMamba 的本地 FLOPs 暂无统一口径的本地估算。[论文表 1](https://ojs.aaai.org/index.php/AAAI/article/download/38933/42895#page=6) · [论文表 5](https://ojs.aaai.org/index.php/AAAI/article/download/38933/42895#page=7)
+
 ## 完整 WV2 test128 的 NewPan 分数
 
 全部分数都经过同一条 80 张 TIFF 评分流程。成熟权重行注明 checkpoint 的轮次。统一短训行使用从头训练 1 epoch、760 对样本、190 步、seed 123、batch 4、AdamW、学习率 0.0004、L1、关闭增强。这些分数供检查流程和估计训练起点，成型架构的比较应采用匹配的训练预算。
@@ -34,4 +45,4 @@ GFLOPs 按 FP32、batch 1、32×32 四波段低分 MS、128×128 四波段 bicub
 - `pan_mamba` 使用官方发布的 WV2 权重。保留本地复现版按输入高宽动态整理 token 的兼容改动。该模型需要环境已安装的定制 Mamba CUDA 扩展。[Pan-Mamba 源码](https://github.com/alexhe101/Pan-Mamba/tree/ec1b9ead9a02b482851be98b7783111880bdd176)
 - `fame_net` 使用作者仓库 modern 的 paper 配置与稀疏 expert routing。短训采用统一 L1 配方，论文配方另有掩码和专家均衡损失。[FAME-Net 源码](https://github.com/alexhe101/FAME-Net/tree/3687bac5fc87567418c1f642495980e759d70b29/modern)
 - `faformer` 使用作者配置的 16 通道核心、自注意力和交叉注意力，适配现有 [0,1] 输入和同设备 Haar。`faformer_small` 保留拓扑，把每头维度从 16 缩至 8。[FAFormer 源码](https://github.com/Xidian-AIGroup190726/FAFormer/tree/188f1b4cda5400f2b61c3866043aeb7a2f58fd6b)
-- 其余已核对的可选文献包括随机打乱 token 的 Shuffle-Mamba、高频特征增强与对齐的 HFEAN，以及跨模态状态空间的 MMMamba。Shuffle-Mamba 发布推理默认对多个随机扫描结果平均。下列链接为阅读入口，统一入口的实测范围见上表。[Shuffle-Mamba](https://github.com/caoke-963/Shuffle-Mamba/tree/bbf9331ad80c2057c4d81bafe50fdff95cc6f33b) · [HFEAN](https://github.com/Gracewangyy/HFEAN/tree/fe3e487471f717e88ff063a8f02d1b89c8f10ba8) · [MMMamba](https://github.com/Gracewangyy/MMMamba/tree/74c09612903075e7da803719a16fb4a89a7fed98)
+- 其余已核对的可选文献包括随机打乱 token 的 Shuffle-Mamba和高频特征增强与对齐的 HFEAN。Shuffle-Mamba 发布推理默认对多个随机扫描结果平均。下列链接为阅读入口，统一入口的实测范围见上表。[Shuffle-Mamba](https://github.com/caoke-963/Shuffle-Mamba/tree/bbf9331ad80c2057c4d81bafe50fdff95cc6f33b) · [HFEAN](https://github.com/Gracewangyy/HFEAN/tree/fe3e487471f717e88ff063a8f02d1b89c8f10ba8)
