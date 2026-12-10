@@ -3,7 +3,7 @@
 这些模型共用 `run.py` 的训练和 NewPan 评测入口。运行名用于保存该轮的源码、日志、配置、权重和分数。
 
 ```bash
-python profile_models.py conv_baseline pan_mamba faformer_small fame_net
+python profile_models.py conv_baseline plain_conv_u pan_mamba faformer_small fame_net
 python run.py train --model conv_baseline --epochs 1 --run baseline-check
 python run.py status --run baseline-check
 ```
@@ -21,14 +21,15 @@ MMMamba 的官方扫描与融合实现已放在 [本地源码](references/mmmamb
 
 ## 完整 WV2 test128 的 NewPan 分数
 
-全部分数都经过同一条 80 张 TIFF 评分流程。成熟权重行注明 checkpoint 的轮次。统一短训行使用从头训练 1 epoch、760 对样本、190 步、seed 123、batch 4、AdamW、学习率 0.0004、L1、关闭增强。这些分数供检查流程和估计训练起点，成型架构的比较应采用匹配的训练预算。
+全部分数都经过同一条 80 张 TIFF 评分流程。成熟权重行注明 checkpoint 的轮次。统一短训行使用从头训练 1 epoch、760 对样本、190 步、seed 123、batch 4、AdamW、学习率 0.0004、L1、关闭增强。短训分数供检查流程和估计训练起点，成型架构的比较应采用匹配的训练预算。
 
 | 模型 | 核心结构 | 总 Params | GFLOPs | 权重 | PSNR ↑ | SSIM ↑ | SAM rad ↓ | ERGAS ↓ | SCC ↑ | Q ↑ |
 |---|---|---:|---:|---|---:|---:|---:|---:|---:|---:|
 | `conv_baseline` | 双路卷积与残差融合 | 652,044 | 20.318 | 历史 300 ep | 42.4607 | 0.9741 | 0.0205 | 0.8716 | 0.9787 | 0.7909 |
 | `panmamba_wavelet_injection` | 五尺度 U 形卷积与 Haar 条件注入 | 15,214,291 | 58.605 | 短训 1 ep | 34.5731 | 0.9246 | 0.0462 | 2.4065 | 0.8558 | 0.6417 |
 | `waveu_baseline` | 四尺度 Haar 细节与多尺度条件融合 | 968,564 | 18.907 | 短训 1 ep | 35.5693 | 0.9339 | 0.0423 | 2.1352 | 0.8527 | 0.6648 |
-| `full_u` | 五尺度 U 形空间和小波条件融合 | 1,387,306 | 27.443 | 历史 300 ep | 42.6906 | 0.9751 | 0.0201 | 0.8505 | 0.9794 | 0.7912 |
+| `plain_conv_u` | 五尺度 U 形残差卷积 | 1,038,260 | 23.926 | 固定 200 ep | 42.4074 | 0.9736 | 0.0207 | 0.8753 | 0.9783 | 0.7885 |
+| `plain_conv_u` | 五尺度 U 形残差卷积 | 1,038,260 | 23.926 | 固定 300 ep | 42.5313 | 0.9744 | 0.0204 | 0.8648 | 0.9790 | 0.7928 |
 | `pan_mamba` | Mamba 状态空间、token 交换与跨模态扫描 | 478,444 | 17.843 | 发布 135 ep | 42.2354 | 0.9729 | 0.0212 | 0.8975 | 0.9775 | 0.7862 |
 | `faformer` | Haar 频段分解与 Swin 自/交叉注意力 | 2,337,468 | 19.570 | 短训 1 ep | 16.2748 | 0.0729 | 0.5758 | 17.2769 | 0.0296 | 0.0007 |
 | `faformer_small` | FAFormer 的每头宽度减半版 | 835,260 | 6.924 | 短训 1 ep | 12.6772 | 0.0471 | 0.8533 | 31.7900 | 0.0062 | 0.0002 |
@@ -41,7 +42,8 @@ GFLOPs 按 FP32、batch 1、32×32 四波段低分 MS、128×128 四波段 bicub
 ## 代码来源与适配
 
 - `conv_baseline`、`panmamba_wavelet_injection` 和 `waveu_baseline` 来自课题组交付。原版小波注入保留五尺度原始宽度，移除固定设备编号，改用同设备 Haar 并保持子带顺序。WaveU 使用交付配置。
-- `full_u` 使用已留档的五尺度 Full U A 配置。Conv 和 Full U 使用 seed 124 的 WV2 成熟权重重评，全部指标均复现历史记录。
+- `conv_baseline` 使用 seed 124 的第 300 轮 WV2 固定权重重评，全部指标均复现历史记录。
+- `plain_conv_u` 来自已留档的普通卷积 U 实验。表中两个固定权重来自同一条 300 轮从头训练，使用 seed 124、760 对样本、固定样本顺序、batch 4、同步 D4、AdamW、L1 mean、梯度裁剪 1.0、weight decay `1e-6`。学习率按 300 轮余弦计划从 `4e-4` 降至 `1e-6`。两行分数均为历史 NewPan 全 80 图结果。模板使用相同模型核心，两个权重已通过严格加载并与原实现逐元素核对 CPU 前向。
 - `pan_mamba` 使用官方发布的 WV2 权重。保留本地复现版按输入高宽动态整理 token 的兼容改动。该模型需要环境已安装的定制 Mamba CUDA 扩展。[Pan-Mamba 源码](https://github.com/alexhe101/Pan-Mamba/tree/ec1b9ead9a02b482851be98b7783111880bdd176)
 - `fame_net` 使用作者仓库 modern 的 paper 配置与稀疏 expert routing。短训采用统一 L1 配方，论文配方另有掩码和专家均衡损失。[FAME-Net 源码](https://github.com/alexhe101/FAME-Net/tree/3687bac5fc87567418c1f642495980e759d70b29/modern)
 - `faformer` 使用作者配置的 16 通道核心、自注意力和交叉注意力，适配现有 [0,1] 输入和同设备 Haar。`faformer_small` 保留拓扑，把每头维度从 16 缩至 8。[FAFormer 源码](https://github.com/Xidian-AIGroup190726/FAFormer/tree/188f1b4cda5400f2b61c3866043aeb7a2f58fd6b)

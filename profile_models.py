@@ -8,7 +8,7 @@ from torch.utils.flop_counter import FlopCounterMode
 
 
 BASELINES = (
-    "conv_baseline", "panmamba_wavelet_injection", "waveu_baseline", "full_u",
+    "conv_baseline", "panmamba_wavelet_injection", "waveu_baseline", "plain_conv_u",
     "pan_mamba", "faformer", "faformer_small", "fame_net",
 )
 
