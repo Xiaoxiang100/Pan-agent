@@ -1,5 +1,8 @@
+"""MMMamba (AAAI 2026) adapted for the shared Pan-agent WV2 pipeline.
+Upstream: https://github.com/Gracewangyy/MMMamba/blob/74c09612903075e7da803719a16fb4a89a7fed98/model/mmmamba.py
+Changes: removed unused `turtle` import and added `build()` entry point.
+"""
 import math
-from turtle import forward
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
@@ -632,3 +635,6 @@ class Net(nn.Module):
         return hrms
 
 
+
+def build():
+    return Net()

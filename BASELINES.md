@@ -1,50 +1,65 @@
-# WV2 参考基线
+# WV2 基线池与架构搜索空间总表
 
-这些模型共用 `run.py` 的训练和 NewPan 评测入口。运行名用于保存该轮的源码、日志、配置、权重和分数。
+本仓库提供三层分离的公开参考代码库：
+
+1. **`models/`（4 个）**：同协议（4 波段 uint8 WV2 / NewPan）可直接运行评测的 Pan-Sharpening 基线；
+2. **`references/pan_cross_protocol/`（3 个）**：跨协议 Pan-Sharpening 宏观架构只读参考源码；
+3. **`references/cross_domain/`（5 个）**：跨领域多模态融合、通用图像复原与高效建模只读参考源码。
+
+---
+
+## 一、`models/`：本协议可运行 Pan-Sharpening 基线（4 个）
+
+以下 4 个模型均来自原生 4 波段 WV2（`train128` 760 对 / `test128` 80 对、NewPan）同协议的公开发表工作，共用 `run.py` 与 `profile_models.py` 入口。
 
 ```bash
-python profile_models.py conv_baseline plain_conv_u pan_mamba faformer_small fame_net
-python run.py train --model conv_baseline --epochs 1 --run baseline-check
-python run.py status --run baseline-check
+python profile_models.py mmmamba pan_mamba fame_net msddn
+python launch.py --model mmmamba --epochs 300 --run baseline-mmmamba
+python run.py status --run baseline-mmmamba --wait
 ```
 
-## 可离线阅读的 MMMamba
+**用途定位**：① 作为 WV2 性能与复杂度标尺（`41.8–42.3 dB`）；② 作为多范式瓶颈诊断起点；③ 作为验证新架构或训练改动的受控消融对照。
 
-MMMamba 的官方扫描与融合实现已放在 [本地源码](references/mmmamba/mmmamba.py)，出处和比较口径见 [参考说明](references/mmmamba/README.md)。它是可选阅读材料，当前未接入 `run.py`，也未用本地 NewPan 复测。
+### 完整 WV2 `test128`（80 张）NewPan 基准表
 
-| 模型 | 论文 WV2 PSNR | 论文 Params | 论文 FLOPs | 本地总 Params |
-|---|---:|---:|---:|---:|
-| MMMamba | 42.3120 dB | 0.2453 M | 5.0616 G | 330,460 |
-| Pan-Mamba | 42.2354 dB | 0.1827 M | 3.0088 G | 478,444 |
+> 表中本地分数均在完整 80 张 `test128` 上经统一 NewPan 流程测得（待服务器满训回填项暂以 `—` 占位）。
 
-论文表 1 报告 WV2 PSNR，表 5 报告 Params 和 FLOPs。本地总 Params 统计全部登记的 `nn.Parameter`，论文报告与本地全量参数计数给出的模型排序相反，差异来源尚未确认。MMMamba 的本地 FLOPs 暂无统一口径的本地估算。[论文表 1](https://ojs.aaai.org/index.php/AAAI/article/download/38933/42895#page=6) · [论文表 5](https://ojs.aaai.org/index.php/AAAI/article/download/38933/42895#page=7)
+| 模型 ID | 论文与官方出处 | 宏观架构 | 总 Params | GFLOPs | 同协议论文 WV2 PSNR | 权重来源 | PSNR ↑ | SSIM ↑ | SAM rad ↓ | ERGAS ↓ | SCC ↑ | Q ↑ |
+|---|---|---|---:|---:|---:|---|---:|---:|---:|---:|---:|---:|
+| `mmmamba` | **MMMamba** (AAAI 2026, [Gracewangyy/MMMamba](https://github.com/Gracewangyy/MMMamba/tree/74c09612903075e7da803719a16fb4a89a7fed98)) | 单尺度（128×128）同位交错跨模态 Mamba 扫描 | 330,460 | — | 42.3120 | — | — | — | — | — | — | — |
+| `pan_mamba` | **Pan-Mamba** (Inf. Fusion 2025, [alexhe101/Pan-Mamba](https://github.com/alexhe101/Pan-Mamba/tree/ec1b9ead9a02b482851be98b7783111880bdd176)) | 单尺度双流 Mamba + Channel Swap + 跨模态扫描 | 478,444 | 17.843 | 42.2354 | 官方发布 135 ep | 42.2354 | 0.9729 | 0.0212 | 0.8975 | 0.9775 | 0.7862 |
+| `fame_net` | **FAME-Net** (AAAI 2024, [alexhe101/FAME-Net](https://github.com/alexhe101/FAME-Net/tree/3687bac5fc87567418c1f642495980e759d70b29/modern)) | 单尺度频域掩码分治（高/低频）+ 三级稀疏 MoE 路由 | 707,772 | 18.653 | 42.0262 | — | — | — | — | — | — | — |
+| `msddn` | **MSDDN** (AAAI 2023, [alexhe101/MSDDN](https://github.com/alexhe101/MSDDN/tree/0b898b77e330eae0650a12a21c338616d68cdc52)) | 多尺度（128→64→32）空域可逆块（`InvBlock`）+ FFT 双域融合 | — | — | 41.8435 | — | — | — | — | — | — | — |
 
-## 完整 WV2 test128 的 NewPan 分数
+**口径与运行备注**：
+* `Params` 统计全部 `nn.Parameter`（含冻结参数），正式提交须 `< 1,500,000`。
+* `GFLOPs` 由 `python profile_models.py <MODEL>` 按 FP32、batch=1、`lms (1,4,32,32)`、`bms (1,4,128,128)`、`pan (1,1,128,128)` 核算（1 次乘加 = 2 FLOPs；已为 `Pan-Mamba`、`MMMamba` 的融合 CUDA 扫描核补齐估算，`FAME-Net` 仅计 top-2 专家），建议控制在 `≤ 35 GFLOPs`。若新架构含工具未覆盖的重算子（如大尺寸 FFT、自定义 CUDA/Triton 核），须单独补记估算。
+* `mmmamba` 与 `pan_mamba` 依赖环境已安装的 `mamba-ssm` 扩展；`fame_net` 默认包装仅接入统一 L1 损失（原论文另含掩码与专家负载均衡辅助损失）。
 
-全部分数都经过同一条 80 张 TIFF 评分流程。成熟权重行注明 checkpoint 的轮次。统一短训行使用从头训练 1 epoch、760 对样本、190 步、seed 123、batch 4、AdamW、学习率 0.0004、L1、关闭增强。短训分数供检查流程和估计训练起点，成型架构的比较应采用匹配的训练预算。
+---
 
-| 模型 | 核心结构 | 总 Params | GFLOPs | 权重 | PSNR ↑ | SSIM ↑ | SAM rad ↓ | ERGAS ↓ | SCC ↑ | Q ↑ |
-|---|---|---:|---:|---|---:|---:|---:|---:|---:|---:|
-| `conv_baseline` | 双路卷积与残差融合 | 652,044 | 20.318 | 历史 300 ep | 42.4607 | 0.9741 | 0.0205 | 0.8716 | 0.9787 | 0.7909 |
-| `panmamba_wavelet_injection` | 五尺度 U 形卷积与 Haar 条件注入 | 15,214,291 | 58.605 | 短训 1 ep | 34.5731 | 0.9246 | 0.0462 | 2.4065 | 0.8558 | 0.6417 |
-| `waveu_baseline` | 四尺度 Haar 细节与多尺度条件融合 | 968,564 | 18.907 | 短训 1 ep | 35.5693 | 0.9339 | 0.0423 | 2.1352 | 0.8527 | 0.6648 |
-| `plain_conv_u` | 五尺度 U 形残差卷积 | 1,038,260 | 23.926 | 固定 200 ep | 42.4074 | 0.9736 | 0.0207 | 0.8753 | 0.9783 | 0.7885 |
-| `plain_conv_u` | 五尺度 U 形残差卷积 | 1,038,260 | 23.926 | 固定 300 ep | 42.5313 | 0.9744 | 0.0204 | 0.8648 | 0.9790 | 0.7928 |
-| `pan_mamba` | Mamba 状态空间、token 交换与跨模态扫描 | 478,444 | 17.843 | 发布 135 ep | 42.2354 | 0.9729 | 0.0212 | 0.8975 | 0.9775 | 0.7862 |
-| `faformer` | Haar 频段分解与 Swin 自/交叉注意力 | 2,337,468 | 19.570 | 短训 1 ep | 16.2748 | 0.0729 | 0.5758 | 17.2769 | 0.0296 | 0.0007 |
-| `faformer_small` | FAFormer 的每头宽度减半版 | 835,260 | 6.924 | 短训 1 ep | 12.6772 | 0.0471 | 0.8533 | 31.7900 | 0.0062 | 0.0002 |
-| `fame_net` | 学习频率掩码与稀疏专家混合 | 707,772 | 18.653 | 短训 1 ep | 33.0759 | 0.9241 | 0.0670 | 2.4514 | 0.8601 | 0.6089 |
+## 二、`references/pan_cross_protocol/`：跨协议 Pan-Sharpening 架构参考（3 个，只读源码）
 
-Params 统计模型全部 `nn.Parameter`，含冻结参数。FAFormer 的窗口掩码在上游以冻结参数登记。正式提交的总参数须严格小于 1,500,000。原版小波注入和官方配置 FAFormer 超出该上限，作为历史和规模参考。
+以下模型原论文采用不同数据/降采样协议（如 PanCollection 8 波段 uint16 Wald 协议），作为只读架构参考提供，不可直接通过 `run.py` 运行：
 
-GFLOPs 按 FP32、batch 1、32×32 四波段低分 MS、128×128 四波段 bicubic MS 和 128×128 单波段 PAN 估算。一次乘加为 2 FLOPs。计入卷积、线性层、矩阵乘法及可识别的注意力点积，FAME-Net 只计实际执行的 top-2 专家。Pan-Mamba 的短卷积和选择性扫描用解析估算补齐。归一化、激活、逐元素算术、Haar、插值和索引未纳入，因而这些数字适用于同口径对照。若加入 FFT、自定义 CUDA 算子或其他遗漏的大计算量操作，报告其输入形状并单独补记估算。
+| 模型 | 论文与官方出处 | 源码路径 | 宏观架构与核心机制 |
+|---|---|---|---|
+| **U2Net** | ACM MM 2023 ([PSRben/U2Net](https://github.com/PSRben/U2Net/tree/32e214c19b) `GPL-3.0`) | [u2net.py](references/pan_cross_protocol/u2net/u2net.py) / [s2block.py](references/pan_cross_protocol/u2net/s2block.py) | 空间 U-Net + 光谱 U-Net 双编码器-解码器 + 多尺度 `S2Block` 交互 |
+| **CANNet (CANConv)** | CVPR 2024 ([duanyll/CANConv](https://github.com/duanyll/CANConv/tree/0b7cc6f4ed257fcdca806d1d4fe8ec2ebf4beee9) `GPL-3.0`) | [cannet_model.py](references/pan_cross_protocol/cannet/cannet_model.py) / [canconv.py](references/pan_cross_protocol/cannet/canconv.py) | 内容自适应非局部卷积 + 相似度关系感知（SRP）嵌入 U-Net |
+| **MDCUN** | CVPR 2022 ([yggame/MDCUN](https://github.com/yggame/MDCUN/tree/82e81dde20a99b921ede7625207947ccadca64cb)) | [mdcun_arch.py](references/pan_cross_protocol/mdcun_arch.py) | 记忆增强深度条件迭代展开（显式空间/光谱物理退化数据一致性 + 深度先验交替迭代） |
 
-## 代码来源与适配
+---
 
-- `conv_baseline`、`panmamba_wavelet_injection` 和 `waveu_baseline` 来自课题组交付。原版小波注入保留五尺度原始宽度，移除固定设备编号，改用同设备 Haar 并保持子带顺序。WaveU 使用交付配置。
-- `conv_baseline` 使用 seed 124 的第 300 轮 WV2 固定权重重评，全部指标均复现历史记录。
-- `plain_conv_u` 来自已留档的普通卷积 U 实验。表中两个固定权重来自同一条 300 轮从头训练，使用 seed 124、760 对样本、固定样本顺序、batch 4、同步 D4、AdamW、L1 mean、梯度裁剪 1.0、weight decay `1e-6`。学习率按 300 轮余弦计划从 `4e-4` 降至 `1e-6`。两行分数均为历史 NewPan 全 80 图结果。模板使用相同模型核心，两个权重已通过严格加载并与原实现逐元素核对 CPU 前向。
-- `pan_mamba` 使用官方发布的 WV2 权重。保留本地复现版按输入高宽动态整理 token 的兼容改动。该模型需要环境已安装的定制 Mamba CUDA 扩展。[Pan-Mamba 源码](https://github.com/alexhe101/Pan-Mamba/tree/ec1b9ead9a02b482851be98b7783111880bdd176)
-- `fame_net` 使用作者仓库 modern 的 paper 配置与稀疏 expert routing。短训采用统一 L1 配方，论文配方另有掩码和专家均衡损失。[FAME-Net 源码](https://github.com/alexhe101/FAME-Net/tree/3687bac5fc87567418c1f642495980e759d70b29/modern)
-- `faformer` 使用作者配置的 16 通道核心、自注意力和交叉注意力，适配现有 [0,1] 输入和同设备 Haar。`faformer_small` 保留拓扑，把每头维度从 16 缩至 8。[FAFormer 源码](https://github.com/Xidian-AIGroup190726/FAFormer/tree/188f1b4cda5400f2b61c3866043aeb7a2f58fd6b)
-- 其余已核对的可选文献包括随机打乱 token 的 Shuffle-Mamba和高频特征增强与对齐的 HFEAN。Shuffle-Mamba 发布推理默认对多个随机扫描结果平均。下列链接为阅读入口，统一入口的实测范围见上表。[Shuffle-Mamba](https://github.com/caoke-963/Shuffle-Mamba/tree/bbf9331ad80c2057c4d81bafe50fdff95cc6f33b) · [HFEAN](https://github.com/Gracewangyy/HFEAN/tree/fe3e487471f717e88ff063a8f02d1b89c8f10ba8)
+## 三、`references/cross_domain/`：跨领域底层视觉与多模态融合参考（5 个，只读源码）
+
+以下模型均为原样未改写的只读源码（单图 RGB 或通用双模态输入，不可直接通过 `run.py` 运行），按方向分类存放：
+
+| 类别 | 模型与出处 | 源码路径 | 宏观架构与核心机制 |
+|---|---|---|---|
+| **多模态融合**<br>`multimodal_fusion/` | **CDDFuse** (CVPR 2023, [MMIF-CDDFuse](https://github.com/Zhaozixiang1228/MMIF-CDDFuse/tree/73681d28f6)) | [cddfuse_arch.py](references/cross_domain/multimodal_fusion/cddfuse_arch.py) | 双分支解耦编码（Transformer 提低频模态共享特征 + 可逆 INN 提局部高频特有细节） |
+| **通用图像复原**<br>`image_restoration/` | **NAFNet** (ECCV 2022, [megvii-research/NAFNet](https://github.com/megvii-research/NAFNet/tree/2b4af71ebe098a92a75910c233a3965a3e93ede4)) | [nafnet_arch.py](references/cross_domain/image_restoration/nafnet_arch.py) | 极简纯卷积非对称 U-Net（`SimpleGate` + 简化通道注意力 `SCA`） |
+| **通用图像复原**<br>`image_restoration/` | **Restormer** (CVPR 2022, [swz30/Restormer](https://github.com/swz30/Restormer/tree/68dc6ac472) `MIT`) | [restormer_arch.py](references/cross_domain/image_restoration/restormer_arch.py) | 多尺度编码器-解码器 + 跨通道转置注意力（`MDTA`）+ 门控深度卷积前馈（`GDFN`） |
+| **通用图像复原**<br>`image_restoration/` | **PromptIR** (NeurIPS 2023, [va1shn9v/PromptIR](https://github.com/va1shn9v/PromptIR/tree/106159ab80)) | [promptir_arch.py](references/cross_domain/image_restoration/promptir_arch.py) | 多尺度条件提示生成模块（`PromptGenBlock`）+ 解码器级特征条件调制注入 |
+| **高效大感受野**<br>`efficient_modeling/` | **WTConv** (ECCV 2024, [BGU-CS-VIL/WTConv](https://github.com/BGU-CS-VIL/WTConv/tree/4a84da2218) `MIT`) | [wtconv2d.py](references/cross_domain/efficient_modeling/wtconv/wtconv2d.py) / [wavelet.py](references/cross_domain/efficient_modeling/wtconv/wavelet.py) | 多级小波分解上的轻量深度卷积，以极少参数获得大有效感受野与多频段响应（原 `wavelet.py` 依赖 `pywt`，若环境无 `pywt` 可直接手写 4 系数 Haar 滤波器） |
+
+> 开局只需通读本表掌握全局，不必一次性把 8 份参考源码全部读入上下文；围绕每轮诊断出的具体瓶颈按需精读相关源码即可。

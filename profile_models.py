@@ -7,10 +7,9 @@ import torch
 from torch.utils.flop_counter import FlopCounterMode
 
 
-BASELINES = (
-    "conv_baseline", "panmamba_wavelet_injection", "waveu_baseline", "plain_conv_u",
-    "pan_mamba", "faformer", "faformer_small", "fame_net",
-)
+BASELINES = ("pan_mamba", "mmmamba", "fame_net", "msddn")
+PARAM_BUDGET = 1_500_000
+FLOPS_BUDGET = 35_000_000_000  # 35 GFLOPs reference ceiling on 128x128 FP32 batch=1
 
 
 def profile(name, device):
@@ -32,7 +31,19 @@ def profile(name, device):
         flop_per_element = 2 * module.d_conv + 7 * states + 3
         fused_flops += batch * length * channels * directions * flop_per_element
 
-    # The supplied Mamba implementation uses CUDA-only fused kernels.
+    def count_fused_mmmamba(module, args):
+        # Projections, depthwise conv2d, and einsums are visible to FlopCounterMode.
+        # Add the fused CUDA selective_scan_fn work (K=4 directions, interleaved L=2*H*W).
+        nonlocal fused_flops
+        batch, _, height, width = args[0].shape
+        length = height * width * 2
+        directions = 4
+        channels = module.d_inner
+        states = module.d_state
+        flop_per_element = 7 * states + 2
+        fused_flops += batch * directions * channels * length * flop_per_element
+
+    # The supplied Mamba implementations use CUDA-only fused scan kernels.
     handles = [
         module.register_forward_pre_hook(count_fused_mamba)
         for module in model.modules()
@@ -41,6 +52,13 @@ def profile(name, device):
         and module.use_fast_path
         and module.bimamba_type in (None, "v2", "v3")
     ]
+    handles.extend(
+        module.register_forward_pre_hook(count_fused_mmmamba)
+        for module in model.modules()
+        if module.__class__.__module__.endswith(".mmmamba")
+        and module.__class__.__name__ == "Attention"
+        and hasattr(module, "selective_scan")
+    )
     try:
         with torch.no_grad(), FlopCounterMode(display=False) as counter:
             output = model(*inputs)
@@ -52,12 +70,16 @@ def profile(name, device):
     parameters = sum(param.numel() for param in model.parameters())
     trainable_parameters = sum(param.numel() for param in model.parameters() if param.requires_grad)
     tensor_flops = counter.get_total_flops()
+    total_flops = tensor_flops + fused_flops
     return {
         "model": name,
         "parameters": parameters,
         "trainable_parameters": trainable_parameters,
         "frozen_parameter_elements": parameters - trainable_parameters,
-        "flops_estimate": tensor_flops + fused_flops,
+        "within_param_budget": parameters < PARAM_BUDGET,
+        "flops_estimate": total_flops,
+        "gflops_estimate": round(total_flops / 1e9, 3),
+        "within_flops_budget": total_flops <= FLOPS_BUDGET,
         "aten_flops": tensor_flops,
         "fused_mamba_flops_estimate": fused_flops,
     }

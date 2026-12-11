@@ -44,7 +44,7 @@ class DatasetSpec:
 class Recipe:
     epochs: int = 300
     batch_size: int = 4
-    workers: int = 4
+    workers: int = 0
     seed: int = 123
     lr: float = 4e-4
     eta_min: float = 1e-6
