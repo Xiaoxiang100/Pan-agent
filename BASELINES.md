@@ -18,23 +18,25 @@ python launch.py --model mmmamba --epochs 300 --run baseline-mmmamba
 python run.py status --run baseline-mmmamba --wait
 ```
 
-**用途定位**：① 作为 WV2 性能与复杂度标尺（`41.8–42.3 dB`）；② 作为多范式瓶颈诊断起点；③ 作为验证新架构或训练改动的受控消融对照。
+**用途定位**：① 作为 WV2 性能与复杂度标尺（统一 300 ep 配方 `41.7–42.3 dB`）；② 作为多范式瓶颈诊断起点；③ 作为验证新架构或训练改动的受控消融对照。
 
 ### 完整 WV2 `test128`（80 张）NewPan 基准表
 
-> 表中本地分数均在完整 80 张 `test128` 上经统一 NewPan 流程测得（待服务器满训回填项暂以 `—` 占位）。
+> 表中本地分数均在完整 80 张 `test128` 上经统一 NewPan 流程测得。表中“统一 300 ep”行均使用仓库默认公共配方从头训练：`epochs=300`、`batch_size=4`、`AdamW`、`lr=4e-4`、`eta_min=1e-6`、`weight_decay=1e-6`、`clip_norm=1.0`、`L1`、`seed=123`、`--augmentation none`、`eval_every=5`（基于固定顺序文件 `train128_order.txt` / `test128_order.txt`）。
 
 | 模型 ID | 论文与官方出处 | 宏观架构 | 总 Params | GFLOPs | 同协议论文 WV2 PSNR | 权重来源 | PSNR ↑ | SSIM ↑ | SAM rad ↓ | ERGAS ↓ | SCC ↑ | Q ↑ |
 |---|---|---|---:|---:|---:|---|---:|---:|---:|---:|---:|---:|
-| `mmmamba` | **MMMamba** (AAAI 2026, [Gracewangyy/MMMamba](https://github.com/Gracewangyy/MMMamba/tree/74c09612903075e7da803719a16fb4a89a7fed98)) | 单尺度（128×128）同位交错跨模态 Mamba 扫描 | 330,460 | — | 42.3120 | — | — | — | — | — | — | — |
+| `mmmamba` | **MMMamba** (AAAI 2026, [Gracewangyy/MMMamba](https://github.com/Gracewangyy/MMMamba/tree/74c09612903075e7da803719a16fb4a89a7fed98)) | 单尺度（128×128）同位交错跨模态 Mamba 扫描 | 330,460 | 15.456 | 42.3120 | 统一 300 ep (best 285) | 42.2846 | 0.9732 | 0.0210 | 0.8901 | 0.9780 | 0.7887 |
 | `pan_mamba` | **Pan-Mamba** (Inf. Fusion 2025, [alexhe101/Pan-Mamba](https://github.com/alexhe101/Pan-Mamba/tree/ec1b9ead9a02b482851be98b7783111880bdd176)) | 单尺度双流 Mamba + Channel Swap + 跨模态扫描 | 478,444 | 17.843 | 42.2354 | 官方发布 135 ep | 42.2354 | 0.9729 | 0.0212 | 0.8975 | 0.9775 | 0.7862 |
-| `fame_net` | **FAME-Net** (AAAI 2024, [alexhe101/FAME-Net](https://github.com/alexhe101/FAME-Net/tree/3687bac5fc87567418c1f642495980e759d70b29/modern)) | 单尺度频域掩码分治（高/低频）+ 三级稀疏 MoE 路由 | 707,772 | 18.653 | 42.0262 | — | — | — | — | — | — | — |
-| `msddn` | **MSDDN** (AAAI 2023, [alexhe101/MSDDN](https://github.com/alexhe101/MSDDN/tree/0b898b77e330eae0650a12a21c338616d68cdc52)) | 多尺度（128→64→32）空域可逆块（`InvBlock`）+ FFT 双域融合 | — | — | 41.8435 | — | — | — | — | — | — | — |
+| `pan_mamba` | **Pan-Mamba** (同上，统一配方无增强从头复现) | 单尺度双流 Mamba + Channel Swap + 跨模态扫描 | 478,444 | 17.843 | 42.2354 | 统一 300 ep (best 235) | 42.1739 | 0.9726 | 0.0211 | 0.9016 | 0.9774 | 0.7878 |
+| `msddn` | **MSDDN** (AAAI 2023, [alexhe101/MSDDN](https://github.com/alexhe101/MSDDN/tree/0b898b77e330eae0650a12a21c338616d68cdc52)) | 多尺度（128→64→32）空域可逆块（`InvBlock`）+ FFT 双域融合 | 670,124 | 6.472 | 41.8435 | 统一 300 ep (best 275) | 41.7803 | 0.9703 | 0.0224 | 0.9457 | 0.9753 | 0.7751 |
+| `fame_net` | **FAME-Net** (AAAI 2024, [alexhe101/FAME-Net](https://github.com/alexhe101/FAME-Net/tree/3687bac5fc87567418c1f642495980e759d70b29/modern)) | 单尺度频域掩码分治（高/低频）+ 三级稀疏 MoE 路由 | 707,772 | 18.653 | 42.0262 | 统一 300 ep (best 300) | 41.6882 | 0.9709 | 0.0224 | 0.9533 | 0.9755 | 0.7754 |
 
 **口径与运行备注**：
 * `Params` 统计全部 `nn.Parameter`（含冻结参数），正式提交须 `< 1,500,000`。
 * `GFLOPs` 由 `python profile_models.py <MODEL>` 按 FP32、batch=1、`lms (1,4,32,32)`、`bms (1,4,128,128)`、`pan (1,1,128,128)` 核算（1 次乘加 = 2 FLOPs；已为 `Pan-Mamba`、`MMMamba` 的融合 CUDA 扫描核补齐估算，`FAME-Net` 仅计 top-2 专家），建议控制在 `≤ 35 GFLOPs`。若新架构含工具未覆盖的重算子（如大尺寸 FFT、自定义 CUDA/Triton 核），须单独补记估算。
-* `mmmamba` 与 `pan_mamba` 依赖环境已安装的 `mamba-ssm` 扩展；`fame_net` 默认包装仅接入统一 L1 损失（原论文另含掩码与专家负载均衡辅助损失）。
+* `mmmamba` 与 `pan_mamba` 依赖环境已安装的 `mamba-ssm` 扩展；`msddn` 含 `torch.fft` 频域分支（`profile_models.py` 估算的 `6.472 GFLOPs` 未计入 FFT 算子本身，实测训练峰值显存 `840.8 MiB`）。
+* `fame_net` 公共包装采用统一 300 ep 纯 L1 损失（实测 `41.6882 dB`）。已额外按上游 `modern/` 原版复合损失（`L1 + α·L_mask(DCT) + 0.1·L_load`，`α` 从 `0.001` 线性衰减至第 70% 轮归零，DCT 掩码参考参数 `cutoff=0.25, threshold=0.02`）在相同 300 ep 配方下对照实测，得到 `PSNR 41.6367 / SSIM 0.9708 / SAM 0.0224 / ERGAS 0.9590 / SCC 0.9754 / Q 0.7763`（略低于纯 L1 且早期波动更大）。两者与原论文 `42.0262 dB` 的差距主要源于训练预算（原版默认 `1000 epochs`）及原作者未公开的传感器私有 DCT 掩码标签规则，因此主表统一保留纯 L1 配方实测结果。
 
 ---
 
