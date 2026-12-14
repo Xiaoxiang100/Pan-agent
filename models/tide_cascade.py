@@ -72,3 +72,11 @@ class TideCascade(nn.Module):
 
 def build() -> TideCascade:
     return TideCascade()
+
+
+def training_loss(prediction: Tensor, target: Tensor) -> Tensor:
+    """Compute L1 at exported values with an identity gradient for quantization."""
+    detached = prediction.detach()
+    quantized = torch.trunc(detached.clamp(0, 1) * 255) / 255
+    prediction_for_loss = quantized + (prediction - detached)
+    return F.l1_loss(prediction_for_loss, target)
