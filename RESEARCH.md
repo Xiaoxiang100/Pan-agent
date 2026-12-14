@@ -124,3 +124,24 @@
 - **复杂度与合规核验**：`Params = 166,746`（`< 1.5M`），`GFLOPs = 12.405`（全方法最低级别，比 `mmmamba` 15.46 / `pan_mamba` 17.84 更低！）；通过 GPU `128×128 / 144×192 / 512×512` 任意分辨率验证。
 - **训练配方**：严格同口径 Stage 1 默认配方（`epochs=300`, `bs=4`, `AdamW(lr=4e-4, wd=1e-6)`, `Cosine(eta_min=1e-6)`, `clip=1.0`, `L1`, `seed=123`, `--augmentation none`）。
 - **状态**：运行中（预计 ~1.9 h）。
+
+#### Exp 05 实测结果与五点倒 U 型缩放律总结（`exp05_panbase_unfold_s`，`--augmentation none`）
+- **NewPan 正式 6 项指标（80 图，best epoch = `285`，`val_psnr_float = 42.8474 dB`）**：
+  - **PSNR**: **`42.3800 dB`**（仅 `166k` 参数与 `12.55 GFLOPs` 即超越全部公开基线，高于 `mmmamba` `42.2846 dB` `+0.095 dB`！）
+  - **SSIM**: `0.9733` | **SAM**: `0.0209 rad` (`1.1973°`) | **ERGAS**: `0.8812` | **SCC**: `0.9776` | **Q**: `0.7875`
+- **资源实测**：Params = `166,746`，GFLOPs = `12.554`，总训练耗时 = `7516.8 s`（`2.09 h`），峰值显存 = `6140.4 MiB`。
+- **五点无增强倒 U 型缩放律确立（严格同口径 300 ep `--augmentation none`）**：
+  - `exp01` (`1,427k`, MDTA U-Net): `41.7008 dB` (best ep 35, 严重过拟合)
+  - `exp03` (`664k`, `1/4× BiMamba`): `42.0852 dB` (best ep 80, 中度过拟合)
+  - `exp04` (`385k`, `3×3`+SignedInject): `42.1682 dB` (best ep 60, 轻度过拟合)
+  - **`exp02` (`274k`, `PanBaseUnfoldNet`, `dim=64`, `K=4`): `42.4843 dB` (best ep 145, 倒 U 曲线精确峰值!)**
+  - `exp05` (`166k`, `PanBaseUnfoldNetS`, `dim=48`, `K=4`): `42.3800 dB` (best ep 285, 零过拟合但 `dim=48` 容量略受限 `-0.104 dB`)
+- **主推架构定型决策**：定型 **`panbase_unfold`（`PanBaseUnfoldNet`，`274,606` 参数，`21.573 GFLOPs`）** 为 Stage 1–3 统一主推宏观架构——其在无增强条件下已大幅领先全部公开基线（`+0.200 dB` 超越 `mmmamba`，保障后续 Stage 3 WV3 无增强迁移能力），同时具备比 `dim=48` 更高的 `dim=64` 表征容量以充分吸收合法同步几何增强（`d4`）红利。
+
+---
+
+### Exp 06 (`exp06_panbase_unfold_d4`) — 主推架构 `PanBaseUnfoldNet` 单变量 `--augmentation d4` 同步几何增强对照
+- **模型文件**：`models/panbase_unfold.py`（与 `exp02` 完全一致，仅单变量开启内置合法同步几何增强 `--augmentation d4`）
+- **核心假设**：`exp02`（`274k`）在 `--augmentation none` 下第 145 轮（`lr ≈ 2.0e-4`）达峰值 `42.8933 dB` float（NewPan `42.4843 dB`）后因 760 图多样性耗尽而略有回落；启用同步 D4 二面体群几何增强（8× 方向/翻转多样性，严格同步作用于 `(ms, lms, pan, bms)`，不改波段顺序与像素分布）将消除中后期过拟合，释放 Epoch 145–300 余弦退火红利，推动 NewPan PSNR 强势突破 `42.6 dB` 阶段目标并全面超越全部 6 项基线指标（含 SCC 与 Q）。
+- **训练配方**：`epochs=300`, `bs=4`, `AdamW(lr=4e-4, wd=1e-6)`, `Cosine(eta_min=1e-6)`, `clip=1.0`, `L1`, `seed=123`, **`--augmentation d4`**。
+- **状态**：运行中（预计 `~2.03 h`，于 `~22:52 UTC` 完训，仍在 `23:14 UTC` 提案截止之前）。
