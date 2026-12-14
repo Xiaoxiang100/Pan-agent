@@ -1,8 +1,8 @@
-# WV2 基线池与架构搜索空间总表
+# Pan-Sharpening 基线池与架构搜索空间总表
 
-本仓库提供三层分离的公开参考代码库：
+本仓库服务于遥感全色锐化通用宏观架构自主研究（`WV2 → GF2 → WV3` 分阶段推进），提供三层分离的公开参考代码库：
 
-1. **`models/`（4 个）**：同协议（4 波段 uint8 WV2 / NewPan）可直接运行评测的 Pan-Sharpening 基线；
+1. **`models/`（4 个）**：同协议（4 波段 uint8 / NewPan）可直接运行评测的 Pan-Sharpening 基线，下表给出其在 Stage 1 快速开发数据集 **WV2** 上的统一满训基准；
 2. **`references/pan_cross_protocol/`（3 个）**：跨协议 Pan-Sharpening 宏观架构只读参考源码；
 3. **`references/cross_domain/`（5 个）**：跨领域多模态融合、通用图像复原与高效建模只读参考源码。
 
@@ -22,7 +22,7 @@ python run.py status --run baseline-mmmamba --wait
 
 ### 完整 WV2 `test128`（80 张）NewPan 基准表
 
-> 表中本地分数均在完整 80 张 `test128` 上经统一 NewPan 流程测得。表中“统一 300 ep”行均使用仓库默认公共配方从头训练：`epochs=300`、`batch_size=4`、`AdamW`、`lr=4e-4`、`eta_min=1e-6`、`weight_decay=1e-6`、`clip_norm=1.0`、`L1`、`seed=123`、`--augmentation none`、`eval_every=5`（基于固定顺序文件 `train128_order.txt` / `test128_order.txt`）。
+> 除“同协议论文 WV2 PSNR”一列引自原论文作参考外，右侧 6 项指标均为本仓库在完整 80 张 `test128` 上经统一 NewPan 流程实测得到。其中 4 行“统一 300 ep”均在本机使用仓库默认公共配方从头训练：`epochs=300`、`batch_size=4`、`AdamW`、`lr=4e-4`、`eta_min=1e-6`、`weight_decay=1e-6`、`clip_norm=1.0`、`L1`、`seed=123`、`--augmentation none`、`eval_every=5`（基于固定顺序文件 `train128_order.txt` / `test128_order.txt`）；`pan_mamba` 另保留 1 行原作者官方权重本地重评。
 
 | 模型 ID | 论文与官方出处 | 宏观架构 | 总 Params | GFLOPs | 同协议论文 WV2 PSNR | 权重来源 | PSNR ↑ | SSIM ↑ | SAM rad ↓ | ERGAS ↓ | SCC ↑ | Q ↑ |
 |---|---|---|---:|---:|---:|---|---:|---:|---:|---:|---:|---:|
@@ -34,7 +34,7 @@ python run.py status --run baseline-mmmamba --wait
 
 **口径与运行备注**：
 * `Params` 统计全部 `nn.Parameter`（含冻结参数），正式提交须 `< 1,500,000`。
-* `GFLOPs` 由 `python profile_models.py <MODEL>` 按 FP32、batch=1、`lms (1,4,32,32)`、`bms (1,4,128,128)`、`pan (1,1,128,128)` 核算（1 次乘加 = 2 FLOPs；已为 `Pan-Mamba`、`MMMamba` 的融合 CUDA 扫描核补齐估算，`FAME-Net` 仅计 top-2 专家），建议控制在 `≤ 35 GFLOPs`。若新架构含工具未覆盖的重算子（如大尺寸 FFT、自定义 CUDA/Triton 核），须单独补记估算。
+* `GFLOPs` 由 `python profile_models.py <MODEL>` 按 FP32、batch=1、`lms (1,4,32,32)`、`bms (1,4,128,128)`、`pan (1,1,128,128)` 核算（1 次乘加 = 2 FLOPs；已为 `Pan-Mamba`、`MMMamba` 的融合 CUDA 扫描核补齐估算，`FAME-Net` 仅计 top-2 专家），作为同口径复杂度参考（针对 WV2，单卡 300 epoch 训练通常约 2–3 小时，视架构复杂度而定）。若新架构含工具未覆盖的重算子（如大尺寸 FFT、自定义 CUDA/Triton 核），须单独补记估算。
 * `mmmamba` 与 `pan_mamba` 依赖环境已安装的 `mamba-ssm` 扩展；`msddn` 含 `torch.fft` 频域分支（`profile_models.py` 估算的 `6.472 GFLOPs` 未计入 FFT 算子本身，实测训练峰值显存 `840.8 MiB`）。
 * `fame_net` 公共包装采用统一 300 ep 纯 L1 损失（实测 `41.6882 dB`）。已额外按上游 `modern/` 原版复合损失（`L1 + α·L_mask(DCT) + 0.1·L_load`，`α` 从 `0.001` 线性衰减至第 70% 轮归零，DCT 掩码参考参数 `cutoff=0.25, threshold=0.02`）在相同 300 ep 配方下对照实测，得到 `PSNR 41.6367 / SSIM 0.9708 / SAM 0.0224 / ERGAS 0.9590 / SCC 0.9754 / Q 0.7763`（略低于纯 L1 且早期波动更大）。两者与原论文 `42.0262 dB` 的差距主要源于训练预算（原版默认 `1000 epochs`）及原作者未公开的传感器私有 DCT 掩码标签规则，因此主表统一保留纯 L1 配方实测结果。
 

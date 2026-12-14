@@ -9,7 +9,6 @@ from torch.utils.flop_counter import FlopCounterMode
 
 BASELINES = ("pan_mamba", "mmmamba", "fame_net", "msddn")
 PARAM_BUDGET = 1_500_000
-FLOPS_BUDGET = 35_000_000_000  # 35 GFLOPs reference ceiling on 128x128 FP32 batch=1
 
 
 def profile(name, device):
@@ -79,7 +78,6 @@ def profile(name, device):
         "within_param_budget": parameters < PARAM_BUDGET,
         "flops_estimate": total_flops,
         "gflops_estimate": round(total_flops / 1e9, 3),
-        "within_flops_budget": total_flops <= FLOPS_BUDGET,
         "aten_flops": tensor_flops,
         "fused_mamba_flops_estimate": fused_flops,
     }
