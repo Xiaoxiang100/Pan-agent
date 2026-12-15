@@ -18,3 +18,25 @@ python launch.py --dataset wv3 --model tide_orbit8_mix --run main300 --epochs 30
 ```
 
 待主训结束，记录正式六项指标、最佳轮次、训练耗时和峰值显存。由主会话根据曲线和正式结果决定是否比较纯 L1 损失、短续训，或结束本轮。
+
+### main300 实测结果与决策
+
+`main300` 从干净提交 `752133e5998e9caf135ec16bcb12726285bf7ef7` 启动，于 2026-12-15 12:57:42 UTC 完成。按浮点 PSNR 选择第 295 轮 `runs/wv3/main300/checkpoints/bestPSNR.pth`，其 SHA-256 为 `70a8ed7cda2774152524648f8d2f6631e5625a423c4b16dc8d9c7e4b62808961`，与正式推理记录一致。NewPan 在全部 200 张 test128 图上逐图评分后取平均。
+
+| 运行 | PSNR (dB) ↑ | SSIM ↑ | SAM (rad) ↓ | ERGAS ↓ | SCC ↑ | Q ↑ |
+|:--|--:|--:|--:|--:|--:|--:|
+| main300，第 295 轮 | 30.959505073 | 0.926743044 | 0.071658231 | 2.955128053 | 0.962680634 | 0.882287880 |
+
+正式 PSNR 低于 MMMamba 31.23 dB 约 0.2705 dB，距目标 31.4 dB 约 0.4405 dB。第 200、250、295、300 轮浮点 PSNR 分别为 30.83452、30.95283、30.96348、30.96338 dB。最佳权重距离训练上限仅剩 5 轮，选中时学习率已降至 5.93e-7，且最后 50 轮浮点增益约 0.01065 dB。本轮保留该主训作为对照，跳过从该权重短续训。
+
+NVIDIA A800-SXM4-80GB 上每轮 538 步，共 161,400 步。逐轮计时合计 7,044.0 秒（含按计划进行的浮点选权验证），含初始化及正式评测的程序墙钟为 7,141.0 秒。CUDA 峰值 allocated 为 1,076.8 MiB，reserved 为 1,328.0 MiB。模型为 123,956 参数、16.175 GFLOPs（前述同口径）。
+
+### L1 延长主训 · main600 对照
+
+假设 300 轮的余弦退火过早压低学习率，限制了持续优化。延长到 600 轮可让模型在中高学习率区间训练更久，并检验 NewPan PSNR 能否提升。主训轮数由 300 改为 600，余弦退火周期随之延长。沿用相同模型、混合损失、seed、数据顺序、学习率起点与下限等配方，从随机初始化开始，增强为 `none`。
+
+以 `main300` 的 30.959505 dB 为直接对照，对比 200 图正式 NewPan PSNR、其余五项指标、是否超过 31.23 dB 及达到 31.4 dB。记录末段浮点曲线和最佳轮次，关注末段是否仍上升、持平或回落。浮点 PSNR 只用于选择主训权重。
+
+```bash
+python launch.py --dataset wv3 --model tide_orbit8_mix --run main600 --epochs 600 --batch-size 4 --workers 0 --seed 123 --lr 0.0005 --eta-min 0.0000001 --weight-decay 0.000001 --clip-norm 1.0 --eval-every 5 --optimizer adamw --loss model --augmentation none --device cuda:0
+```
