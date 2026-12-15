@@ -7,19 +7,20 @@ import socket
 import subprocess
 import sys
 
-from run import LAUNCHES, parse_args, run_path
+from run import parse_args, run_path
 
 
 def main() -> int:
     options = sys.argv[1:]
     args = parse_args(["train", *options])
-    directory = run_path(args.run)
+    directory = run_path(args.run, args.dataset)
+    launches = directory.parent / ".launch"
     if directory.exists():
         raise SystemExit(f"Run already exists: {args.run}")
-    LAUNCHES.mkdir(parents=True, exist_ok=True)
+    launches.mkdir(parents=True, exist_ok=True)
 
     # Exclusive creation reserves the name across simultaneous launch attempts.
-    log_path = LAUNCHES / f"{args.run}.log"
+    log_path = launches / f"{args.run}.log"
     try:
         log = log_path.open("xb", buffering=0)
     except FileExistsError:
@@ -30,10 +31,10 @@ def main() -> int:
                                    stdin=subprocess.DEVNULL, stdout=log, stderr=subprocess.STDOUT,
                                    start_new_session=True, cwd=script.parent)
     state = {"state": "starting", "pid": process.pid, "host": socket.gethostname(),
-             "model": args.model, "epochs": args.epochs,
+             "dataset": args.dataset, "model": args.model, "epochs": args.epochs,
              "started_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
              "launch_log": str(log_path.relative_to(script.parent))}
-    path = LAUNCHES / f"{args.run}.json"
+    path = launches / f"{args.run}.json"
     temporary = path.with_suffix(".tmp")
     temporary.write_text(json.dumps(state, ensure_ascii=False) + "\n")
     temporary.replace(path)
