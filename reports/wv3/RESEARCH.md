@@ -120,3 +120,25 @@ test `预测−GT` 四带有符号均值为 −0.001241、−0.001298、−0.001
 ```bash
 python launch.py --dataset wv3 --model tide_orbit8_pan --run pan300 --epochs 300 --batch-size 4 --workers 0 --seed 123 --lr 0.0005 --eta-min 0.0000001 --weight-decay 0.000001 --clip-norm 1.0 --eval-every 5 --optimizer adamw --loss model --augmentation none --device cuda:0
 ```
+
+#### pan300 实测结果与决策
+
+`pan300` 从干净提交 `8e6a6ce82021a65a9c9a52f7b134f9c4c8232937` 启动，于 2026-12-15 18:55:05 UTC 完成。第 300 轮浮点 PSNR 最高，选中 `runs/wv3/pan300/checkpoints/bestPSNR.pth`，SHA-256 为 `4757734f68128cc2b1ca7d71def44c0960b5b527a2a99897254e77387aa9da92`，与正式推理记录一致。NewPan 在 test128 全部 200 张图上逐图评分后取平均。
+
+| 运行 | PSNR (dB) ↑ | SSIM ↑ | SAM (rad) ↓ | ERGAS ↓ | SCC ↑ | Q ↑ |
+|:--|--:|--:|--:|--:|--:|--:|
+| pan300，第 300 轮 | 31.201807616 | 0.930322875 | 0.070021924 | 2.875906452 | 0.965221281 | 0.891823913 |
+
+与同配方的 `main300` 对照，六项均改善，正式 PSNR 增加 0.24230 dB，距 MMMamba 31.23 dB 和 31.4 dB 目标分别为 0.02819 dB 和 0.19819 dB。第 200、250、275、290、295、300 轮浮点 PSNR 分别为 31.132552、31.178063、31.189592、31.196324、31.198637、31.200042 dB。选中权重已到训练上限，学习率降至 1.14e-7，短续训可用轮数为 0。保留 PAN 入口残差，进入 600 轮的配方匹配对照以量化同长度结构收益。
+
+NVIDIA A800-SXM4-80GB 上共 161,400 步，逐轮训练计时合计 7,014.45 秒（验证及权重保存前取时），程序墙钟 7,091.2 秒。CUDA 峰值 allocated 为 1,076.8 MiB，reserved 为 1,328.0 MiB。模型共 124,532 参数，前向估算 16.175 GFLOPs。
+
+### L2 长度匹配 · pan600 对照
+
+假设 PAN 入口残差在 600 轮主训中仍能带来配方匹配下的优势，延长余弦退火也可能进一步提高该结构的正式分数。`pan600` 相对 `pan300` 只把主训改为 600 轮，余弦退火周期随之延长。沿用原混合损失、seed 123、数据顺序、批量和学习率区间，从随机初始化开始，增强为 `none`。
+
+以 `main600` 的 31.054481 dB 做同长度结构对照，以 `pan300` 的 31.201808 dB 做同结构训练长度对照。用全部 200 图的 NewPan 正式 PSNR 及 SSIM、SAM、ERGAS、SCC、Q 比较。记录最佳权重轮次、末段浮点趋势、是否超过 MMMamba 31.23 dB 以及是否达到 31.4 dB。主训期间使用浮点分选权。按前两次 600 轮和 300 轮实测估算，此次主训约四小时，提交前剩余启动窗口约 16 小时。
+
+```bash
+python launch.py --dataset wv3 --model tide_orbit8_pan --run pan600 --epochs 600 --batch-size 4 --workers 0 --seed 123 --lr 0.0005 --eta-min 0.0000001 --weight-decay 0.000001 --clip-norm 1.0 --eval-every 5 --optimizer adamw --loss model --augmentation none --device cuda:0
+```
