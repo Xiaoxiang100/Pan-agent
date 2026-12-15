@@ -12,6 +12,7 @@ import os
 from pathlib import Path
 import platform
 import random
+import shutil
 import socket
 import subprocess
 import sys
@@ -307,11 +308,32 @@ def _charbonnier(prediction, target):
     return ((prediction - target).square() + 1e-6).sqrt().mean()
 
 
+def restore_main(path, dataset, model_name, model, optimizer, recipe, data):
+    parent = path.parent.parent
+    meta = json.loads((parent / "recipe.json").read_text())
+    result = json.loads((parent / "result.json").read_text())
+    packet = load_checkpoint(model, path)
+    start, limit = packet["epoch"], meta["recipe"]["epochs"]
+    if (dataset not in {"gf2", "wv3"} or meta.get("resume") or meta["dataset"] != dataset
+            or not (parent / "COMPLETE").is_file() or path.name != "bestPSNR.pth"
+            or packet["dataset"] != dataset or packet["model"] != model_name
+            or packet["recipe"] != meta["recipe"] or result["checkpoint_epoch"] != start
+            or not 1 <= start < limit or not 1 <= recipe.epochs <= min(20, limit - start)
+            or any(data[k] != meta["data"][k] for k in ("train_order_sha256", "test_order_sha256"))):
+        raise ValueError("Invalid main checkpoint, split order or resume length")
+    optimizer.load_state_dict(packet["optimizer"])
+    for group in optimizer.param_groups:
+        group["initial_lr"] = group["lr"] = recipe.lr
+    return dict(checkpoint=str(path), checkpoint_sha256=sha256(path), start_epoch=start,
+                max_epochs=limit, selection="NewPan PSNR")
+
+
 def train(spec: DatasetSpec, recipe: Recipe, model_name: str, run_dir: Path, *,
           model_factory: Callable[[], torch.nn.Module] | None = None,
           final_only: bool = False, metadata: dict | None = None,
-          training_loss: Callable | None = None) -> dict:
-    """Train from scratch, retain local progress, and score a fixed checkpoint."""
+          training_loss: Callable | None = None, resume: Path | None = None) -> dict:
+    """Train from scratch or run a bounded continuation in a separate directory."""
+    satellite = spec.root.name.lower().removesuffix("_data")
     run_dir = run_dir.resolve()
     run_dir.mkdir(parents=True, exist_ok=True)
     checkpoint_dir = run_dir / "checkpoints"
@@ -338,6 +360,10 @@ def train(spec: DatasetSpec, recipe: Recipe, model_name: str, run_dir: Path, *,
     try:
         if min(recipe.epochs, recipe.batch_size, recipe.eval_every) < 1 or recipe.workers < 0:
             raise ValueError("epochs, batch_size and eval_every must be positive; workers must be non-negative")
+        if satellite == "wv3" and recipe.augmentation != "none":
+            raise ValueError("WV3 requires --augmentation none")
+        if resume and final_only:
+            raise ValueError("Resume requires scoring every epoch")
         if recipe.augmentation not in {"none", "d4"}:
             raise ValueError("Unsupported augmentation")
         if not 0 <= recipe.eta_min <= recipe.lr or min(recipe.lr, recipe.clip_norm) <= 0:
@@ -356,30 +382,33 @@ def train(spec: DatasetSpec, recipe: Recipe, model_name: str, run_dir: Path, *,
         parameters = sum(p.numel() for p in model.parameters())
         optimizer_class = {"adamw": torch.optim.AdamW, "adam": torch.optim.Adam}[recipe.optimizer]
         optimizer = optimizer_class(model.parameters(), lr=recipe.lr, weight_decay=recipe.weight_decay)
-        scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, T_max=recipe.epochs,
-                                                                eta_min=recipe.eta_min)
+        data = dict(root=str(spec.root), train_images=spec.train_images, test_images=spec.test_images,
+                    train_order_sha256=dataset_digest(dataset), test_order_sha256=dataset_digest(val_data))
+        origin = restore_main(resume, satellite, model_name, model, optimizer, recipe, data) if resume else None
+        start = origin["start_epoch"] if origin else 0
+        end = start + recipe.epochs
+        # The last continued epoch uses eta_min. A single step uses the starting rate.
+        period = max(1, recipe.epochs - 1) if resume else recipe.epochs
+        scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, T_max=period, eta_min=recipe.eta_min)
         loss_fn = training_loss or {"l1": F.l1_loss, "mse": F.mse_loss,
                                     "charbonnier": _charbonnier}[recipe.loss]
         (run_dir / "train_order.txt").write_text("\n".join(dataset.names) + "\n")
         (run_dir / "test_order.txt").write_text("\n".join(val_data.names) + "\n")
         write_json(run_dir / "recipe.json", {"model": model_name, "recipe": asdict(recipe),
-                   "data": {"root": str(spec.root), "train_images": spec.train_images,
-                            "test_images": spec.test_images,
-                            "train_order_sha256": dataset_digest(dataset),
-                            "test_order_sha256": dataset_digest(val_data)},
+                   "dataset": satellite, "data": data, "resume": origin,
                    "parameter_count": parameters, "software": software_versions(),
                    "gpu_name": torch.cuda.get_device_name(device) if device.type == "cuda" else None,
                    "source": metadata or {}, "final_only": final_only})
         best_psnr = -math.inf
         best_epoch = None
-        update(state="training", parameters=parameters, steps_per_epoch=len(loader),
-               total_steps=len(loader) * recipe.epochs)
+        update(state="training", parameters=parameters, steps_per_epoch=len(loader), dataset=satellite,
+               total_steps=len(loader) * end, epoch=start, epochs=end, resume_from_epoch=start or None)
         log(f"model={model_name} params={parameters:,} train={len(dataset)} test={len(val_data)} "
             f"steps/epoch={len(loader)} device={device} augmentation={recipe.augmentation}")
         next_update = time.monotonic() + 10
         last_path = checkpoint_dir / "last.pth"
         best_path = checkpoint_dir / "bestPSNR.pth"
-        for epoch in range(1, recipe.epochs + 1):
+        for epoch in range(start + 1, end + 1):
             epoch_started = time.monotonic()
             lr = optimizer.param_groups[0]["lr"]
             model.train()
@@ -400,29 +429,36 @@ def train(spec: DatasetSpec, recipe: Recipe, model_name: str, run_dir: Path, *,
                            global_step=(epoch - 1) * len(loader) + step,
                            running_loss=round(float(loss.detach()), 7))
                     next_update = time.monotonic() + 10
-            scheduler.step()
+            if not resume or epoch < end:
+                scheduler.step()
             train_loss = float(total / len(dataset))
             if not math.isfinite(train_loss):
                 raise RuntimeError("Non-finite training loss")
             record = {"epoch": epoch, "global_step": epoch * len(loader), "learning_rate": lr,
                       "loss": train_loss, "seconds": round(time.monotonic() - epoch_started, 2)}
-            checkpoint = {"net": model.state_dict(), "model": model_name, "epoch": epoch,
+            checkpoint = {"net": model.state_dict(), "model": model_name, "epoch": epoch, "dataset": satellite,
                           "recipe": asdict(recipe), "global_step": record["global_step"],
                           "optimizer": optimizer.state_dict(), "scheduler": scheduler.state_dict()}
-            if not final_only and (epoch == 1 or epoch % recipe.eval_every == 0 or epoch == recipe.epochs):
+            if not final_only and (resume or epoch == 1 or epoch % recipe.eval_every == 0 or epoch == end):
                 update(state="validating", active_epoch=epoch, global_step=record["global_step"])
                 psnr = validation_psnr(model, val_loader, device)
                 if not math.isfinite(psnr):
                     raise RuntimeError("Non-finite validation PSNR")
                 record["val_psnr_float"] = psnr
-                if psnr > best_psnr:
+                if not resume and psnr > best_psnr:
                     best_psnr, best_epoch = psnr, epoch
                     save_checkpoint(best_path, checkpoint)
-            save_checkpoint(last_path, checkpoint)
+            if resume:
+                epoch_path = checkpoint_dir / f"epoch_{epoch:04d}.pth"
+                save_checkpoint(epoch_path, checkpoint)
+                if epoch == end:
+                    shutil.copyfile(epoch_path, last_path)
+            else:
+                save_checkpoint(last_path, checkpoint)
             with (run_dir / "epochs.jsonl").open("a") as stream:
                 stream.write(json.dumps(record) + "\n")
             val_text = f" val_psnr={record['val_psnr_float']:.4f}" if "val_psnr_float" in record else ""
-            log(f"epoch={epoch}/{recipe.epochs} steps={record['global_step']} loss={train_loss:.7f}"
+            log(f"epoch={epoch}/{end} steps={record['global_step']} loss={train_loss:.7f}"
                 f"{val_text} seconds={record['seconds']:.2f}")
             update(state="training", epoch=epoch, global_step=record["global_step"], loss=train_loss,
                    best_epoch=best_epoch, best_val_psnr_float=best_psnr if best_epoch else None)
@@ -430,8 +466,26 @@ def train(spec: DatasetSpec, recipe: Recipe, model_name: str, run_dir: Path, *,
         chosen = last_path if final_only else best_path
         del checkpoint, optimizer, scheduler, model
         update(state="scoring")
-        result = evaluate(spec, model_name, chosen, run_dir / "score", device=str(device),
-                          model_factory=model_factory)
+        if resume:
+            # Score after training so formal evaluation never changes training RNG or cuDNN flags.
+            for epoch in range(start + 1, end + 1):
+                update(active_epoch=epoch, scored_epochs=epoch - start - 1)
+                path = checkpoint_dir / f"epoch_{epoch:04d}.pth"
+                out = run_dir / "epoch_scores" / path.stem
+                score = evaluate(spec, model_name, path, out, device=str(device), model_factory=model_factory)
+                with (run_dir / "resume_scores.jsonl").open("a") as stream:
+                    stream.write(json.dumps(dict(epoch=epoch, checkpoint=str(path.relative_to(run_dir)),
+                                 sha256=sha256(path), metrics=score["metrics"], images=score["images"])) + "\n")
+                psnr = score["metrics"]["psnr"]
+                log(f"NewPan epoch={epoch} psnr={psnr:.6f}")
+                if psnr > best_psnr:
+                    best_psnr, best_epoch, result = psnr, epoch, score
+                    shutil.copyfile(path, best_path)
+                update(best_epoch=best_epoch, best_newpan_psnr=best_psnr, scored_epochs=epoch - start)
+            (run_dir / "score").symlink_to(f"epoch_scores/epoch_{best_epoch:04d}", target_is_directory=True)
+        else:
+            result = evaluate(spec, model_name, chosen, run_dir / "score", device=str(device),
+                              model_factory=model_factory)
         result["checkpoint"] = chosen.name
         result["checkpoint_epoch"] = recipe.epochs if final_only else best_epoch
         result["parameters"] = parameters
