@@ -149,3 +149,52 @@
 #### Exp 06 异常中断记录（`exp06_panbase_unfold_d4`，未完成 / 未验证）
 - **状态**：`interrupted`（在 `2026-12-14T21:16:06Z` 第 68 轮写盘 `last.tmp` 时因外部环境/会话异常中断，无 `COMPLETE` 与 `result.json`；中断前最新验证记录为 Epoch 55 `val_psnr_float = 42.0957 dB`、Epoch 65 `42.0226 dB`，尚处 `d4` 增强早期爬升阶段）。
 - **结论与归档决策**：由于 11 小时提案截止已过且距硬截止不足 10 分钟，严格遵守纪律不启动新训练；`d4` 几何增强在 `panbase_unfold` 上的完整 300 轮收益保留为未验证项，最终交付严格从**已正式完成 300 轮训练与完整 80 图 NewPan 评测**的运行中择优，选定 **`exp02_panbase_unfold`**（`models/panbase_unfold.py`，`--augmentation none`，NewPan PSNR `42.4843 dB`）。
+
+---
+
+# Round 2 独立诊断与突破实验记录（Stage 1 · WV2）
+
+## Round 2 开局独立物理与架构诊断（仅基于 `wv2/train128` 与 Round 1 已保存权重）
+
+通过定量诊断 `wv2/train128` 物理成像特性及 `exp02_panbase_unfold` / `exp05_panbase_unfold_s` 权重与误差分解，定位出 Round 1 未发现的四项根因级瓶颈：
+
+1. **物理传感器亚像素配准偏移（直接解释 `exp06_panbase_unfold_d4` 崩塌 `-0.7 ~ -1.3 dB` 的根因！）**：
+   - 在 `wv2/train128` 抽样（100 张）上，**100% 图像**的 PAN 与全部 4 个 MS 波段之间存在系统性亚像素偏移（精确频谱加权高斯-牛顿真值 `dy = +0.238 ± 0.073 px`, `dx = -0.070 ± 0.070 px`；原始等权相关峰值 `dy = +0.30, dx = -0.10`）；仅对齐 PAN 即可使全部 4 个波段的高频相关性 `(MS - bms)` vs `(pan - pan_lp)` 统一提升 **`+0.030 ~ +0.036`**！
+   - `exp02` 学到的 `spec_resp_local` 3×3 卷积核上行权重显著高于下行（强制吸收 `+0.24 px` 位移），导致 `exp02` 对 D4 几何变换极度敏感（`train128` 上 `rot180` 暴跌 `-4.00 dB`、`flipV` 暴跌 `-3.65 dB`、`rot90` 暴跌 `-2.95 dB`）。因此直接开启 `--augmentation d4` 会将固定物理偏移旋转为 8 个互相冲突的方向，诱发严重模糊与欠收敛（`exp06` Ep 55 落后 `exp02` 达 `-0.56 dB`）。
+   - **突破方案**：提出**零参数、解析雅可比高斯-牛顿亚像素对齐模块（`SubPixelPanAlign`）**——仅利用观测 `(lms, pan)` 交替求解线性光谱合成与 `Down(∂pan/∂y, ∂pan/∂x)` 精确解析雅可比 4 步高斯-牛顿更新。在 `wv2/train128` 上无需 GT 即达到与真值偏移 **`r_y = 0.868, r_x = 0.909`**、**`MAE_y = 0.031 px, MAE_x = 0.067 px`**，跨全 8 种 D4 变换严格等变（最大误差 **`4.14e-6`**），全 760 图零 NaN/离群值，且单图仅 `0.46 ms`、分辨率与传感器完全无关。
+2. **`exp02` 物理降采样核相位错位（`-1.5 px`）与零填充边界效应（`-0.97 dB`）**：
+   - `exp02` 的 `down_res` 为 `Conv2d(k=5, s=4, p=2)`，采样中心落在 `4i + 0.0` 而非 PIL 双三次中心 `4i + 1.5`（错位 `1.5 px`，且学出 `-0.00865` 直流偏置漂移与 Stage 0 负步长 `eta_spec[0] = -1.86`）。
+   - `exp02` 4px 边界 PSNR（`42.05 dB`）显著低于内部区域（`43.02 dB`），差达 **`-0.97 dB`**，主因为 `spec_resp_local`、`pan_stem`、`down_res`、`mem_init`、`out_head` 在非零均值图像输入上采用零填充。
+3. **频域与波段误差高度集中（`94.7%` 误差在高频，Band 3 NIR 占 `~55%` 总 MSE）**：
+   - `exp02` 误差经 2 级 Haar DWT 分解：`LL2` 仅占 `5.2%`，**`H2 (41.7%) + H1 (53.0%) = 94.7%`** 集中在中高频；分波段 PSNR 为 `[47.75, 43.95, 43.04, 40.05] dB`，**Band 3 (NIR)** 与 PAN 存在空间变化的局部正/负相关性（植被 vs 建筑），而 `exp02` 的小波高频门控为对 MS 盲视、符号不对称且非 D4 轴对称的静态 `Sigmoid(Conv(pan_h))`，且未接入闭环阶段残差 `e_pan`。
+
+---
+
+### Exp R2-01 (`r2_exp01_awunet_none`) — `AlignedWaveletUnfoldNet`（`AWUNet`，纯结构无增强对照）
+- **模型文件**：`models/aligned_wavelet_unfold.py`（commit `eb4a849`）
+- **核心改动（相对 `exp02_panbase_unfold` 严格受控升级，保持 `K=4, dim=64, 3 blocks`）**：
+  1. **前端 `SubPixelPanAlign`**：零参数 4 步解析雅可比高斯-牛顿亚像素 PAN→MS 对齐（分辨率无关归一化 Tikhonov 阻尼，D4 严格等变），对齐后 `pan_a` 驱动 `DifferentiablePanBase`、双域 DC 与小波分支；同时向 `pan_stem` 输入 `[pan_a, pan_a - pan, d, pan_hp2]` 保留零衰减 Nyquist 高频差值线索；
+  2. **相位精确、无边界伪影物理算子**：`down_res` 改为居中于 `4i + 1.5` 的零偏置 `8×8 stride=4 reflect` 深度卷积；`spec_resp_local / pan_stem / mem_init / out_head` 改用 `reflect` 填充；`eta_spec[0]=0`、增加轻量空间伴随步 `eta_pan * R_adj(e_pan)` 与终阶软光谱投影 `alpha_final`；
+  3. **闭环、低频光谱上下文调制、符号与 D4 轴等变小波融合（`WaveletSubbandFusion`）**：同时输入静态 `pan_h` 与阶段闭环残差 `e_pan_h = DWT(pan_a - R(z))`；采用偶函数幅值门控 `1 + tanh(gate(|pan_h|, |e_pan_h|))` + 奇函数零偏置光谱上下文有符号注入 `ctx(ll) * proj_signed(pan_h, e_pan_h)`（`LH/HL` 共享权重实现精确 90° 旋转对称，`ctx(ll)` 捕获植被 NIR 负相关与建筑正相关），且 `LL2` 升级为 `5×5` 深度卷积。
+- **复杂度与合规核验**：`Params = 289,398`（`< 1.5M`，占预算 `19.3%`），`GFLOPs = 22.507`（纯 PyTorch 标准算子，无未统计重算子）；已通过 GPU `128×128 / 144×192 / 512×512` 前向验证，峰值显存 `~8.8 GiB`。
+- **训练配方**：Stage 1 默认公共配方（`epochs=300`, `bs=4`, `AdamW(lr=4e-4, wd=1e-6)`, `Cosine(eta_min=1e-6)`, `clip=1.0`, `L1`, `seed=123`, **`--augmentation none`**）。
+- **状态**：运行中（预计 `~2.45 h`）。
+
+#### Exp R2-01 实测结果与诊断（`r2_exp01_awunet_none`，`--augmentation none`）
+- **NewPan 正式 6 项指标（80 图，best epoch = `175`，`val_psnr_float = 42.8351 dB`）**：
+  - **PSNR**: `42.3765 dB`（高于全部公开基线，`+0.092 dB` 超 `mmmamba`，但较 `exp02_panbase_unfold` `42.4843 dB` 低 `-0.108 dB`）
+  - **SSIM**: `0.9731` | **SAM**: `0.0211 rad` (`1.2087°`) | **ERGAS**: `0.8875` | **SCC**: `0.9771` | **Q**: `0.7863`
+- **资源实测**：Params = `289,398`，GFLOPs = `22.507`，总训练耗时 = `9283.8 s`（`2.58 h`），峰值显存 = `8789.1 MiB`（reserved `9164.0 MiB`）。
+- **关键因果诊断（为何训练集大幅领先 `+0.25 dB` 而无增强验证集略低 `-0.11 dB`）**：
+  1. **对齐模块精确生效**：Ep 1–50 验证集持续领先 `exp02`（`+0.63 → +0.21 → +0.03 dB`）；学到的 `spec_resp_local` 变为完全各向同性对称核（上 `-0.025` vs 下 `-0.026`），直接证实 `SubPixelPanAlign` 消除了传感器亚像素位移，并在 `train128` 上使 `rot180/flipV` 鲁棒性即刻提升 `+1.50 dB`；
+  2. **高表达容量遭遇 760 图无增强过拟合墙**：在 `train128[:100]` 上，`r2_exp01` 全面超越 `exp02` 达 **`+0.250 dB`**（`43.142` vs `42.892 dB`），全部 4 个波段均显著提升（尤其是 Band 3 NIR `40.05 → 40.34 dB`, **`+0.29 dB`**！），全部频段 `LL2 / H2 / H1` MSE 均更低（证明 `SubPixelPanAlign` 并未造成高频模糊！）；但其在无增强 760 图上出现 **`+0.31 dB` 训练-验证泛化鸿沟**（`exp02` 仅 `0.00 dB`），证实 `WaveletSubbandFusion`（光谱上下文调制 + 闭环 `e_pan`）的高表达容量需要几何多样性释放。
+
+---
+
+### Exp R2-02 (`r2_exp02_awunet_d4`) — `AWUNet` 单变量开启 `--augmentation d4`（验证亚像素对齐彻底解锁 8× D4 多样性）
+- **模型文件**：`models/aligned_wavelet_unfold.py`（与 `r2_exp01` 完全一致，严格单变量对照）
+- **核心假设**：
+  - Round 1 `exp06_panbase_unfold_d4` 崩塌（Ep 10 `40.78 dB`、Ep 55 `42.10 dB`，落后 `exp02` `-0.56~-1.35 dB`）的根因是 D4 将 WV2 固定亚像素位移旋转为 8 个互相冲突的方向；
+  - `AWUNet` 内置零参数精确 D4 等变 `SubPixelPanAlign`（最大等变误差 `4.14e-6`）+ 居中对称 `8×8` `down_res` + 符号与轴等变 `WaveletSubbandFusion`，可在全部 8 种 D4 变换下将 PAN 精确对齐至 MS 坐标系，从而无冲突地解锁 `760 × 8 = 6,080` 有效训练样本，彻底消除 `r2_exp01` 的 `+0.31 dB` 过拟合鸿沟并释放其 `+0.25~+0.30 dB` 更高表征能力。
+- **训练配方**：`epochs=300`, `bs=4`, `AdamW(lr=4e-4, wd=1e-6)`, `Cosine(eta_min=1e-6)`, `clip=1.0`, `L1`, `seed=123`, **`--augmentation d4`**。
+- **状态**：运行中（预计 `~2.58 h`，约 `12:30 UTC` 完训）。
