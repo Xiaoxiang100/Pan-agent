@@ -322,6 +322,9 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         if args.run is not None:
             run_path(args.run, args.dataset)
         if args.command == "train":
+            deadline = os.environ.get("PAN_PROPOSAL_END")
+            if deadline is not None and not time.time() < float(deadline):
+                raise ValueError("The proposal window closed. New training is disabled.")
             if os.environ.get("PAN_DATASET", args.dataset) != args.dataset:
                 raise ValueError("Training must match the active satellite")
             if args.resume is not None:
