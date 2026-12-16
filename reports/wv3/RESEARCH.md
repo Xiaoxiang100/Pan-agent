@@ -297,3 +297,29 @@ python launch.py --dataset wv3 --model tide_orbit8_bound_log --run r2_log300 --e
 ```bash
 python launch.py --dataset wv3 --model tide_orbit8_axis --run r2_axis300 --epochs 300 --batch-size 4 --workers 0 --seed 123 --lr 0.0005 --eta-min 0.0000001 --weight-decay 0.000001 --clip-norm 1.0 --eval-every 5 --optimizer adamw --loss model --augmentation none --device cuda:0
 ```
+
+#### r2_axis300 实测
+
+| 运行 | epoch | PSNR ↑ | SSIM ↑ | SAM rad ↓ | ERGAS ↓ | SCC ↑ | Q ↑ |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| r2_axis300 | 300 | 31.224195991 | 0.930586769 | 0.069878111 | 2.866805894 | 0.965302519 | 0.892082012 |
+
+`tide_orbit8_axis`，159,668 参数，16.402 GFLOPs。训练计时合计 8444.27 s，程序墙钟 8763.6 s，峰值 allocated / reserved 1101.3 / 1338.0 MiB。干净提交 `3584f95663e1bd6a81f37723da5762cda5890b2b`，权重 `runs/wv3/r2_axis300/checkpoints/bestPSNR.pth`，核对推理清单 SHA-256 为 `39c7861e5bb80034c7c2d3ede842772b4d3541e06dccf8c3fee2589f3c8dc820`。
+
+浮点验证（轮次 / dB）为 55 / 30.913796、100 / 31.003086、150 / 31.068619、200 / 31.143163、250 / 31.197778、290 / 31.216385、295 / 31.218493、300 / 31.219405。
+
+比 r2_bound300 仅高 0.004271 dB，SAM 略好，其他四项均略差。单种子证据不足，未超过 pan600。后续对照不叠加这一改动。
+
+#### 第四带残差是否有跨区域的一致性
+
+`runs/wv3/r2_diagnostics/context.py r2_bound300` 使用原 Patches 接口对 train128 和 test128 全部图做只读前向，不做拟合。训练期间诊断与 r2_axis300 短暂重叠。第四带预测误差在训练/测试的 RMSE 为 0.0393/0.0407，做 3×3 均值仅余 0.0107/0.0116，9×9 后仅余 0.0023/0.0024。首列 RMSE 为 0.0751/0.0774，末列 0.0436/0.0451。首列缺少左邻 PAN，边界条件可能有影响，但首列只占全图的 1/128。BMS 整图 RMSE 在 [0.075,0.1) 的训练/测试组分别有 578/73 张，第四带 RMSE 0.03985/0.04286，同组前三带都略低于训练。该分组未控制所有内容差异。
+
+以预测减 GT 的第四带误差除以整图 RMS，在中心 112×112 内与同样用中心 RMS 标准化的特征相乘，求左右半图均值，再在图间计算两半统计量的 Pearson 相关。训练集上，特征为左邻 PAN 的水平中心差分时相关 0.669，垂直差分 0.457；特征为预测减 BMS 四个通道时为 0.749/0.735/0.785/0.744。第三通道对应的上下半图相关亦为 0.770，间隔两个 28×28 小块的区域对相关 0.392。测试集上第三通道左右/上下相关 0.523/0.391。说明虽然残差主要位于高频，但细节注入的误差模式在空间远处仍有共同变化；不保证仅用输入可推断这些变化。
+
+### r2_scene300 · L2 全图统计调节局部门控
+
+在 r2_bound300 每段第二个残差块中，对 32 个输入通道分别计算空间均值除以 RMS、log RMS，RMS 的平方含 1e-4 稳定项。每段独立零初始化 32×64 线性映射，经 tanh 得到每图 32 个偏置，加到原局部门的 sigmoid 前。只增加 16,384 参数。统计只沿单图空间维计算，无跨样本依赖或测试适配。保留原混合损失，验证同长度下是否改善 PSNR。seed 123 比较构建后 RNG 一致，初始 64×96、512×512 输出有限、与 r2_bound300 最大差为 0，新增参数全部获得非零有限梯度。统计和加偏置按 8×32×128²×4 约 0.017 GFLOPs 另计。L2 待所有者在 WV2、GF2 回验，尤其注意全图尺度对统计的影响。
+
+```bash
+python launch.py --dataset wv3 --model tide_orbit8_scene --run r2_scene300 --epochs 300 --batch-size 4 --workers 0 --seed 123 --lr 0.0005 --eta-min 0.0000001 --weight-decay 0.000001 --clip-norm 1.0 --eval-every 5 --optimizer adamw --loss model --augmentation none --device cuda:0
+```
