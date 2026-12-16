@@ -323,3 +323,23 @@ python launch.py --dataset wv3 --model tide_orbit8_axis --run r2_axis300 --epoch
 ```bash
 python launch.py --dataset wv3 --model tide_orbit8_scene --run r2_scene300 --epochs 300 --batch-size 4 --workers 0 --seed 123 --lr 0.0005 --eta-min 0.0000001 --weight-decay 0.000001 --clip-norm 1.0 --eval-every 5 --optimizer adamw --loss model --augmentation none --device cuda:0
 ```
+
+#### r2_scene300 实测
+
+| 运行 | epoch | PSNR ↑ | SSIM ↑ | SAM rad ↓ | ERGAS ↓ | SCC ↑ | Q ↑ |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| r2_scene300 | 290 | 31.446046252 | 0.933152171 | 0.068305539 | 2.790977629 | 0.967251238 | 0.895652188 |
+
+`tide_orbit8_scene`，142,644 参数，16.402 GFLOPs。训练计时合计 9853.56 s，程序墙钟 10182.4 s，峰值 allocated / reserved 1229.1 / 1446.0 MiB。干净提交 `ab336c8212c5299ba433b290b52e785c79b18bcc`，权重 `runs/wv3/r2_scene300/checkpoints/bestPSNR.pth`，核对推理清单 SHA-256 为 `2724e039f8d5caed51d85d43fa42207dcc5b7dc4f3c0c4aa4755dffc3977ef4b`。
+
+浮点验证（轮次 / dB）为 55 / 31.136203、100 / 31.247922、150 / 31.353766、200 / 31.393848、250 / 31.430835、290 / 31.438747、295 / 31.437734、300 / 31.437462。
+
+**正式达到目标。** 比最高历史主训 pan600 提升 0.210842 dB，比直接对照 r2_bound300 提升 0.226121 dB，两者六项均改善。与后者逐图配对，178/200 改善，差值的 p05/中位/p95 为 −0.0460/0.1969/0.5444 dB。四带合并像素 RMSE（255 刻度）从 4.836/6.929/6.336/10.373 降至 4.655/6.699/6.195/10.165，全部 16 个相位改善。绝对误差 ≥16 的元素占比由 5.089% 降至 4.755%。仍有 22 张未提升，第四带占逐图平方误差均值的 49.12%。对照同时增加了参数，不能将全部提升归因于统计量本身。配对记录在 runs/wv3/r2_diagnostics/scene_pairs.log。
+
+### r2_scene600 · L1 匹配时长
+
+在第 250→290 轮仍有 0.00791 dB 浮点增益，后十轮回落约 0.00128 dB。此前 pan300 延至 pan600 的提升为 0.03340 dB。为与最高历史主训匹配时长，并检验全图门控能否在更长退火周期进一步改善，固定结构与其余配方，从随机初始化完整训练 600 轮。比较 pan600 和已达标的 r2_scene300，按正式分择优。视曲线决定是否有必要短续训，保留已达标权重。
+
+```bash
+python launch.py --dataset wv3 --model tide_orbit8_scene --run r2_scene600 --epochs 600 --batch-size 4 --workers 0 --seed 123 --lr 0.0005 --eta-min 0.0000001 --weight-decay 0.000001 --clip-norm 1.0 --eval-every 5 --optimizer adamw --loss model --augmentation none --device cuda:0
+```
