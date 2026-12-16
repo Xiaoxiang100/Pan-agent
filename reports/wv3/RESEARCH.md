@@ -238,3 +238,31 @@ python launch.py --dataset wv3 --model tide_orbit8_joint --run joint300 --epochs
 ```bash
 python launch.py --dataset wv3 --model tide_orbit8_bound --run r2_bound300 --epochs 300 --batch-size 4 --workers 0 --seed 123 --lr 0.0005 --eta-min 0.0000001 --weight-decay 0.000001 --clip-norm 1.0 --eval-every 5 --optimizer adamw --loss model --augmentation none --device cuda:0
 ```
+
+#### 补充诊断
+
+`runs/wv3/r2_diagnostics/probe.py` 读 joint300 的 bestPSNR 和 last，按原顺序对训练集 538 批仅前反传，不更新参数。两者都没有出现非有限值。第 55→58 轮，第八段乘积差的全局绝对最大值从 8.118 到 92.733，投影后从 31.229 到 396.13，最终预测最大绝对值从 1.510 到 3.513，裁剪前总梯度范数最大值从 0.173 到 0.464。第 58 轮上述投影后极值出现在第 170 批，该批量化 L1 0.0171、log MSE / 255 为 −0.0271，混合损失 −0.0050，无法单凭平均损失识别局部放大。
+
+`runs/wv3/r2_diagnostics/compare.py pan300 pan600` 对全部 200 张正式 TIFF 与 GT 汇总，复算均分与正式值吻合。延至 600 轮有 155 张改善，差值 p05/50/95 为 −0.08358/+0.03392/+0.11975 dB。逐图各带平方误差份额取均值，pan600 四带为 11.05%、22.03%、18.49%、48.44%。0–255 刻度下绝对误差 ≥16 的元素占 5.08%，贡献绝对误差的 24.66% 和平方误差的 55.03%。pan300 对应为 5.13%、24.81%、55.19%，长训下仍保留相似误差结构。
+
+对每张图的量化输出误差 e（255 刻度），两项损失对输出梯度的 L2 范数比 L1/(log MSE / 255) 约为 sqrt(mean(e!=0) × mean(e²))/2（略去 1e-8 稳定项）。pan600 的 p10/50/90 为 2.254/3.609/4.274。该估计只用已导出误差代数计算，未对测试集反传。等权混合损失在 WV3 更受 L1 主导，对大误差的权重可能不足。若本次未达标，在稳定模型上优先检验现有逐图量化对数 MSE 损失。
+
+#### r2_bound300 实测
+
+| 运行 | epoch | PSNR ↑ | SSIM ↑ | SAM rad ↓ | ERGAS ↓ | SCC ↑ | Q ↑ |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| r2_bound300 | 300 | 31.219925066 | 0.930787866 | 0.069915339 | 2.866387071 | 0.965457755 | 0.892702103 |
+
+`tide_orbit8_bound`，126,260 参数，16.402 GFLOPs。训练计时合计 8213.94 s，程序墙钟 8461.1 s，峰值 allocated / reserved 1100.9 / 1336.0 MiB。干净提交 `78ba98ac45cee389f7aa91f077dfba40e2dd4ea2`，权重 `runs/wv3/r2_bound300/checkpoints/bestPSNR.pth`，核对推理清单 SHA-256 为 `c90962fd3fe260f5be387af7f6f6f543354abc2c4fba254347ab820449526b77`。
+
+浮点验证（轮次 / dB）为 55 / 30.873151、100 / 31.033753、150 / 31.108074、200 / 31.141259、250 / 31.184961、290 / 31.208286、295 / 31.211015、300 / 31.212082。
+
+与 pan300 相比六项改善，PSNR +0.018117 dB，低于 pan600 0.015280 dB。完成训练支持此次局部修复可行，单次运行无法区分裁剪和乘积差各自的精度收益，也不能排除波动。保留此模型作为下一组对照。最佳轮次已抵达训练上限。
+
+### r2_log300 · L1 损失对照
+
+按上述大误差占比和梯度范数诊断，直接复用 WV2 代码中 tide_orbit8_qlog 的量化逐图 log MSE / 255，去掉 L1 项。保留直通估计，仍只训练使用量化，其他配置与 r2_bound300 一致，前向调用同一个 build。验证能否提高平均正式 PSNR，并注意小误差、SAM 和 SSIM 的代价。
+
+```bash
+python launch.py --dataset wv3 --model tide_orbit8_bound_log --run r2_log300 --epochs 300 --batch-size 4 --workers 0 --seed 123 --lr 0.0005 --eta-min 0.0000001 --weight-decay 0.000001 --clip-norm 1.0 --eval-every 5 --optimizer adamw --loss model --augmentation none --device cuda:0
+```
