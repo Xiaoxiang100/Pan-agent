@@ -343,3 +343,23 @@ python launch.py --dataset wv3 --model tide_orbit8_scene --run r2_scene300 --epo
 ```bash
 python launch.py --dataset wv3 --model tide_orbit8_scene --run r2_scene600 --epochs 600 --batch-size 4 --workers 0 --seed 123 --lr 0.0005 --eta-min 0.0000001 --weight-decay 0.000001 --clip-norm 1.0 --eval-every 5 --optimizer adamw --loss model --augmentation none --device cuda:0
 ```
+
+#### r2_scene600 实测
+
+| 运行 | epoch | PSNR ↑ | SSIM ↑ | SAM rad ↓ | ERGAS ↓ | SCC ↑ | Q ↑ |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| r2_scene600 | 580 | 31.471914507 | 0.933662129 | 0.067817745 | 2.785574826 | 0.967372356 | 0.896265583 |
+
+`tide_orbit8_scene`，142,644 参数，16.402 GFLOPs。训练计时合计 19512.70 s，程序墙钟 20056.4 s，峰值 allocated / reserved 1229.1 / 1446.0 MiB。干净提交 `1c6bae92989ce7ad234ac15a1c4df445809a4f57`，权重 `runs/wv3/r2_scene600/checkpoints/bestPSNR.pth`，核对推理清单 SHA-256 为 `73b37b4318ea61ef7136a690c59944e112541612a2e29eb455b1668e4b9c7197`。
+
+浮点验证（轮次 / dB）为 55 / 31.106163、100 / 31.249730、150 / 31.288691、200 / 31.330275、250 / 31.360036、300 / 31.390734、400 / 31.425932、500 / 31.457700、550 / 31.459570、580 / 31.466197、590 / 31.466100、595 / 31.465939、600 / 31.465873。
+
+r2_scene600 相比 r2_scene300 六项改善，PSNR +0.025868 dB；同为 600 轮，比 pan600 高 0.236710 dB。最佳第 580 轮至最后一轮浮点分回落 0.000324 dB，训练损失由 −0.00485150 降至 −0.00485265，已接近平台。保留新最佳。
+
+### r2_short20 · L1 逐轮正式评测
+
+主训选权分 31.466197 和正式分 31.471915 的差距大于浮点尾段波动。用原生 Resume 流程检验此处量化选权能否再改善。不改结构，从 r2_scene600 第 580 轮 bestPSNR.pth 恢复网络和优化器，沿用最佳轮学习率 1.6094591839778333e−6，余弦退火至 1e−7。min(20,600−580)=20，全部继承原配置，无增强。保留绝对第 581–600 轮每个权重，逐一正式评分，并与主训按相同指标择优。
+
+```bash
+python launch.py --dataset wv3 --run r2_short20 --resume r2_scene600 --augmentation none --device cuda:0
+```

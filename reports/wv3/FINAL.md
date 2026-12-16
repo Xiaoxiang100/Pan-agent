@@ -1,6 +1,6 @@
 # WV3 第 2 轮交付
 
-**tide_orbit8_scene 达到 WV3 目标。** 在 test128 全部 200 张图上，`r2_scene300` 第 290 轮的 NewPan 平均 PSNR 为 **31.446046 dB**，高于 31.4 dB 目标 0.046046 dB，高于任务给定的同协议 MMMamba 31.23 dB 约 0.216 dB。第一轮最优 pan600 为 31.235205 dB。本轮提升 0.210842 dB，六项均改善。
+**tide_orbit8_scene 达到 WV3 目标。** 在 test128 全部 200 张图上，`r2_scene300` 第 290 轮达到 31.446046 dB。延至 600 轮后，`r2_scene600` 第 580 轮的 NewPan 平均 PSNR 为 **31.471915 dB**，高于 31.4 dB 目标 0.071915 dB，高于任务给定的同协议 MMMamba 31.23 dB 约 0.242 dB。第一轮最优 pan600 为 31.235205 dB。本轮提升 0.236710 dB，六项均改善。
 
 ## 正式评测
 
@@ -14,6 +14,7 @@
 | r2_log300 | 300 | 31.170567720 | 0.929895336 | 0.070659111 | 2.887671489 | 0.964840203 | 0.891563368 |
 | r2_axis300 | 300 | 31.224195991 | 0.930586769 | 0.069878111 | 2.866805894 | 0.965302519 | 0.892082012 |
 | r2_scene300 | 290 | 31.446046252 | 0.933152171 | 0.068305539 | 2.790977629 | 0.967251238 | 0.895652188 |
+| r2_scene600 | 580 | 31.471914507 | 0.933662129 | 0.067817745 | 2.785574826 | 0.967372356 | 0.896265583 |
 
 `joint300` 在第 59 轮出现非有限梯度，未得到正式成绩。第一轮归档保留在标签 `wv3-r1-owner-recovery`。逐轮配方、哈希、原始故障和诊断见 [研究记录](RESEARCH.md)。
 
@@ -26,6 +27,7 @@
 ## 权重与复现
 
 - 模型入口 `models/tide_orbit8_scene.py`。参数 142,644，统一 FP32 batch 1、128×128 前向估算 16.402 GFLOPs，MMMamba 为 330,460 和 15.456 GFLOPs。统计池化、抗混叠缩小和逐元素开销详见研究记录。单次前向，无 TTA 或集成。
+- `runs/wv3/r2_scene600/checkpoints/bestPSNR.pth` 的 SHA-256 为 `73b37b4318ea61ef7136a690c59944e112541612a2e29eb455b1668e4b9c7197`。训练提交 `1c6bae92989ce7ad234ac15a1c4df445809a4f57`。程序墙钟 20,056.4 s，峰值 allocated / reserved 为 1229.1 / 1446.0 MiB。
 - `runs/wv3/r2_scene300/checkpoints/bestPSNR.pth` 的 SHA-256 为 `2724e039f8d5caed51d85d43fa42207dcc5b7dc4f3c0c4aa4755dffc3977ef4b`。训练提交 `ab336c8212c5299ba433b290b52e785c79b18bcc`。程序墙钟 10,182.4 s，峰值 allocated / reserved 为 1229.1 / 1446.0 MiB。
 - 从头训练只使用 WV3 train128 2150 对，原顺序，cuda:0，NVIDIA A800-SXM4-80GB。训练损失等权混合模拟截断量化后的 L1 与逐图 log(MSE + 1e-8) / 255，量化用直通梯度。保留 PIL 4 倍 bicubic 降采样和上采样。首轮及每 5 轮浮点验证选权，原流程将预测裁剪至 [0,1]、乘 255、直接截断为 uint8，以四带 CMYK TIFF 调用冻结 NewPan。所有训练和评测关闭增强。
 
@@ -33,8 +35,8 @@
 
 ```bash
 python profile_models.py tide_orbit8_scene
-python run.py evaluate --dataset wv3 --run r2_scene300 --checkpoint best --label "r2_verify_$(date +%s)" --device cuda:0
-python launch.py --dataset wv3 --model tide_orbit8_scene --run "r2_repro300_$(date +%s)" --epochs 300 --batch-size 4 --workers 0 --seed 123 --lr 0.0005 --eta-min 0.0000001 --weight-decay 0.000001 --clip-norm 1.0 --eval-every 5 --optimizer adamw --loss model --augmentation none --device cuda:0
+python run.py evaluate --dataset wv3 --run r2_scene600 --checkpoint best --label "r2_verify_$(date +%s)" --device cuda:0
+python launch.py --dataset wv3 --model tide_orbit8_scene --run "r2_repro600_$(date +%s)" --epochs 600 --batch-size 4 --workers 0 --seed 123 --lr 0.0005 --eta-min 0.0000001 --weight-decay 0.000001 --clip-norm 1.0 --eval-every 5 --optimizer adamw --loss model --augmentation none --device cuda:0
 ```
 
 ## 三卫星总览
@@ -43,6 +45,6 @@ python launch.py --dataset wv3 --model tide_orbit8_scene --run "r2_repro300_$(da
 |---|---|---|---:|---:|---:|
 | [WV2](../../FINAL.md) | tide_orbit8_mix | w23-orbit8-mix / 255 | 80 | 43.042364 | 42.2846 |
 | [GF2](../gf2/FINAL.md) | tide_orbit8_mix | short01 / 229 | 200 | 48.822173 | 47.99 |
-| WV3 | tide_orbit8_scene | r2_scene300 / 290 | 200 | 31.446046 | 31.23 |
+| WV3 | tide_orbit8_scene | r2_scene600 / 580 | 200 | 31.471915 | 31.23 |
 
 **收卷后须由实验所有者在 WV2 和 GF2 回验 L2 一致性。** 以上为各自独立训练的历史与本阶段最优值。共用宏观架构，WV3 的 PAN 入口、有界乘积观测和全图门控尚未在前两颗卫星验证。原生全分辨率仅做尺寸和数值快检，未测 Dλ、Ds、QNR。全图门控使用单图统计，整幅图与分块推理可能产生不同结果。test128 用于反复选权和开发，本结果限一个种子及当前基准。
