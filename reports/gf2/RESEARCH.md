@@ -96,3 +96,24 @@
 - **运行命令**（与 `r2_exp01_l1_model60` 严格同口径 60 轮对照）：
   `python launch.py --dataset gf2 --model awunet_v2_s2 --run r2_exp02_l2_v2s2_60 --epochs 60 --batch-size 4 --lr 4e-4 --eta-min 1e-7 --weight-decay 1e-6 --clip-norm 1.0 --augmentation d4 --loss model --eval-every 5`
 - **状态**：运行中（预计 `~3.5 h` 完工）。
+
+#### Exp GF2-R2-02 实测结果与机理核验（`r2_exp02_l2_v2s2_60`，`awunet_v2_s2`，60 轮）— 仅 60 轮反超原版 300 轮！
+- **NewPan 正式 6 项指标（200 图，best epoch = `40`，`val_psnr_float = 49.5082 dB`）**：
+  - **PSNR**: **`47.7943 dB`**（较同口径 60 轮 L1 对照 `r2_exp01` `47.2220 dB` 暴涨 **`+0.5723 dB`**；仅 60 轮即已反超首轮 300 轮原版 `gf2_exp01` `47.6378 dB` 达 **`+0.1565 dB`**！）
+  - **SSIM**: **`0.9900`**（`0.989959`，超 `r2_exp01` `+0.00192`）
+  - **SAM**: **`0.0098 rad`**（`0.009815 rad`，较 `r2_exp01` 降 `-0.00079 rad`）
+  - **ERGAS**: **`0.5180`**（`0.518004`，较 `r2_exp01` 降 `-0.0351`）
+  - **SCC**: **`0.9618`**（`0.961848`，超 `r2_exp01` `+0.00244`）
+  - **Q**: **`0.7995`**（`0.799493`，超 `r2_exp01` `+0.00869`）
+- **资源实测**：Params = `543,194`（严格零新增参数），总耗时 = `11,835.6 s`（`3.29 h`，单轮约 `175.5 s`），峰值显存 = `15,491.6 MiB` alloc / `15,930.0 MiB` resv。
+- **深度体检验证（`gf2/train128`, N=200，`runs/gf2/.diag/diag_r2_exp02.log`）**：
+  1. **展开闭环彻底复活、逐阶段单调上升**：`bms 41.76 → panbase 45.91 → st0 46.53 (+0.62) → st1 47.84 (+1.31) → st2 49.17 (+1.33) → st3 49.52 (+0.35) → final 49.78 dB`（彻底终结原版 `st0` 骤降 `-5.13 dB` 至 `40.74 dB` 的坍塌！）。
+  2. **前 15 轮坍塌彻底消除**：Epoch 1 即达 `48.0755 dB`（超原版 `r2_exp01` Epoch 1 `44.4625 dB` 达 **`+3.6130 dB`**），Epoch 5（`48.59 dB`）即追平原版 60 轮全程峰值。
+  3. **四波段物理通道全面激活**：`pan_base.alpha_proj = [0.234, 0.986, 0.986, 0.811]`、`spec_adj = [0.260, 0.438, 0.365, 0.381]`、`spec_resp_1x1.bias = -0.0003`（零直流偏置）。
+  4. **误差尾部收敛**：`RMSE/MAE` 由 `1.4873` 降至 **`1.4143`**；浮点→uint8 落差由 `-2.15 dB` 收敛至 **`-1.71 dB`**（逼近无偏高斯理论极限）；60 轮训练集与验证集差距仅 `0.18 dB` uint8（`47.98 vs 47.79 dB`），仍有充沛长训爬坡空间。
+
+### Exp GF2-R2-03 (`r2_exp03_v2s2_main300`) — `awunet_v2_s2` 300 轮全量主训冲刺 `48.0–48.1+ dB`
+- **目的**：将经严格 60 轮消融验证暴涨 `+0.5723 dB` 的零参数 L2 微创修复架构 `awunet_v2_s2` 拉满 **`300 ep`**（`203,400` 步，沿用验证稳定的 `--lr 4e-4 --eta-min 1e-7 --loss model --augmentation d4`），预计约 `14.9 h` 完工（约 `2026-12-18T01:20 UTC`，早于 `proposal_end 02:24 UTC` 约 1 小时，预留充足时间在主训达 `47.9+ dB` 后启动 `min(20, 300 - best_epoch)` 轮 Resume 冲刺）。
+- **运行命令**：
+  `python launch.py --dataset gf2 --model awunet_v2_s2 --run r2_exp03_v2s2_main300 --epochs 300 --batch-size 4 --lr 4e-4 --eta-min 1e-7 --weight-decay 1e-6 --clip-norm 1.0 --augmentation d4 --loss model --eval-every 5`
+- **状态**：运行中（预计 `~14.9 h` 完工）。
