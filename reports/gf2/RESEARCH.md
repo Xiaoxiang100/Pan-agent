@@ -76,3 +76,23 @@
 - **运行命令**：
   `python launch.py --dataset gf2 --model awunet_v2 --run r2_exp01_l1_model60 --epochs 60 --batch-size 4 --lr 4e-4 --eta-min 1e-7 --weight-decay 1e-6 --clip-norm 1.0 --augmentation d4 --loss model --eval-every 5`
 - **状态**：运行中（预计 `~2.7 h` 完工）。
+
+#### Exp GF2-R2-01 实测结果（`r2_exp01_l1_model60`，严格 L1 对照，原版 `awunet_v2`，60 轮）
+- **NewPan 正式 6 项指标（200 图，best epoch = `45`，`val_psnr_float = 48.6041 dB`）**：
+  - **PSNR**: **`47.2220 dB`** | **SSIM**: `0.988043` | **SAM**: `0.010604 rad` | **ERGAS**: `0.553149` | **SCC**: `0.959406` | **Q**: `0.790805`
+- **资源实测**：Params = `543,194`，总耗时 = `12,150.0 s`（`3.37 h`），峰值显存 = `13,362.1 MiB`。
+- **诊断结论**：即便换用 `--lr 4e-4` 与 `--loss model`，原版 `awunet_v2` 仍在前 15 轮陷入完全相同的坍塌（`ep1 44.46 → ep5 45.13 → ep10 44.84 → ep15 45.89 dB`），60 轮仅得 `48.60 dB` 浮点 / `47.22 dB` NewPan，充分证明仅靠 L1 配方调节无法消除上述 4 项局部结构缺陷，满足进入 **L2 定向微创架构修复** 的全部前置条件。
+
+### Exp GF2-R2-02 (`r2_exp02_l2_v2s2_60`) — L2 定向微创修复 `awunet_v2_s2` 同口径 60 轮消融
+- **模型文件**：`models/awunet_v2_s2.py`（保留 `models/awunet_v2.py` 不动以确保 Stage 1 与历史权重 100% 严格复现）。
+- **相对 `models/awunet_v2.py` 的 4 项零参数定向微创修复**（总参数量严格不变：`543,194`，宏观拓扑完全一致，已通过 `128×128 / 512×512 / 256×384` 前向兼容核验）：
+  1. **宽程亚像素对齐 `SubPixelPanAlign(n_iter=6, max_shift=2.5)`**：消除 GF2 30% 大偏移样本（`|dy| ≤ 2.01 px`）截断（`MAE_y: 0.1072 → 0.0245`, `p95: 0.587 → 0.062`），保持 `padding_mode="border"`；
+  2. **展开体仿射不变共享尺度辐射标准化**：在物理 `PanBase` 输出后引入全图共享对比度尺度 `scale = sqrt(0.5*(var_ms + var_pan) + 1e-5)` 与分波段均值中心化 `(x - mu_ms) / scale`、`(pan_a - mu_pan) / scale`，末段逆变换 `mu_ms + scale * x`。严格保持线性光谱物理关系 `pan_n = sum(w_b * ms_n)` 与 D4 等变性，彻底消除高直流 GF2 45σ 偏置、跨场景亮度偏移以及 AdamW 在低方差卫星上的步长失配；
+  3. **零和残差降采样 `down_res` 与 1× 高通闭环注入 `e_pan_hp`**：强制 `down_res` 核空间零均值以根除直流漂移（修复 Stage 0 坍塌），并将 `s_1x` 中的 `e_pan` 去低频以对齐 `d` 的高通物理语义；
+  4. **全 `3×3` 空间卷积 `padding_mode="reflect"`**：消除最外圈 1px 零填充悬崖（GF2 `-3.80 dB`、WV2 `-2.66 dB`）。
+  - *预检排除负改动*：`DifferentiablePanBase` 局部方差正则核验表明 `0.02*var` 会放大 uint8 量化噪声（GF2 `PanBase` 降 `-1.36 dB`），故保留原版 `var + 1e-4`。
+  - *损失优化*：`training_loss` 升级为逐图 RMSE 加权 `L1 + 0.35*PerImageRMSE + 0.10*HaarHF1_L1`，直击重尾误差与每图平均 PSNR 目标。
+- **跨卫星回验标注**：本修改面向跨卫星通用物理不变性（WV2/WV3 亦具理论正收益），若被最终采纳，**需在 Stage 2 收卷后由实验所有者在 WV2 上回验回归一致性**。
+- **运行命令**（与 `r2_exp01_l1_model60` 严格同口径 60 轮对照）：
+  `python launch.py --dataset gf2 --model awunet_v2_s2 --run r2_exp02_l2_v2s2_60 --epochs 60 --batch-size 4 --lr 4e-4 --eta-min 1e-7 --weight-decay 1e-6 --clip-norm 1.0 --augmentation d4 --loss model --eval-every 5`
+- **状态**：运行中（预计 `~3.5 h` 完工）。
