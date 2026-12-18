@@ -117,3 +117,20 @@
 - **运行命令**：
   `python launch.py --dataset gf2 --model awunet_v2_s2 --run r2_exp03_v2s2_main300 --epochs 300 --batch-size 4 --lr 4e-4 --eta-min 1e-7 --weight-decay 1e-6 --clip-norm 1.0 --augmentation d4 --loss model --eval-every 5`
 - **状态**：运行中（预计 `~14.9 h` 完工）。
+
+#### Exp GF2-R2-03 实测结果（`r2_exp03_v2s2_main300`，`awunet_v2_s2`，300 轮）— 强势突破 `48.3377 dB`！
+- **NewPan 正式 6 项指标（200 图，best epoch = `205`，`val_psnr_float = 50.1224 dB`）**：
+  - **PSNR**: **`48.3377 dB`**（`48.337661 dB` — 大幅突破 `48.0–48.1 dB` 阶段目标 **`+0.24 ~ +0.34 dB`**，超越公开 SOTA `mmmamba 47.99 dB` 达 **`+0.3477 dB`**，较同参数量/同 300 轮原版 `gf2_exp01` `47.6378 dB` 暴涨 **`+0.6999 dB`**！）
+  - **SSIM**: **`0.9910`**（`0.991049`，刷新纪录，超 `gf2_exp01` `+0.000469`）
+  - **SAM**: **`0.0094 rad`**（`0.009391 rad` / `0.5380°`，与 `gf2_exp01` `0.009380` 持平）
+  - **ERGAS**: **`0.4909`**（`0.490927`，首次跌破 `0.50`，较 `gf2_exp01` `0.5090` 降低 `-0.0181`）
+  - **SCC**: **`0.9644`**（`0.964402`，刷新纪录，超 `gf2_exp01` `+0.000411`）
+  - **Q**: **`0.8058`**（`0.805817`，刷新纪录，超 `gf2_exp01` `+0.000618`）
+- **资源实测**：Params = `543,194`（严格零新增参数，仅占 `1.5M` 预算 `36.2%`），总墙钟耗时 = `55,626.0 s`（`15.45 h`），峰值显存 = `15,491.6 MiB` alloc / `15,930.0 MiB` resv；权重路径 `runs/gf2/r2_exp03_v2s2_main300/checkpoints/bestPSNR.pth`。
+- **收敛特征**：全程稳健零过拟合（ep 115 破 `50.03 dB` 浮点，ep 205 达峰值 `50.1224 dB`，尾段 ep 270–300 稳定维持 `50.112–50.122 dB`）。
+
+### Exp GF2-R2-04 (`r2_exp04_v2s2_resume20`) — 可选 20 轮 Resume 逐轮 NewPan 精细冲刺
+- **目的**：主训已大幅突破目标并锁定 `48.3377 dB`（`best_epoch = 205 < 300`），趁距 `proposal_end (02:24:03 UTC)` 仍有约 25 分钟窗口，按规范从 `r2_exp03_v2s2_main300/checkpoints/bestPSNR.pth`（ep 205）续训 `min(20, 300 - 205) = 20` 轮（余弦退火至 `1e-7`），完整保留并逐一执行 20 个续训权重（ep 206–225）的 NewPan 正式 6 项评测，与主训结果全局择优。
+- **运行命令**：
+  `python launch.py --dataset gf2 --run r2_exp04_v2s2_resume20 --resume r2_exp03_v2s2_main300`
+- **状态**：运行中（预计 `~1.8 h` 完成全部 20 轮续训与 20 次 NewPan 正式评测）。
