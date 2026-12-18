@@ -1,0 +1,1 @@
+{"state": "starting", "pid": 497237, "host": "rack-wlf2-ge26-176.idchb2az2.hb2.kwaidc.com", "model": "tide_deep", "epochs": 300, "started_at": "2026-12-14T15:15:48+00:00", "launch_log": "runs/.launch/w14-deep-none.log"}

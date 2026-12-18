@@ -1,0 +1,5 @@
+model=conv_baseline params=652,044 train=760 test=80 steps/epoch=190 device=cuda:0 augmentation=none
+epoch=1/1 steps=190 loss=0.0320705 val_psnr=35.1932 seconds=29.90
+/opt/env/lib/python3.10/site-packages/torch/_utils.py:831: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.  To access UntypedStorage directly, use tensor.untyped_storage() instead of tensor.storage()
+  return self.fget.__get__(instance, owner)()
+NewPan images=80 psnr=35.153340 ssim=0.926718 sam_rad=0.043548 ergas=1.986316 scc=0.869280 q=0.638093

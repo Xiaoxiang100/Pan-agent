@@ -1,0 +1,10 @@
+{
+  "time": 1797452658.1268752,
+  "round": "stage3_wv3_r2_20261216T024907476610Z",
+  "errors": [],
+  "local": "/var/tmp/syx-wv3-r2-recovery.NYm0PCjs",
+  "finished": true,
+  "free_GiB": 42086.7,
+  "state": "completed",
+  "decision": "target_reached_all"
+}

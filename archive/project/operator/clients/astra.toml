@@ -1,0 +1,19 @@
+# GPT Astra isolated client config (used by operator/handoff.py via codex exec --ignore-user-config)
+# All host tools are disabled via --disable shell_tool/browser_use/computer_use/apps,
+# and pan_room itself enforces chroot + seccomp + UID isolation on ge26-176.
+model = "gpt-6.3-astra"
+model_reasoning_effort = "high"
+approval_policy = "never"
+sandbox_mode = "danger-full-access"
+
+[mcp_servers.pan_room]
+command = "/opt/conda/bin/python"
+args = ["-B", "/m2v_intern/shengyu03/syx/auto_research/operator/mcp_room.py", "astra"]
+startup_timeout_sec = 30
+tool_timeout_sec = 600
+
+[mcp_servers.pan_room.env]
+https_proxy = "http://127.0.0.1:7890"
+HTTPS_PROXY = "http://127.0.0.1:7890"
+http_proxy = "http://127.0.0.1:7890"
+HTTP_PROXY = "http://127.0.0.1:7890"

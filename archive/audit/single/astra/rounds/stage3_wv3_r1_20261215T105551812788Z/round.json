@@ -1,0 +1,15 @@
+{
+  "status": "running",
+  "participants": [
+    "astra"
+  ],
+  "stage": "stage3_wv3",
+  "round": 1,
+  "pid": 592063,
+  "start": 1797332151.2977197,
+  "end": 1797418551.2977197,
+  "proposal_end": 1797418551.2977197,
+  "hard_end": 1797432951.2977197,
+  "budget_hours": 24.0,
+  "grace_hours": 4.0
+}

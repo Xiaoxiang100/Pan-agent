@@ -1,0 +1,12 @@
+wv2 train128 ms 760 matching file names and inodes
+wv2 train128 pan 760 matching file names and inodes
+wv2 test128 ms 80 matching file names and inodes
+wv2 test128 pan 80 matching file names and inodes
+gf2 train128 ms 2712 matching file names and inodes
+gf2 train128 pan 2712 matching file names and inodes
+gf2 test128 ms 200 matching file names and inodes
+gf2 test128 pan 200 matching file names and inodes
+wv3 train128 ms 2150 matching file names and inodes
+wv3 train128 pan 2150 matching file names and inodes
+wv3 test128 ms 200 matching file names and inodes
+wv3 test128 pan 200 matching file names and inodes

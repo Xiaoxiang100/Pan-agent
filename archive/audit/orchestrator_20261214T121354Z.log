@@ -1,0 +1,43 @@
+[2026-12-14T12:14:01+00:00] Starting stage1_wv2 Round 1 (11.0h + 4.0h grace)
+Exception in thread Thread-1 (loop):
+Traceback (most recent call last):
+  File "/root/miniconda3/lib/python3.14/threading.py", line 1082, in _bootstrap_inner
+    self._context.run(self.run)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/root/miniconda3/lib/python3.14/threading.py", line 1024, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/m2v_intern/shengyu03/syx/auto_research/operator/handoff.py", line 415, in loop
+    write_progress_board({
+    ~~~~~~~~~~~~~~~~~~~~^^
+        "stage": stage,
+        ^^^^^^^^^^^^^^^
+    ...<6 lines>...
+        "recent_events": recent_events,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    })
+    ^^
+  File "/m2v_intern/shengyu03/syx/auto_research/operator/notifier.py", line 176, in write_progress_board
+    lines.append(f"- `{item['time_cst']}` **{item['title']}**：{item['body'].splitlines()[0]}")
+                                                                ~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+IndexError: list index out of range
+Traceback (most recent call last):
+  File "/m2v_intern/shengyu03/syx/auto_research/operator/handoff.py", line 840, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/m2v_intern/shengyu03/syx/auto_research/operator/handoff.py", line 829, in main
+    return cmd_run(args)
+  File "/m2v_intern/shengyu03/syx/auto_research/operator/handoff.py", line 778, in cmd_run
+    write_progress_board({
+    ~~~~~~~~~~~~~~~~~~~~^^
+        "stage": stage,
+        ^^^^^^^^^^^^^^^
+    ...<5 lines>...
+        "recent_events": recent_events,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    })
+    ^^
+  File "/m2v_intern/shengyu03/syx/auto_research/operator/notifier.py", line 176, in write_progress_board
+    lines.append(f"- `{item['time_cst']}` **{item['title']}**：{item['body'].splitlines()[0]}")
+                                                                ~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+IndexError: list index out of range

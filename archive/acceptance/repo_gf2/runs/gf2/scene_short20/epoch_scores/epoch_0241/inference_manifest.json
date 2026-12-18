@@ -1,0 +1,11 @@
+{
+  "model": "tide_orbit8_scene",
+  "checkpoint": "/m2v_model/shengyu03/syx/auto_research/acceptance/astra_scene_820b16f0_20261217/repo_gf2/runs/gf2/scene_short20/checkpoints/epoch_0241.pth",
+  "checkpoint_sha256": "7db72483b48f2c69b4fc7761ae7b3fc96d8c1f8fdfd2425a788e9191430b6edc",
+  "checkpoint_epoch": 241,
+  "images": 200,
+  "split_order_sha256": "180649e8bccc2a0aa397dc0ba6cbfaad4608d0b1a40769fa8e11726b28aff805",
+  "device": "cuda:0",
+  "wall_seconds": 11.420456118881702,
+  "conversion": "prediction.clamp(0,1) * 255 -> np.uint8"
+}

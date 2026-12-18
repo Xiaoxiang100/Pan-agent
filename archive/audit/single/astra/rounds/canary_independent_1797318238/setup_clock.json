@@ -1,0 +1,15 @@
+{
+  "status": "stopped",
+  "participants": [
+    "astra"
+  ],
+  "stage": "stage2_gf2",
+  "round": 1,
+  "pid": 568458,
+  "start": 1797318231.8213959,
+  "end": 1797318301.8213959,
+  "proposal_end": 1797318301.8213959,
+  "hard_end": 1797318316.8213959,
+  "budget_hours": 0.019444444444444445,
+  "grace_hours": 0.004166666666666667
+}

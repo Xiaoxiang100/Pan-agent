@@ -1,0 +1,1 @@
+{"state": "starting", "pid": 495372, "host": "rack-wlf2-ge26-176.idchb2az2.hb2.kwaidc.com", "model": "tide_cascade", "epochs": 300, "started_at": "2026-12-14T14:58:10+00:00", "launch_log": "runs/.launch/w13-cascade-ql1.log"}

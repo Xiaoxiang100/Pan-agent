@@ -1,0 +1,33 @@
+{
+  "state": "completed",
+  "supervisor_pid": 1977960,
+  "orchestrator_pid": 1977962,
+  "started_at_utc": "2026-12-16T02:49:05+00:00",
+  "log_file": "/m2v_model/shengyu03/syx/auto_research/audit/single/astra/orchestrator_20261216T024905221594Z.log",
+  "command": [
+    "/root/miniconda3/bin/python",
+    "-u",
+    "/m2v_model/shengyu03/syx/auto_research/audit/single/astra/recovery_20261216/run_wv3_round2.py",
+    "run",
+    "--agents",
+    "astra",
+    "--stage",
+    "stage3_wv3",
+    "--start-round",
+    "2",
+    "--require-unstarted-round",
+    "--hours",
+    "24",
+    "--grace-hours",
+    "4",
+    "--single-stage",
+    "--router-mode",
+    "rule",
+    "--astra-model",
+    "gpt-6.3-astra",
+    "--astra-effort",
+    "high"
+  ],
+  "returncode": 0,
+  "finished_at_utc": "2026-12-16T20:24:15+00:00"
+}

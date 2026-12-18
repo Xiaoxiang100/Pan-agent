@@ -1,0 +1,1 @@
+{"state": "starting", "pid": 604879, "host": "rack-wlf2-ge26-176.idchb2az2.hb2.kwaidc.com", "dataset": "wv3", "model": "tide_orbit8_mix", "epochs": 600, "started_at": "2026-12-15T12:58:58+00:00", "launch_log": "runs/wv3/.launch/main600.log"}

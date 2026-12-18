@@ -1,0 +1,8 @@
+{"model": "conv_baseline", "device": "cuda:0", "train_output_shape": [1, 4, 128, 128], "params_with_gradient": 623532, "peak_cuda_mib": 433.421875}
+{"model": "panmamba_wavelet_injection", "device": "cuda:0", "train_output_shape": [1, 4, 128, 128], "params_with_gradient": 15185779, "peak_cuda_mib": 1419.52294921875}
+{"model": "waveu_baseline", "device": "cuda:0", "train_output_shape": [1, 4, 128, 128], "params_with_gradient": 968564, "peak_cuda_mib": 802.3203125}
+{"model": "full_u", "device": "cuda:0", "train_output_shape": [1, 4, 128, 128], "params_with_gradient": 1358794, "peak_cuda_mib": 744.11328125}
+{"model": "pan_mamba", "device": "cuda:0", "train_output_shape": [1, 4, 128, 128], "params_with_gradient": 472044, "peak_cuda_mib": 1114.4970703125}
+{"model": "faformer", "device": "cuda:0", "train_output_shape": [1, 4, 128, 128], "params_with_gradient": 2318252, "peak_cuda_mib": 2531.79052734375}
+{"model": "faformer_small", "device": "cuda:0", "train_output_shape": [1, 4, 128, 128], "params_with_gradient": 816044, "peak_cuda_mib": 1544.341796875}
+{"model": "fame_net", "device": "cuda:0", "train_output_shape": [1, 4, 128, 128], "params_with_gradient": 596732, "peak_cuda_mib": 509.75634765625}

@@ -1,0 +1,18 @@
+{
+  "protocol": "newpan/py_tra/demo_deep_methods.py ref_evaluate; mean of per-image metrics",
+  "images": 80,
+  "gt_dir": "/work/astra/wv2/test128/ms",
+  "prediction_dir": "/work/astra/runs/w22-orbit8-qlog/score/predictions",
+  "metrics": {
+    "psnr": 43.014334884315694,
+    "ssim": 0.975275337819915,
+    "sam_rad": 0.01975160759868601,
+    "ergas": 0.8068494335365821,
+    "scc": 0.9800296348853413,
+    "q": 0.7995301692976116
+  },
+  "sam_deg": 1.1316837540032356,
+  "checkpoint": "bestPSNR.pth",
+  "checkpoint_epoch": 265,
+  "parameters": 123956
+}

@@ -1,0 +1,12 @@
+{
+  "status": "finished",
+  "stage": "stage1_wv2",
+  "round": 1,
+  "pid": 475503,
+  "start": 1797250442.9380198,
+  "end": 1797290042.9380198,
+  "proposal_end": 1797290042.9380198,
+  "hard_end": 1797304442.9380198,
+  "budget_hours": 11.0,
+  "grace_hours": 4.0
+}

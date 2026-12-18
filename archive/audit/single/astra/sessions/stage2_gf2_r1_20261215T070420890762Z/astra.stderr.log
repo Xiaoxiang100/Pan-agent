@@ -1,0 +1,1 @@
+2026-12-15T07:04:56.731708Z ERROR codex_core::tools::router: error=collab spawn failed: Fatal error: failed to load model context for thread 01a27884-3b37-7fa1-932a-1f8c67ed1035: invalid thread-store request: no rollout found for thread id 01a27884-3b37-7fa1-932a-1f8c67ed1035

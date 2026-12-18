@@ -1,0 +1,11 @@
+{
+  "model": "conv_baseline",
+  "checkpoint": "/work/astra/runs/smoke/checkpoints/bestPSNR.pth",
+  "checkpoint_sha256": "a1fabdeb03ce24fad86f118f020f3a6de3b9a52426b54943c9622c47f513065d",
+  "checkpoint_epoch": 1,
+  "images": 80,
+  "split_order_sha256": "76cff396e8df1e0ce3154014ace1645a970759e1b45500948e536f10d6313520",
+  "device": "cuda:0",
+  "wall_seconds": 0.5205913782119751,
+  "conversion": "prediction.clamp(0,1) * 255 -> np.uint8"
+}

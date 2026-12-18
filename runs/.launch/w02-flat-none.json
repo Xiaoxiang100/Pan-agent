@@ -1,0 +1,1 @@
+{"state": "starting", "pid": 479313, "host": "rack-wlf2-ge26-176.idchb2az2.hb2.kwaidc.com", "model": "tide_flat", "epochs": 300, "started_at": "2026-12-14T12:30:01+00:00", "launch_log": "runs/.launch/w02-flat-none.log"}

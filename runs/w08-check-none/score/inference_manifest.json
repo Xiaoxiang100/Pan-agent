@@ -1,0 +1,11 @@
+{
+  "model": "tide_check",
+  "checkpoint": "/work/astra/runs/w08-check-none/checkpoints/bestPSNR.pth",
+  "checkpoint_sha256": "1ba0e5f3609e3c05a4d15409d3c4934709e66be38efbc501ef0b3b81d383c083",
+  "checkpoint_epoch": 265,
+  "images": 80,
+  "split_order_sha256": "76cff396e8df1e0ce3154014ace1645a970759e1b45500948e536f10d6313520",
+  "device": "cuda:0",
+  "wall_seconds": 0.4191485866904259,
+  "conversion": "prediction.clamp(0,1) * 255 -> np.uint8"
+}

@@ -1,0 +1,12 @@
+{
+  "status": "stopped",
+  "stage": "stage1_wv2",
+  "round": 1,
+  "pid": 462762,
+  "start": 1797234309.353392,
+  "end": 1797234669.353392,
+  "proposal_end": 1797234669.353392,
+  "hard_end": 1797234729.353392,
+  "budget_hours": 0.1,
+  "grace_hours": 0.016666666666666666
+}

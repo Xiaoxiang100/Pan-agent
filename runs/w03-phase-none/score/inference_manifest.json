@@ -1,0 +1,11 @@
+{
+  "model": "tide_phase",
+  "checkpoint": "/work/astra/runs/w03-phase-none/checkpoints/bestPSNR.pth",
+  "checkpoint_sha256": "b0097fd6c24d326beae390d19e5c27cd2d5b97bd4926f485d3c76df72ecc2fc0",
+  "checkpoint_epoch": 270,
+  "images": 80,
+  "split_order_sha256": "76cff396e8df1e0ce3154014ace1645a970759e1b45500948e536f10d6313520",
+  "device": "cuda:0",
+  "wall_seconds": 0.5862669795751572,
+  "conversion": "prediction.clamp(0,1) * 255 -> np.uint8"
+}

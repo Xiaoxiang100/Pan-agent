@@ -1,0 +1,28 @@
+{
+  "ms": {
+    "pairs": [
+      760,
+      80
+    ],
+    "byte_overlap": 0,
+    "pixel_overlap": 0,
+    "d4_overlap": 0,
+    "identical_32x32_blocks_stride16_test_images": 0,
+    "max_correlation": 0.9452179670333862,
+    "matches_above_099": 0,
+    "room_copies_equal": true
+  },
+  "pan": {
+    "pairs": [
+      760,
+      80
+    ],
+    "byte_overlap": 0,
+    "pixel_overlap": 0,
+    "d4_overlap": 0,
+    "identical_32x32_blocks_stride16_test_images": 1,
+    "max_correlation": 0.6392642259597778,
+    "matches_above_099": 0,
+    "room_copies_equal": true
+  }
+}

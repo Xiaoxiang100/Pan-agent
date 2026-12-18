@@ -1,0 +1,43 @@
+{
+  "sensitivity": {
+    "float_psnr": 43.27420574733294,
+    "round_to_nearest_psnr_diagnostic_only": 43.16061962887469,
+    "mean_signed_error_in_gray_levels": -0.012962660187429264
+  },
+  "agent": "astra",
+  "run": "w19-orbit8-none",
+  "reference": "aa972b5875dec8a1825ec2f13d6c5d3afea84cf2",
+  "device": "NVIDIA A800-SXM4-80GB",
+  "checkpoint_sha256": "ba24cc35f12321600e748ee4fadd3d18a994deb7b3af754d6ca6d69c10f62592",
+  "epoch": 290,
+  "optimizer_steps": 55100,
+  "images": 80,
+  "recorded": {
+    "psnr": 42.77973705902961,
+    "ssim": 0.9757804314453722,
+    "sam_rad": 0.019829927484317007,
+    "ergas": 0.8397001974011387,
+    "scc": 0.9802003031996602,
+    "q": 0.7992181385576924
+  },
+  "archived_rescore": {
+    "psnr": 42.77973705902961,
+    "ssim": 0.9757804314453722,
+    "sam_rad": 0.019829927484317007,
+    "ergas": 0.8397001974011387,
+    "scc": 0.9802003031996602,
+    "q": 0.7992181385576924
+  },
+  "from_weights": {
+    "psnr": 42.77973705902961,
+    "ssim": 0.9757804314453722,
+    "sam_rad": 0.019829927484317007,
+    "ergas": 0.8397001974011387,
+    "scc": 0.9802003031996602,
+    "q": 0.7992181385576924
+  },
+  "direct_numpy_psnr": 42.77973705902959,
+  "identical_tiffs": 80,
+  "max_abs_delta": 0,
+  "differing_band_values": 0
+}

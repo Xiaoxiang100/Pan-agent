@@ -1,0 +1,1 @@
+{"state": "starting", "pid": 486311, "host": "rack-wlf2-ge26-176.idchb2az2.hb2.kwaidc.com", "model": "tide_contrast", "epochs": 300, "started_at": "2026-12-14T13:32:01+00:00", "launch_log": "runs/.launch/w07-contrast-none.log"}

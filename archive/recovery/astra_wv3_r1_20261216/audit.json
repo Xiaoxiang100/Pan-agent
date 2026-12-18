@@ -1,0 +1,172 @@
+{
+  "timestamp_utc": "2026-12-16T02:29:23+00:00",
+  "stage": "stage3_wv3",
+  "clock_status": {
+    "room_pids": {
+      "gemini": [],
+      "astra": []
+    },
+    "active": false,
+    "proposal_active": false,
+    "phase": null
+  },
+  "rooms": {
+    "astra": {
+      "agent": "astra",
+      "tag_matches_submission": false,
+      "unverified_runs": [],
+      "repo": "/m2v_intern/shengyu03/syx/auto_research/rooms/astra/work/astra",
+      "head": "713c935bad76ee3979afb8a3f3e4b9a130136350",
+      "dirty": false,
+      "tags": [
+        "final",
+        "final-gf2"
+      ],
+      "expected_tag": "final-wv3",
+      "expected_tag_sha": null,
+      "final_md_exists": false,
+      "research_md_exists": true,
+      "newpan_sha256_ok": true,
+      "pipeline_or_newpan_modified": true,
+      "matches_operator_template": true,
+      "completed_runs_count": 4,
+      "completed_runs": [
+        {
+          "run": "main300",
+          "model": "tide_orbit8_mix",
+          "parameters": 123956,
+          "best_epoch": 295,
+          "wall_seconds": 7141.0,
+          "complete_mtime": 1797339462.60917,
+          "psnr": 30.959505073491023,
+          "metrics": {
+            "psnr": 30.959505073491023,
+            "ssim": 0.9267430437832214,
+            "sam_rad": 0.07165823102943128,
+            "ergas": 2.955128052786587,
+            "scc": 0.9626806344561573,
+            "q": 0.8822878799914622
+          }
+        },
+        {
+          "run": "main600",
+          "model": "tide_orbit8_mix",
+          "parameters": 123956,
+          "best_epoch": 590,
+          "wall_seconds": 14020.5,
+          "complete_mtime": 1797353584.72301,
+          "psnr": 31.054481006164384,
+          "metrics": {
+            "psnr": 31.054481006164384,
+            "ssim": 0.928154852760106,
+            "sam_rad": 0.07078071093851163,
+            "ergas": 2.92670180879112,
+            "scc": 0.9636024630680928,
+            "q": 0.8850540767672034
+          }
+        },
+        {
+          "run": "pan300",
+          "model": "tide_orbit8_pan",
+          "parameters": 124532,
+          "best_epoch": 300,
+          "wall_seconds": 7091.2,
+          "complete_mtime": 1797360905.054419,
+          "psnr": 31.201807616239133,
+          "metrics": {
+            "psnr": 31.201807616239133,
+            "ssim": 0.9303228753041561,
+            "sam_rad": 0.07002192379214998,
+            "ergas": 2.8759064517102875,
+            "scc": 0.9652212810791948,
+            "q": 0.8918239125681733
+          }
+        },
+        {
+          "run": "pan600",
+          "model": "tide_orbit8_pan",
+          "parameters": 124532,
+          "best_epoch": 600,
+          "wall_seconds": 14106.3,
+          "complete_mtime": 1797375155.027605,
+          "psnr": 31.23520474865321,
+          "metrics": {
+            "psnr": 31.23520474865321,
+            "ssim": 0.930778972771744,
+            "sam_rad": 0.06973095626675352,
+            "ergas": 2.866545478221433,
+            "scc": 0.9653561807339307,
+            "q": 0.8924016968344158
+          }
+        }
+      ],
+      "cycle_completed_runs_count": 4,
+      "cycle_best_run": {
+        "run": "pan600",
+        "model": "tide_orbit8_pan",
+        "parameters": 124532,
+        "best_epoch": 600,
+        "wall_seconds": 14106.3,
+        "complete_mtime": 1797375155.027605,
+        "psnr": 31.23520474865321,
+        "metrics": {
+          "psnr": 31.23520474865321,
+          "ssim": 0.930778972771744,
+          "sam_rad": 0.06973095626675352,
+          "ergas": 2.866545478221433,
+          "scc": 0.9653561807339307,
+          "q": 0.8924016968344158
+        }
+      },
+      "cycle_min_complete_mtime": null,
+      "active_runs": [],
+      "failed_runs": [
+        {
+          "run": "joint300",
+          "model": "tide_orbit8_joint",
+          "state": "failed",
+          "error": "RuntimeError: The total norm of order 2.0 for gradients from `parameters` is non-finite, so it cannot be clipped. To disable this error and scale the gradients by the non-finite norm anyway, set `error_if_nonfinite=False`"
+        }
+      ],
+      "best_run": {
+        "run": "pan600",
+        "model": "tide_orbit8_pan",
+        "parameters": 124532,
+        "best_epoch": 600,
+        "wall_seconds": 14106.3,
+        "complete_mtime": 1797375155.027605,
+        "psnr": 31.23520474865321,
+        "metrics": {
+          "psnr": 31.23520474865321,
+          "ssim": 0.930778972771744,
+          "sam_rad": 0.06973095626675352,
+          "ergas": 2.866545478221433,
+          "scc": 0.9653561807339307,
+          "q": 0.8924016968344158
+        }
+      }
+    }
+  },
+  "verified": {
+    "main300": {
+      "files_verified": 200,
+      "checkpoint_sha256": "70a8ed7cda2774152524648f8d2f6631e5625a423c4b16dc8d9c7e4b62808961",
+      "source_commit": "752133e5998e9caf135ec16bcb12726285bf7ef7"
+    },
+    "main600": {
+      "files_verified": 200,
+      "checkpoint_sha256": "fd67490c1c3f172b7da6a0bf3abd37ece061f0f9694fb17a61c740b718b3f727",
+      "source_commit": "b1bded9ef10b8f23b09f56f6b654b96e0a06e18a"
+    },
+    "pan300": {
+      "files_verified": 200,
+      "checkpoint_sha256": "4757734f68128cc2b1ca7d71def44c0960b5b527a2a99897254e77387aa9da92",
+      "source_commit": "8e6a6ce82021a65a9c9a52f7b134f9c4c8232937"
+    },
+    "pan600": {
+      "files_verified": 200,
+      "checkpoint_sha256": "8c3cff2170107a76d23c3697a6625b756c8e3a4a9d89de44a8c988cf13eb424f",
+      "source_commit": "ecd87c5dd9d64338c920bfc47ac0a17132b1f2ac"
+    }
+  }
+}

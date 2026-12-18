@@ -1,0 +1,31 @@
+same rng True
+params 142644
+diff ['stages.0.1.split.context', 'stages.0.1.split.local.weight', 'stages.0.1.split.local.bias', 'stages.1.1.split.context', 'stages.1.1.split.local.weight', 'stages.1.1.split.local.bias', 'stages.2.1.split.context', 'stages.2.1.split.local.weight', 'stages.2.1.split.local.bias', 'stages.3.1.split.context', 'stages.3.1.split.local.weight', 'stages.3.1.split.local.bias', 'stages.4.1.split.context', 'stages.4.1.split.local.weight', 'stages.4.1.split.local.bias', 'stages.5.1.split.context', 'stages.5.1.split.local.weight', 'stages.5.1.split.local.bias', 'stages.6.1.split.context', 'stages.6.1.split.local.weight', 'stages.6.1.split.local.bias', 'stages.7.1.split.context', 'stages.7.1.split.local.weight', 'stages.7.1.split.local.bias']
+torch.Size([1, 4, 64, 96]) True 0.0
+torch.Size([1, 4, 512, 512]) True 0.0
+norm tensor(12.8963, device='cuda:0')
+stages.0.1.split.context torch.Size([32, 64]) 4.604241894412553e-06 2048
+stages.0.1.split.local.weight torch.Size([16, 32, 3, 3]) 0.00017405347898602486 4608
+stages.0.1.split.local.bias torch.Size([16]) 2.822582973749377e-05 16
+stages.1.1.split.context torch.Size([32, 64]) 1.5180165064521134e-05 2048
+stages.1.1.split.local.weight torch.Size([16, 32, 3, 3]) 0.0006840798887424171 4608
+stages.1.1.split.local.bias torch.Size([16]) 2.1753719920525327e-05 16
+stages.2.1.split.context torch.Size([32, 64]) 2.2399439330911264e-05 2048
+stages.2.1.split.local.weight torch.Size([16, 32, 3, 3]) 0.0009211079450324178 4608
+stages.2.1.split.local.bias torch.Size([16]) 2.8227146685821936e-05 16
+stages.3.1.split.context torch.Size([32, 64]) 1.642841198190581e-05 2048
+stages.3.1.split.local.weight torch.Size([16, 32, 3, 3]) 0.0025187444407492876 4608
+stages.3.1.split.local.bias torch.Size([16]) 2.039813989540562e-05 16
+stages.4.1.split.context torch.Size([32, 64]) 1.2451321708795149e-05 2048
+stages.4.1.split.local.weight torch.Size([16, 32, 3, 3]) 0.001244384329766035 4608
+stages.4.1.split.local.bias torch.Size([16]) 1.8055989130516537e-05 16
+stages.5.1.split.context torch.Size([32, 64]) 9.406718163518235e-06 2048
+stages.5.1.split.local.weight torch.Size([16, 32, 3, 3]) 0.0010762818856164813 4608
+stages.5.1.split.local.bias torch.Size([16]) 1.8279262803844176e-05 16
+stages.6.1.split.context torch.Size([32, 64]) 1.9421788238105364e-05 2048
+stages.6.1.split.local.weight torch.Size([16, 32, 3, 3]) 0.001399882836267352 4608
+stages.6.1.split.local.bias torch.Size([16]) 2.393172326264903e-05 16
+stages.7.1.split.context torch.Size([32, 64]) 1.1465640454844106e-05 2048
+stages.7.1.split.local.weight torch.Size([16, 32, 3, 3]) 0.0012606455711647868 4608
+stages.7.1.split.local.bias torch.Size([16]) 2.248771852464415e-05 16
+{"model": "tide_orbit8_scene", "parameters": 142644, "trainable_parameters": 142644, "frozen_parameter_elements": 0, "within_param_budget": true, "flops_estimate": 16401859584, "gflops_estimate": 16.402, "aten_flops": 16401859584, "fused_mamba_flops_estimate": 0}

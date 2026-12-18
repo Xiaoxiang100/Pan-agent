@@ -1,0 +1,72 @@
+model=tide_orbit8_joint params=126,260 train=2150 test=200 steps/epoch=538 device=cuda:0 augmentation=none
+epoch=1/300 steps=538 loss=0.0027696 val_psnr=29.2563 seconds=88.66
+epoch=2/300 steps=1076 loss=-0.0007304 seconds=25.84
+epoch=3/300 steps=1614 loss=-0.0014382 seconds=25.92
+epoch=4/300 steps=2152 loss=-0.0017343 seconds=25.98
+epoch=5/300 steps=2690 loss=-0.0020458 val_psnr=30.1286 seconds=26.17
+epoch=6/300 steps=3228 loss=-0.0022372 seconds=25.97
+epoch=7/300 steps=3766 loss=-0.0023669 seconds=26.19
+epoch=8/300 steps=4304 loss=-0.0024352 seconds=26.13
+epoch=9/300 steps=4842 loss=-0.0025637 seconds=25.96
+epoch=10/300 steps=5380 loss=-0.0025910 val_psnr=30.3561 seconds=26.24
+epoch=11/300 steps=5918 loss=-0.0027343 seconds=25.93
+epoch=12/300 steps=6456 loss=-0.0027689 seconds=26.08
+epoch=13/300 steps=6994 loss=-0.0028562 seconds=26.05
+epoch=14/300 steps=7532 loss=-0.0028783 seconds=26.09
+epoch=15/300 steps=8070 loss=-0.0029568 val_psnr=30.5799 seconds=26.00
+epoch=16/300 steps=8608 loss=-0.0029861 seconds=26.04
+epoch=17/300 steps=9146 loss=-0.0030492 seconds=26.16
+epoch=18/300 steps=9684 loss=-0.0031368 seconds=26.61
+epoch=19/300 steps=10222 loss=-0.0031032 seconds=26.29
+epoch=20/300 steps=10760 loss=-0.0031776 val_psnr=30.6685 seconds=26.13
+epoch=21/300 steps=11298 loss=-0.0031956 seconds=26.07
+epoch=22/300 steps=11836 loss=-0.0032294 seconds=26.11
+epoch=23/300 steps=12374 loss=-0.0032554 seconds=26.25
+epoch=24/300 steps=12912 loss=-0.0032915 seconds=26.00
+epoch=25/300 steps=13450 loss=-0.0032413 val_psnr=30.6617 seconds=25.96
+epoch=26/300 steps=13988 loss=-0.0033311 seconds=25.90
+epoch=27/300 steps=14526 loss=-0.0033439 seconds=26.14
+epoch=28/300 steps=15064 loss=-0.0033961 seconds=26.39
+epoch=29/300 steps=15602 loss=-0.0034226 seconds=26.49
+epoch=30/300 steps=16140 loss=-0.0034416 val_psnr=30.7822 seconds=26.15
+epoch=31/300 steps=16678 loss=-0.0016063 seconds=25.99
+epoch=32/300 steps=17216 loss=-0.0015381 seconds=26.08
+epoch=33/300 steps=17754 loss=-0.0028099 seconds=26.34
+epoch=34/300 steps=18292 loss=-0.0031166 seconds=26.32
+epoch=35/300 steps=18830 loss=-0.0032627 val_psnr=30.7290 seconds=25.91
+epoch=36/300 steps=19368 loss=-0.0033521 seconds=26.00
+epoch=37/300 steps=19906 loss=-0.0034119 seconds=26.00
+epoch=38/300 steps=20444 loss=-0.0034297 seconds=25.87
+epoch=39/300 steps=20982 loss=-0.0034707 seconds=25.99
+epoch=40/300 steps=21520 loss=-0.0033034 val_psnr=30.6219 seconds=25.96
+epoch=41/300 steps=22058 loss=-0.0033886 seconds=25.97
+epoch=42/300 steps=22596 loss=-0.0023945 seconds=25.90
+epoch=43/300 steps=23134 loss=-0.0022313 seconds=25.67
+epoch=44/300 steps=23672 loss=-0.0031574 seconds=26.04
+epoch=45/300 steps=24210 loss=-0.0033421 val_psnr=30.7645 seconds=26.22
+epoch=46/300 steps=24748 loss=-0.0034379 seconds=26.14
+epoch=47/300 steps=25286 loss=-0.0035075 seconds=25.95
+epoch=48/300 steps=25824 loss=-0.0035114 seconds=26.01
+epoch=49/300 steps=26362 loss=-0.0035485 seconds=26.03
+epoch=50/300 steps=26900 loss=-0.0035758 val_psnr=30.7958 seconds=25.98
+epoch=51/300 steps=27438 loss=-0.0035681 seconds=26.04
+epoch=52/300 steps=27976 loss=-0.0036121 seconds=26.06
+epoch=53/300 steps=28514 loss=-0.0036187 seconds=25.80
+epoch=54/300 steps=29052 loss=-0.0035667 seconds=26.12
+epoch=55/300 steps=29590 loss=-0.0036442 val_psnr=30.8603 seconds=25.98
+epoch=56/300 steps=30128 loss=-0.0036706 seconds=26.08
+epoch=57/300 steps=30666 loss=-0.0036810 seconds=26.18
+epoch=58/300 steps=31204 loss=-0.0036276 seconds=26.13
+RuntimeError: The total norm of order 2.0 for gradients from `parameters` is non-finite, so it cannot be clipped. To disable this error and scale the gradients by the non-finite norm anyway, set `error_if_nonfinite=False`
+Traceback (most recent call last):
+  File "/work/astra/run.py", line 372, in <module>
+    sys.exit(main())
+  File "/work/astra/run.py", line 365, in main
+    train_command(args)
+  File "/work/astra/run.py", line 223, in train_command
+    train(dataset_spec(args.dataset), recipe, args.model, directory,
+  File "/work/astra/pan_pipeline.py", line 424, in train
+    torch.nn.utils.clip_grad_norm_(model.parameters(), recipe.clip_norm, error_if_nonfinite=True)
+  File "/opt/env/lib/python3.10/site-packages/torch/nn/utils/clip_grad.py", line 64, in clip_grad_norm_
+    raise RuntimeError(
+RuntimeError: The total norm of order 2.0 for gradients from `parameters` is non-finite, so it cannot be clipped. To disable this error and scale the gradients by the non-finite norm anyway, set `error_if_nonfinite=False`

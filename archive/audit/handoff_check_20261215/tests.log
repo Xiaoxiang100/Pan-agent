@@ -1,0 +1,53 @@
+test_below_target_uses_only_configured_extra_rounds (test_adopt_round.AdoptRound.test_below_target_uses_only_configured_extra_rounds) ... ok
+test_completed_check_does_not_launch (test_adopt_round.AdoptRound.test_completed_check_does_not_launch) ... ok
+test_launcher_rechecks_source_before_starting (test_adopt_round.AdoptRound.test_launcher_rechecks_source_before_starting) ... ok
+test_legacy_notification_relay_can_send_completion_before_handoff (test_adopt_round.AdoptRound.test_legacy_notification_relay_can_send_completion_before_handoff) ... ok
+test_legacy_notification_relay_wait_is_bounded (test_adopt_round.AdoptRound.test_legacy_notification_relay_wait_is_bounded) ... ok
+test_rejects_modified_submission (test_adopt_round.AdoptRound.test_rejects_modified_submission) ... ok
+test_rejects_unclean_or_superseded_source (test_adopt_round.AdoptRound.test_rejects_unclean_or_superseded_source) ... ok
+test_rereads_terminal_state_if_supervisor_just_exited (test_adopt_round.AdoptRound.test_rereads_terminal_state_if_supervisor_just_exited) ... ok
+test_waits_for_active_source_before_crossing_stages (test_adopt_round.AdoptRound.test_waits_for_active_source_before_crossing_stages) ... ok
+test_concurrent_launchers_and_pause_state (test_handoff_reliability.DetachedLauncher.test_concurrent_launchers_and_pause_state) ... ok
+test_status_retries_but_start_is_not_replayed (test_handoff_reliability.DetachedLauncher.test_status_retries_but_start_is_not_replayed) ... ok
+test_auto_resume_after_summary (test_handoff_reliability.HandoffReliability.test_auto_resume_after_summary) ... ok
+test_both_above_target_stops (test_handoff_reliability.HandoffReliability.test_both_above_target_stops) ... ok
+test_crashed_client_archived_no_handoff (test_handoff_reliability.HandoffReliability.test_crashed_client_archived_no_handoff) ... ok
+test_event_log_full_does_not_break_orchestrator (test_handoff_reliability.HandoffReliability.test_event_log_full_does_not_break_orchestrator) ... ok
+test_lost_archive_never_starts_next_round (test_handoff_reliability.HandoffReliability.test_lost_archive_never_starts_next_round) ... ok
+test_no_archive_clobber_or_wrong_clock (test_handoff_reliability.HandoffReliability.test_no_archive_clobber_or_wrong_clock) ... ok
+test_no_start_for_invalid_inputs (test_handoff_reliability.HandoffReliability.test_no_start_for_invalid_inputs) ... ok
+test_paused_preserves_agent_and_policy_without_start (test_handoff_reliability.HandoffReliability.test_paused_preserves_agent_and_policy_without_start) ... ok
+test_restart_after_archive_before_summary_does_not_replay_round (test_handoff_reliability.HandoffReliability.test_restart_after_archive_before_summary_does_not_replay_round) ... ok
+test_saved_command_cannot_replay_completed_round (test_handoff_reliability.HandoffReliability.test_saved_command_cannot_replay_completed_round) ... ok
+test_tag_matters_even_above_target (test_handoff_reliability.HandoffReliability.test_tag_matters_even_above_target) ... ok
+test_exec_cannot_cross_scope (test_independent_clocks.IndependentClocks.test_exec_cannot_cross_scope) ... ok
+test_independent_clock_never_overwrites_other_public_clock (test_independent_clocks.IndependentClocks.test_independent_clock_never_overwrites_other_public_clock) ... ok
+test_mcp_discovers_only_its_own_clock (test_independent_clocks.IndependentClocks.test_mcp_discovers_only_its_own_clock) ... ok
+test_paired_fallback_when_no_single_record (test_independent_clocks.IndependentClocks.test_paired_fallback_when_no_single_record) ... ok
+test_finished_board_does_not_report_stale_training (test_progress.ProgressTests.test_finished_board_does_not_report_stale_training) ... ok
+test_refresh_recovers_after_write_failure (test_progress.ProgressTests.test_refresh_recovers_after_write_failure) ... ok
+test_round_two_starts_even_if_board_raises (test_progress.ProgressTests.test_round_two_starts_even_if_board_raises) ... ok
+test_title_only_and_multiline_notifications (test_progress.ProgressTests.test_title_only_and_multiline_notifications) ... ok
+test_one_clock_only_and_idempotent_replay (test_relay_round.RelayTests.test_one_clock_only_and_idempotent_replay) ... {"archived": true, "path": "/tmp/tmpx011h3ci/audit/single/gemini/rounds/test"}
+{"index": 4, "event": "round_start", "original_time": "time", "sent_at": "2026-12-15 18:56:45 CST", "channel": "feishu", "ok": true, "response": "HTTP 200"}
+{"index": 6, "event": "session_failed", "original_time": "time", "sent_at": "2026-12-15 18:56:45 CST", "channel": "feishu", "ok": true, "response": "HTTP 200"}
+{"index": 7, "event": "round_complete", "original_time": "time", "sent_at": "2026-12-15 18:56:45 CST", "channel": "feishu", "ok": true, "response": "HTTP 200"}
+ok
+test_partial_line_ignored (test_relay_round.RelayTests.test_partial_line_ignored) ... ok
+test_below_target_at_round_limit_stops (test_round_chain.RoundChain.test_below_target_at_round_limit_stops) ... ok
+test_cross_stage_quota_pause_resumes_the_correct_round (test_round_chain.RoundChain.test_cross_stage_quota_pause_resumes_the_correct_round) ... ok
+test_explicit_rerun_does_not_repeat_an_already_completed_later_stage (test_round_chain.RoundChain.test_explicit_rerun_does_not_repeat_an_already_completed_later_stage) ... ok
+test_gf2_at_round_limit_hands_off_to_wv3 (test_round_chain.RoundChain.test_gf2_at_round_limit_hands_off_to_wv3) ... ok
+test_plain_restart_continues_pending_stage_without_replaying_previous_round (test_round_chain.RoundChain.test_plain_restart_continues_pending_stage_without_replaying_previous_round) ... ok
+test_plain_restart_keeps_single_stage_threshold_and_model (test_round_chain.RoundChain.test_plain_restart_keeps_single_stage_threshold_and_model) ... ok
+test_reused_session_blocks_cross_dataset_handoff (test_round_chain.RoundChain.test_reused_session_blocks_cross_dataset_handoff) ... ok
+test_same_dataset_rounds_and_cross_dataset_handoffs_use_new_sessions (test_round_chain.RoundChain.test_same_dataset_rounds_and_cross_dataset_handoffs_use_new_sessions) ... ok
+test_scoped_astra_uses_default_stage_hours_and_notifies_the_handoff (test_round_chain.RoundChain.test_scoped_astra_uses_default_stage_hours_and_notifies_the_handoff) ... ok
+test_single_stage_limits_even_a_passing_round_to_current_dataset (test_round_chain.RoundChain.test_single_stage_limits_even_a_passing_round_to_current_dataset) ... ok
+test_clocks_match (test_stage_routing.StageRouting.test_clocks_match) ... ok
+test_missing_satellite_never_uses_wv2 (test_stage_routing.StageRouting.test_missing_satellite_never_uses_wv2) ... ok
+
+----------------------------------------------------------------------
+Ran 44 tests in 2.502s
+
+OK

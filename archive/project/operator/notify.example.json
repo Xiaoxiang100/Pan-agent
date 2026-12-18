@@ -1,0 +1,26 @@
+{
+  "enabled": false,
+  "channels": [
+    {
+      "type": "feishu",
+      "url": "https://open.feishu.cn/open-apis/bot/v2/hook/YOUR_WEBHOOK_TOKEN"
+    },
+    {
+      "type": "kim",
+      "url": "https://kim-robot.kwaitalk.com/api/robot/send?key=YOUR_KIM_BOT_KEY"
+    },
+    {
+      "type": "ntfy",
+      "url": "https://ntfy.sh/your-private-pan-agent-topic"
+    },
+    {
+      "type": "bark",
+      "url": "https://api.day.app/YOUR_BARK_KEY"
+    },
+    {
+      "type": "telegram",
+      "bot_token": "123456:YOUR_BOT_TOKEN",
+      "chat_id": "YOUR_CHAT_ID"
+    }
+  ]
+}

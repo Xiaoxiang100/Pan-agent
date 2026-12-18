@@ -1,0 +1,15 @@
+{
+  "protocol": "newpan/py_tra/demo_deep_methods.py ref_evaluate; mean of per-image metrics",
+  "images": 200,
+  "gt_dir": "/m2v_model/shengyu03/syx/auto_research/acceptance/astra_scene_820b16f0_20261217/repo_gf2/gf2/test128/ms",
+  "prediction_dir": "/m2v_model/shengyu03/syx/auto_research/acceptance/astra_scene_820b16f0_20261217/repo_gf2/runs/gf2/scene_short20/epoch_scores/epoch_0247/predictions",
+  "metrics": {
+    "psnr": 49.343484875160335,
+    "ssim": 0.9909612356137185,
+    "sam_rad": 0.008755184993190501,
+    "ergas": 0.42952956673231407,
+    "scc": 0.9647047134636455,
+    "q": 0.814665452988405
+  },
+  "sam_deg": 0.5016351489660904
+}

@@ -1,0 +1,19 @@
+{
+  "source_repo": "Xiaoxiang100/Pan-agent",
+  "source_commit": "aa972b5875dec8a1825ec2f13d6c5d3afea84cf2",
+  "initial_commit": "e0a4ee28733255df13dadf6f33be07ffbdeceffb",
+  "tree": "8f8db05f9bdf2a8ffa5ceded2b70acb25d7398b7",
+  "public_files": 30,
+  "models": [
+    "__init__.py",
+    "fame_net",
+    "mmmamba.py",
+    "msddn.py",
+    "pan_mamba.py",
+    "refine.py"
+  ],
+  "rooms": [
+    "gemini",
+    "astra"
+  ]
+}

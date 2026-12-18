@@ -1,0 +1,26 @@
+{
+  "WV2/train128": {
+    "paired_images": 760,
+    "tensors_compared": 3040,
+    "order_sha256": "e4e96b2d29534d7a5235efe8af23082b0bd2cf07a01c34963e77a6b6813221a5",
+    "exact_equal": true
+  },
+  "WV2/test128": {
+    "paired_images": 80,
+    "tensors_compared": 320,
+    "order_sha256": "76cff396e8df1e0ce3154014ace1645a970759e1b45500948e536f10d6313520",
+    "exact_equal": true
+  },
+  "WV3/train128": {
+    "paired_images": 2150,
+    "tensors_compared": 8600,
+    "order_sha256": "a22e0fce1d0ecbd3db097da6e976b90987ca3f80bb01f0be4965918d6d008028",
+    "exact_equal": true
+  },
+  "WV3/test128": {
+    "paired_images": 200,
+    "tensors_compared": 800,
+    "order_sha256": "831ce40d1b81ec870cda23285f6fa5402d0b72d22744ba73c4197eaa11305756",
+    "exact_equal": true
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "timezone": "Asia/Shanghai",
+  "node": "rack-wlf2-ge26-176",
+  "sqlite_db": "/tmp/codex-db-logs_2.sqlite",
+  "independent_cache_errors": [
+    {
+      "id": 14472,
+      "time_bjt": "2026-12-15 05:18:39",
+      "level": "ERROR",
+      "target": "codex_models_manager::manager",
+      "message": "failed to write models cache: Quota exceeded (os error 122)"
+    },
+    {
+      "id": 14477,
+      "time_bjt": "2026-12-15 05:23:10",
+      "level": "ERROR",
+      "target": "codex_models_manager::manager",
+      "message": "failed to write models cache: Quota exceeded (os error 122)"
+    },
+    {
+      "id": 14482,
+      "time_bjt": "2026-12-15 05:27:41",
+      "level": "ERROR",
+      "target": "codex_models_manager::manager",
+      "message": "failed to write models cache: Quota exceeded (os error 122)"
+    },
+    {
+      "id": 14487,
+      "time_bjt": "2026-12-15 05:32:12",
+      "level": "ERROR",
+      "target": "codex_models_manager::manager",
+      "message": "failed to write models cache: Quota exceeded (os error 122)"
+    },
+    {
+      "id": 14492,
+      "time_bjt": "2026-12-15 05:36:43",
+      "level": "ERROR",
+      "target": "codex_models_manager::manager",
+      "message": "failed to write models cache: Quota exceeded (os error 122)"
+    }
+  ],
+  "runs": {
+    "rooms/astra/work/astra/runs/w24-orbit9-none": {
+      "pid": 525541,
+      "completed_epochs": 62,
+      "files": {
+        "status.json": {
+          "size": 691,
+          "mtime_bjt": "2026-12-15T05:16:25.716+08:00"
+        },
+        "checkpoints/last.tmp": {
+          "size": 0,
+          "mtime_bjt": "2026-12-15T05:16:33.674+08:00"
+        },
+        "status.json.tmp": {
+          "size": 0,
+          "mtime_bjt": "2026-12-15T05:16:33.696+08:00"
+        },
+        "checkpoints/last.pth": {
+          "size": 1782402,
+          "mtime_bjt": "2026-12-15T05:16:24.655+08:00",
+          "sha256": "c637c1a0408361179b4609105bf4e7266ae59ea986714deddc328ff2a866dc20",
+          "zip_crc": "passed"
+        },
+        "checkpoints/bestPSNR.pth": {
+          "size": 1799266,
+          "mtime_bjt": "2026-12-15T05:16:06.506+08:00",
+          "sha256": "d9387ce1284dccb035ad6cbb676d5e7c54e7007f766006f01d722ee8af7c6f20",
+          "zip_crc": "passed"
+        }
+      }
+    },
+    "rooms/gemini/work/gemini/runs/exp06_panbase_unfold_d4": {
+      "pid": 524051,
+      "completed_epochs": 68,
+      "files": {
+        "status.json": {
+          "size": 696,
+          "mtime_bjt": "2026-12-15T05:16:22.605+08:00"
+        },
+        "checkpoints/last.tmp": {
+          "size": 0,
+          "mtime_bjt": "2026-12-15T05:16:30.245+08:00"
+        },
+        "status.json.tmp": {
+          "size": 0,
+          "mtime_bjt": "2026-12-15T05:16:30.326+08:00"
+        },
+        "checkpoints/last.pth": {
+          "size": 3448366,
+          "mtime_bjt": "2026-12-15T05:16:06.561+08:00",
+          "sha256": "271fc1ce97bb230ebc672b3395c23afdf09c395afc3648e17d8b6e3d13c18538",
+          "zip_crc": "passed"
+        },
+        "checkpoints/bestPSNR.pth": {
+          "size": 3477086,
+          "mtime_bjt": "2026-12-15T05:10:56.053+08:00",
+          "sha256": "28244d7c89642b07289bfe9a0ff5329038b6c650700879138cc5d50183642d08",
+          "zip_crc": "passed"
+        }
+      }
+    }
+  }
+}

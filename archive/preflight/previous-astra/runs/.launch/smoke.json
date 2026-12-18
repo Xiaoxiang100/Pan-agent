@@ -1,0 +1,1 @@
+{"state": "starting", "pid": 99456, "host": "rack-wlf2-ge26-176.idchb2az2.hb2.kwaidc.com", "model": "conv_baseline", "epochs": 1, "started_at": "2026-12-07T16:54:24+00:00", "launch_log": "runs/.launch/smoke.log"}

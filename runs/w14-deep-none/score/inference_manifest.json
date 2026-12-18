@@ -1,0 +1,11 @@
+{
+  "model": "tide_deep",
+  "checkpoint": "/work/astra/runs/w14-deep-none/checkpoints/bestPSNR.pth",
+  "checkpoint_sha256": "8bc2d233f0f4713ff21026ef27905620cc6a3841fd69a3e893c9f80850061814",
+  "checkpoint_epoch": 100,
+  "images": 80,
+  "split_order_sha256": "76cff396e8df1e0ce3154014ace1645a970759e1b45500948e536f10d6313520",
+  "device": "cuda:0",
+  "wall_seconds": 2.9423914030194283,
+  "conversion": "prediction.clamp(0,1) * 255 -> np.uint8"
+}

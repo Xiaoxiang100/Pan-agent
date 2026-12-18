@@ -1,0 +1,1 @@
+{"state": "starting", "pid": 697074, "host": "rack-wlf2-ge26-176.idchb2az2.hb2.kwaidc.com", "dataset": "wv3", "model": "tide_orbit8_axis", "epochs": 300, "started_at": "2026-12-16T07:49:50+00:00", "launch_log": "runs/wv3/.launch/r2_axis300.log"}

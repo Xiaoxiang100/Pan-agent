@@ -1,0 +1,25 @@
+{
+  "state": "running",
+  "supervisor_pid": 1841337,
+  "orchestrator_pid": 1841339,
+  "started_at_utc": "2026-12-15T10:55:50+00:00",
+  "log_file": "/m2v_intern/shengyu03/syx/auto_research/audit/single/astra/orchestrator_20261215T105549969888Z.log",
+  "command": [
+    "/root/miniconda3/bin/python3",
+    "-u",
+    "/m2v_intern/shengyu03/syx/auto_research/operator/handoff.py",
+    "run",
+    "--agents",
+    "astra",
+    "--stage",
+    "stage3_wv3",
+    "--start-round",
+    "1",
+    "--grace-hours",
+    "4",
+    "--astra-model",
+    "gpt-6.3-astra",
+    "--astra-effort",
+    "high"
+  ]
+}

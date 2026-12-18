@@ -1,0 +1,12 @@
+f89ba1e8143a2b2300e7ad2e11710ac465888c3f
+f6a408dbe678474eb10f4a2f3b9a5318a0e2f414
+43a480dd5d3bf019d8535efb2053cd9a9746dba7
+f6a408dbe678474eb10f4a2f3b9a5318a0e2f414
+820b16f04eda4ba73ad9a581dcf82224bae51eb4
+7c0527c1b81a466b0be201ba464dc269f19f5ef1
+ebe17678d6b285ff8e4a9bf259bad34dec17ec85be3d2bbd3d585de9a41736cf  /m2v_model/shengyu03/syx/auto_research/rooms/astra/work/astra/FINAL.md
+c2428ea0bfacbc4ea67db447aa7318ae1f4000056e4e3bb991e6ee77e3ddd621  /m2v_model/shengyu03/syx/auto_research/rooms/astra/work/astra/reports/gf2/FINAL.md
+2e70737004c35842e26106f1a9c03907beeaec9ba51b42ce9a003b5ceca55463  /m2v_model/shengyu03/syx/auto_research/rooms/astra/work/astra/reports/wv3/FINAL.md
+5bb463370540dc3165bdd8cb9404ae455b572415d42366a322900886b2454aa0  /m2v_model/shengyu03/syx/auto_research/rooms/astra/work/astra/runs/w23-orbit8-mix/checkpoints/bestPSNR.pth
+5343a60bdf3dcafe77c0346066a002c8a1d78dd345e9cbb5635cb33e7b32ec7e  /m2v_model/shengyu03/syx/auto_research/rooms/astra/work/astra/runs/gf2/short01/checkpoints/bestPSNR.pth
+c1aa197cd1682f58641e8e3f1f47b71ca6647325880c88a13b040d26506b9aff  /m2v_model/shengyu03/syx/auto_research/rooms/astra/work/astra/runs/wv3/r2_short20/checkpoints/bestPSNR.pth

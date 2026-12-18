@@ -1,0 +1,40 @@
+{
+  "GPU-03a7f4c9-6842-03e3-6c34-e3a3115dde08": {
+    "block": null,
+    "business_nvml_pids": [],
+    "cooperative": false,
+    "error": null,
+    "gpu": "GPU-03a7f4c9-6842-03e3-6c34-e3a3115dde08",
+    "hostname": "rack-wlf2-ge26-176.idchb2az2.hb2.kwaidc.com",
+    "hourly": [
+      {
+        "both_thresholds_percent": 88.7,
+        "coverage_seconds": 3600.0,
+        "hour_beijing": "2026-12-17T09:00:00+08:00",
+        "utilization_average": 22.5
+      },
+      {
+        "both_thresholds_percent": 88.5,
+        "coverage_seconds": 1345.0,
+        "hour_beijing": "2026-12-17T10:00:00+08:00",
+        "utilization_average": 22.2
+      }
+    ],
+    "idle_observer": false,
+    "keeper_nvml_pid": 3784426,
+    "keeper_total_mib": 5150,
+    "kernel_count": 4483991,
+    "last_error": null,
+    "mode": "idle_keeper",
+    "padding_mib": 4736,
+    "policy": "training-first-v2",
+    "released": false,
+    "sample_monotonic": 46189579.234121464,
+    "sample_utc": 1797474144.9720187,
+    "total_mib": 81920,
+    "training_lock_held": false,
+    "used_mib": 5159,
+    "util_percent": 30,
+    "worker_pid": 567103
+  }
+}

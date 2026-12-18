@@ -1,0 +1,11 @@
+{
+  "model": "tide_flat",
+  "checkpoint": "/work/astra/runs/w02-flat-none/checkpoints/bestPSNR.pth",
+  "checkpoint_sha256": "bb8fad7a715dfe4d02f09768ef91eaffc4e147b8ac176fd4f3a33c163d3d41b9",
+  "checkpoint_epoch": 270,
+  "images": 80,
+  "split_order_sha256": "76cff396e8df1e0ce3154014ace1645a970759e1b45500948e536f10d6313520",
+  "device": "cuda:0",
+  "wall_seconds": 0.40233907103538513,
+  "conversion": "prediction.clamp(0,1) * 255 -> np.uint8"
+}

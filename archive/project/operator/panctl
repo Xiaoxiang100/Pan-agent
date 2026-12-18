@@ -1,0 +1,12 @@
+#!/bin/bash
+set -euo pipefail
+op=$(cd "$(dirname "$0")" && pwd -P)
+py=/opt/conda/bin/python
+if [[ ${1:-} == --room ]]; then
+  [[ ${2:-} == astra || ${2:-} == gemini ]] || exit 2
+  export PAN_ROOM_SCOPE="$2"; shift 2
+fi
+if [[ $(hostname -s) == rack-wlf2-ge26-176 ]]; then exec "$py" -B "$op/round.py" "$@"; fi
+remote="$op/ssh/scripts/remote"
+cmd=$(printf '%q ' env "PAN_ROOM_SCOPE=${PAN_ROOM_SCOPE:-}" "PAN_CLOCK_CANARY=${PAN_CLOCK_CANARY:-0}" "PAN_CLOCK_CANARY_SECONDS=${PAN_CLOCK_CANARY_SECONDS:-25}" "PAN_CLOCK_CANARY_GRACE_SECONDS=${PAN_CLOCK_CANARY_GRACE_SECONDS:-0}" "$py" -B "$op/round.py" "$@")
+exec "$remote" "$cmd"

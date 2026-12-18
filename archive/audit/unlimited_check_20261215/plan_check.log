@@ -1,0 +1,7 @@
+astra target met False -> RoundPlan(stage='stage3_wv3', number=2, hours=24.0)
+10,000 simulated decisions without a stop. Last round 10002
+astra target met: complete
+gemini target met False -> RoundPlan(stage='stage1_wv2', number=3, hours=11.0)
+10,000 simulated decisions without a stop. Last round 10003
+gemini target met True -> RoundPlan(stage='stage2_gf2', number=1, hours=24.0)
+10,000 simulated decisions without a stop. Last round 10001

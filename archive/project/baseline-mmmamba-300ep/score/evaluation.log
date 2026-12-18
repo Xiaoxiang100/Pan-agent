@@ -1,0 +1,15 @@
+{
+  "protocol": "newpan/py_tra/demo_deep_methods.py ref_evaluate; mean of per-image metrics",
+  "images": 80,
+  "gt_dir": "/m2v_intern/shengyu03/syx/Pan-agent/wv2/test128/ms",
+  "prediction_dir": "/m2v_intern/shengyu03/syx/Pan-agent/runs/baseline-mmmamba-300ep/score/predictions",
+  "metrics": {
+    "psnr": 42.28459648335313,
+    "ssim": 0.9732338463957889,
+    "sam_rad": 0.02095323446951336,
+    "ergas": 0.8900800800468858,
+    "scc": 0.9779852311624563,
+    "q": 0.7886569411434814
+  },
+  "sam_deg": 1.2005319022511534
+}

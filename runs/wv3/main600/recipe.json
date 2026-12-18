@@ -1,0 +1,50 @@
+{
+  "model": "tide_orbit8_mix",
+  "recipe": {
+    "epochs": 600,
+    "batch_size": 4,
+    "workers": 0,
+    "seed": 123,
+    "lr": 0.0005,
+    "eta_min": 1e-07,
+    "weight_decay": 1e-06,
+    "clip_norm": 1.0,
+    "eval_every": 5,
+    "augmentation": "none",
+    "device": "cuda:0",
+    "loss": "model",
+    "optimizer": "adamw"
+  },
+  "dataset": "wv3",
+  "data": {
+    "root": "/work/astra/wv3",
+    "train_images": 2150,
+    "test_images": 200,
+    "train_order_sha256": "a22e0fce1d0ecbd3db097da6e976b90987ca3f80bb01f0be4965918d6d008028",
+    "test_order_sha256": "831ce40d1b81ec870cda23285f6fa5402d0b72d22744ba73c4197eaa11305756"
+  },
+  "resume": null,
+  "parameter_count": 123956,
+  "software": {
+    "python": "3.10.13",
+    "python_executable": "/opt/env/bin/python",
+    "packages": {
+      "torch": "2.1.1+cu118",
+      "torchvision": "0.16.1+cu118",
+      "numpy": "1.26.4",
+      "Pillow": "11.3.0",
+      "scipy": "1.15.3",
+      "opencv-python-headless": "4.11.0.86",
+      "mamba-ssm": "1.1.1",
+      "causal-conv1d": "1.4.0"
+    },
+    "torch_cuda": "11.8"
+  },
+  "gpu_name": "NVIDIA A800-SXM4-80GB",
+  "source": {
+    "git_commit": "b1bded9ef10b8f23b09f56f6b654b96e0a06e18a",
+    "git_dirty": false,
+    "snapshot": "source.tar.gz"
+  },
+  "final_only": false
+}

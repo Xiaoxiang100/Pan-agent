@@ -1,0 +1,54 @@
+{
+  "purpose": "Temporary CPU integration fixtures only. No research scores or GPU runs.",
+  "rooms": {
+    "gemini": {
+      "head": "498445c023c7d7f0cbde54b4f87ae65370e0696f",
+      "wv2_final": "43678bf626d007a74fb2ed98b6c85f3d880a6be4"
+    },
+    "astra": {
+      "head": "a6f33d91a3a400f4e5ef2c519d365ecf0feb1eb2",
+      "wv2_final": "f89ba1e8143a2b2300e7ad2e11710ac465888c3f"
+    }
+  },
+  "files": {
+    "run.py": "94878975aa5bf3a56747cfff1d0a6cf9e5aa0d7d0dcd21e3d514f9e84ca2e362",
+    "launch.py": "cce91b5d0d285907bfeb348fab8c591cf729ba948851437d473e3107fafb45f5",
+    "pan_pipeline.py": "3c438aed670d8b9921ee6e6eca823345d09b8c389086630ca84c3b4b932fd0d8",
+    "newpan/metrics.py": "3f13d4bbacbbdd8b431aaa1158a2cd5c4c3e56096a245237c5abdc2199bb6baf",
+    "newpan/demo_deep_methods_cli.py": "c4b7983992b5c946ff8f4a2d91b294dd673009420a06c9a37c00809404d2ad22"
+  },
+  "checks": {
+    "gf2": {
+      "data": {
+        "train_images": 2712,
+        "test_images": 200,
+        "train_order_sha256": "0c48e4c22d692fede712d8aca4494f1b05aff03e197cd72211c5696253a66e55",
+        "test_order_sha256": "180649e8bccc2a0aa397dc0ba6cbfaad4608d0b1a40769fa8e11726b28aff805"
+      },
+      "main_epochs": 3,
+      "continued_epochs": [
+        2,
+        3
+      ],
+      "full_split_rescore_identical": true
+    },
+    "wv3": {
+      "data": {
+        "train_images": 2150,
+        "test_images": 200,
+        "train_order_sha256": "a22e0fce1d0ecbd3db097da6e976b90987ca3f80bb01f0be4965918d6d008028",
+        "test_order_sha256": "831ce40d1b81ec870cda23285f6fa5402d0b72d22744ba73c4197eaa11305756"
+      },
+      "main_epochs": 3,
+      "continued_epochs": [
+        2,
+        3
+      ],
+      "full_split_rescore_identical": true
+    },
+    "wv2": {
+      "before_after_predictions_identical": 80,
+      "metrics_identical": true
+    }
+  }
+}

@@ -1,0 +1,346 @@
+{
+  "astra": {
+    "head": "f89ba1e8143a2b2300e7ad2e11710ac465888c3f",
+    "commit_count": 49,
+    "snapshot_count": 24,
+    "validation_passes": 1416,
+    "scores": 23,
+    "runs": [
+      {
+        "run": "w01-tide-none",
+        "source": "cb1b9f5ce2072c0b1d299f30f34b21dc9ec42122",
+        "epochs": 300,
+        "val_passes": 61,
+        "best_epoch": 30,
+        "loss": "l1",
+        "aug": "none",
+        "scored_dir": "score",
+        "psnr": 41.792626388042535
+      },
+      {
+        "run": "w02-flat-none",
+        "source": "c683b569d9756d79bdb15126fc1dc745c367e657",
+        "epochs": 300,
+        "val_passes": 61,
+        "best_epoch": 270,
+        "loss": "l1",
+        "aug": "none",
+        "scored_dir": "score",
+        "psnr": 42.27329278934879
+      },
+      {
+        "run": "w03-phase-none",
+        "source": "022f5ad115fb27072d455739951d71404ee10773",
+        "epochs": 300,
+        "val_passes": 61,
+        "best_epoch": 270,
+        "loss": "l1",
+        "aug": "none",
+        "scored_dir": "score",
+        "psnr": 42.320630242342574
+      },
+      {
+        "run": "w04-field-none",
+        "source": "6dd7a93b05de078d48974c2bdbc85b63246b85dc",
+        "epochs": 300,
+        "val_passes": 61,
+        "best_epoch": 165,
+        "loss": "l1",
+        "aug": "none",
+        "scored_dir": "score",
+        "psnr": 42.16168650017022
+      },
+      {
+        "run": "w05-add-none",
+        "source": "9fb8663daf7b8bd49b660f552ad259785f3bc224",
+        "epochs": 300,
+        "val_passes": 61,
+        "best_epoch": 280,
+        "loss": "l1",
+        "aug": "none",
+        "scored_dir": "score",
+        "psnr": 42.32394096413164
+      },
+      {
+        "run": "w06-orbit-none",
+        "source": "cab20e8ec3d7d11358e433e35b10b4c501a90375",
+        "epochs": 300,
+        "val_passes": 61,
+        "best_epoch": 270,
+        "loss": "l1",
+        "aug": "none",
+        "scored_dir": "score",
+        "psnr": 42.33082361690751
+      },
+      {
+        "run": "w07-contrast-none",
+        "source": "0e753887b2c7049a0bf0a3c150bcf91b0ddf25e7",
+        "epochs": 300,
+        "val_passes": 61,
+        "best_epoch": 245,
+        "loss": "l1",
+        "aug": "none",
+        "scored_dir": "score",
+        "psnr": 42.32667181080556
+      },
+      {
+        "run": "w08-check-none",
+        "source": "b62b0e7e4f206083d8e3fd2b479c7b457581b12a",
+        "epochs": 300,
+        "val_passes": 61,
+        "best_epoch": 265,
+        "loss": "l1",
+        "aug": "none",
+        "scored_dir": "score",
+        "psnr": 42.4180393105656
+      },
+      {
+        "run": "w09-static-none",
+        "source": "6051f602709d185d30742ccedfd905db13c0131a",
+        "epochs": 300,
+        "val_passes": 61,
+        "best_epoch": 250,
+        "loss": "l1",
+        "aug": "none",
+        "scored_dir": "score",
+        "psnr": 42.32291562518409
+      },
+      {
+        "run": "w10-recheck-none",
+        "source": "114a80547e14e3207c36c8ecbc2874780ca67ecb",
+        "epochs": 300,
+        "val_passes": 61,
+        "best_epoch": 260,
+        "loss": "l1",
+        "aug": "none",
+        "scored_dir": "score",
+        "psnr": 42.46979563327257
+      },
+      {
+        "run": "w11-cascade-none",
+        "source": "9824cb9a2a617707545f3b8749583cd53ce883bc",
+        "epochs": 300,
+        "val_passes": 61,
+        "best_epoch": 300,
+        "loss": "l1",
+        "aug": "none",
+        "scored_dir": "score",
+        "psnr": 42.50637080965752
+      },
+      {
+        "run": "w12-cascade-d4",
+        "source": "86ae4564390b1e261f5af9857e23b1fc1bbcf6ce",
+        "epochs": 300,
+        "val_passes": 61,
+        "best_epoch": 275,
+        "loss": "l1",
+        "aug": "d4",
+        "scored_dir": "score",
+        "psnr": 42.44157367344482
+      },
+      {
+        "run": "w13-cascade-ql1",
+        "source": "509acf5f39dbfc3e9ac300727f70b9f284e30cfa",
+        "epochs": 300,
+        "val_passes": 61,
+        "best_epoch": 250,
+        "loss": "model",
+        "aug": "none",
+        "scored_dir": "score",
+        "psnr": 42.74114614641759
+      },
+      {
+        "run": "w14-deep-none",
+        "source": "2297e454b8f46b2a470249db32a621094f9468fa",
+        "epochs": 300,
+        "val_passes": 61,
+        "best_epoch": 100,
+        "loss": "l1",
+        "aug": "none",
+        "scored_dir": "score",
+        "psnr": 42.48030294565859
+      },
+      {
+        "run": "w15-orbit4-none",
+        "source": "6bb6ba9ab22741184146017a3ffd76d0736abd3a",
+        "epochs": 300,
+        "val_passes": 61,
+        "best_epoch": 275,
+        "loss": "l1",
+        "aug": "none",
+        "scored_dir": "score",
+        "psnr": 42.53925090555867
+      },
+      {
+        "run": "w16-orbit4-ql1",
+        "source": "9b96fd017c0838a7233b215eeb9dd1e7a0d732b5",
+        "epochs": 300,
+        "val_passes": 61,
+        "best_epoch": 265,
+        "loss": "model",
+        "aug": "none",
+        "scored_dir": "score",
+        "psnr": 42.78394662947592
+      },
+      {
+        "run": "w17-orbit6-none",
+        "source": "d8fe413ca66cfd466feeaee24fcca47130a212af",
+        "epochs": 300,
+        "val_passes": 61,
+        "best_epoch": 280,
+        "loss": "l1",
+        "aug": "none",
+        "scored_dir": "score",
+        "psnr": 42.70808780256636
+      },
+      {
+        "run": "w18-orbit6-ql1",
+        "source": "bf4f534cfffd5995de496c04d114adf3c2b68b92",
+        "epochs": 300,
+        "val_passes": 61,
+        "best_epoch": 270,
+        "loss": "model",
+        "aug": "none",
+        "scored_dir": "score",
+        "psnr": 42.93179881591122
+      },
+      {
+        "run": "w19-orbit8-none",
+        "source": "6a7e55edcc5187eca184e3bae2b70139910bd9bd",
+        "epochs": 300,
+        "val_passes": 61,
+        "best_epoch": 290,
+        "loss": "l1",
+        "aug": "none",
+        "scored_dir": "score",
+        "psnr": 42.77973705902961
+      },
+      {
+        "run": "w20-orbit8-ql1",
+        "source": "d67901537361144d54d3cfdf6a309506f68d367f",
+        "epochs": 300,
+        "val_passes": 61,
+        "best_epoch": 265,
+        "loss": "model",
+        "aug": "none",
+        "scored_dir": "score",
+        "psnr": 42.97855216746552
+      },
+      {
+        "run": "w21-static8-none",
+        "source": "8717c857949beafd1660da5dfc0b43f5b930bfac",
+        "epochs": 300,
+        "val_passes": 61,
+        "best_epoch": 265,
+        "loss": "l1",
+        "aug": "none",
+        "scored_dir": "score",
+        "psnr": 42.645190773921584
+      },
+      {
+        "run": "w22-orbit8-qlog",
+        "source": "86acc3c70a16e8a6892db5046690c52178ed8c0d",
+        "epochs": 300,
+        "val_passes": 61,
+        "best_epoch": 265,
+        "loss": "model",
+        "aug": "none",
+        "scored_dir": "score",
+        "psnr": 43.014334884315694
+      },
+      {
+        "run": "w23-orbit8-mix",
+        "source": "d5916495e09a25663751c74bc85648787a5d3194",
+        "epochs": 300,
+        "val_passes": 61,
+        "best_epoch": 255,
+        "loss": "model",
+        "aug": "none",
+        "scored_dir": "score",
+        "psnr": 43.042364203142924
+      },
+      {
+        "run": "w24-orbit9-none",
+        "source": "aafb75a643de3da6f42b27752e1c983bccc235bb",
+        "epochs": 62,
+        "val_passes": 13,
+        "best_epoch": 60,
+        "loss": "l1",
+        "aug": "none"
+      }
+    ]
+  },
+  "gemini": {
+    "head": "43678bf626d007a74fb2ed98b6c85f3d880a6be4",
+    "commit_count": 8,
+    "snapshot_count": 6,
+    "validation_passes": 253,
+    "scores": 5,
+    "runs": [
+      {
+        "run": "exp01_dual_ms_specnet",
+        "source": "797780cbece1358748832d3c1bb7677e5c961384",
+        "epochs": 300,
+        "val_passes": 61,
+        "best_epoch": 35,
+        "loss": "l1",
+        "aug": "none",
+        "scored_dir": "score",
+        "psnr": 41.70078453142138
+      },
+      {
+        "run": "exp02_panbase_unfold",
+        "source": "6322e6b5b6fcbfcb8223d4ba43502920674a305b",
+        "epochs": 300,
+        "val_passes": 61,
+        "best_epoch": 145,
+        "loss": "l1",
+        "aug": "none",
+        "scored_dir": "score",
+        "psnr": 42.48434785528376
+      },
+      {
+        "run": "exp03_panbase_unfold_v2",
+        "source": "32e29c042adcf993355743d0815545941ecf0f83",
+        "epochs": 122,
+        "val_passes": 25,
+        "best_epoch": 80,
+        "loss": "l1",
+        "aug": "none",
+        "scored_dir": "rescoring/ep80_earlystop",
+        "psnr": 42.0851999244703
+      },
+      {
+        "run": "exp04_pdw_unfold",
+        "source": "8513254704e68b676f0571ebd460fb05f663d304",
+        "epochs": 150,
+        "val_passes": 31,
+        "best_epoch": 60,
+        "loss": "l1",
+        "aug": "none",
+        "scored_dir": "rescoring/ep60_earlystop",
+        "psnr": 42.168189059233846
+      },
+      {
+        "run": "exp05_panbase_unfold_s",
+        "source": "27aace83737fa935b997edecca2f3303da8b371f",
+        "epochs": 300,
+        "val_passes": 61,
+        "best_epoch": 285,
+        "loss": "l1",
+        "aug": "none",
+        "scored_dir": "score",
+        "psnr": 42.38003760843438
+      },
+      {
+        "run": "exp06_panbase_unfold_d4",
+        "source": "304d0edb767be8611384e057949b30e78395f17e",
+        "epochs": 68,
+        "val_passes": 14,
+        "best_epoch": 55,
+        "loss": "l1",
+        "aug": "d4"
+      }
+    ]
+  }
+}

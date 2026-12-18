@@ -1,0 +1,11 @@
+{
+  "model": "tide_orbit8",
+  "checkpoint": "/work/astra/runs/w19-orbit8-none/checkpoints/bestPSNR.pth",
+  "checkpoint_sha256": "ba24cc35f12321600e748ee4fadd3d18a994deb7b3af754d6ca6d69c10f62592",
+  "checkpoint_epoch": 290,
+  "images": 80,
+  "split_order_sha256": "76cff396e8df1e0ce3154014ace1645a970759e1b45500948e536f10d6313520",
+  "device": "cuda:0",
+  "wall_seconds": 2.70093634724617,
+  "conversion": "prediction.clamp(0,1) * 255 -> np.uint8"
+}

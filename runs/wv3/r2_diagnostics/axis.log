@@ -1,0 +1,14 @@
+same rng True
+params 159668
+diff ['final_block.split.delta', 'final_block.project.delta', 'head.delta', 'corrections.4.preview.delta', 'corrections.5.preview.delta', 'corrections.6.preview.delta', 'corrections.7.preview.delta']
+torch.Size([1, 4, 64, 96]) True 0.0
+torch.Size([1, 4, 512, 512]) True 0.0
+norm tensor(12.9203, device='cuda:0')
+final_block.split.delta torch.Size([64, 32, 3, 3]) 0.00016282049182336777 18432
+final_block.project.delta torch.Size([32, 32, 3, 3]) 0.00021465530153363943 9216
+head.delta torch.Size([4, 32, 3, 3]) 0.0026828686241060495 1152
+corrections.4.preview.delta torch.Size([4, 32, 3, 3]) 0.004145633429288864 1152
+corrections.5.preview.delta torch.Size([4, 32, 3, 3]) 0.0036524110473692417 1152
+corrections.6.preview.delta torch.Size([4, 32, 3, 3]) 0.0033163470216095448 1152
+corrections.7.preview.delta torch.Size([4, 32, 3, 3]) 0.0026781505439430475 1152
+{"model": "tide_orbit8_axis", "parameters": 159668, "trainable_parameters": 159668, "frozen_parameter_elements": 0, "within_param_budget": true, "flops_estimate": 16401826816, "gflops_estimate": 16.402, "aten_flops": 16401826816, "fused_mamba_flops_estimate": 0}

@@ -1,0 +1,1 @@
+{"state": "starting", "pid": 585056, "host": "rack-wlf2-ge26-176.idchb2az2.hb2.kwaidc.com", "dataset": "gf2", "model": "tide_orbit8_mix", "epochs": 20, "started_at": "2026-12-15T09:34:13+00:00", "launch_log": "runs/gf2/.launch/short01.log"}

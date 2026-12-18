@@ -1,0 +1,6 @@
+/opt/env/lib/python3.10/site-packages/torch/_utils.py:831: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.  To access UntypedStorage directly, use tensor.untyped_storage() instead of tensor.storage()
+  return self.fget.__get__(instance, owner)()
+c1aa197cd1682f58641e8e3f1f47b71ca6647325880c88a13b040d26506b9aff
+[(1, 4, 128, 128), (1, 4, 512, 512), (1, 1, 512, 512)] (1, 4, 512, 512) True -88.75337219238281 138.5914764404297
+[(1, 4, 80, 112), (1, 4, 320, 448), (1, 1, 320, 448)] (1, 4, 320, 448) True -71.47055053710938 105.27886962890625
+[(1, 4, 33, 45), (1, 4, 132, 180), (1, 1, 132, 180)] (1, 4, 132, 180) True -79.33918762207031 73.06179809570312

@@ -1,0 +1,1 @@
+{"model": "tide_orbit8_bound_log", "parameters": 126260, "trainable_parameters": 126260, "frozen_parameter_elements": 0, "within_param_budget": true, "flops_estimate": 16401826816, "gflops_estimate": 16.402, "aten_flops": 16401826816, "fused_mamba_flops_estimate": 0}

@@ -1,0 +1,11 @@
+{
+  "model": "tide_orbit8_scene",
+  "checkpoint": "/work/astra/runs/wv3/r2_short20/checkpoints/epoch_0590.pth",
+  "checkpoint_sha256": "4a70d739a8a9029acb45fc9cafea62b3762e6badf998b482c789a2af3f54a4e3",
+  "checkpoint_epoch": 590,
+  "images": 200,
+  "split_order_sha256": "831ce40d1b81ec870cda23285f6fa5402d0b72d22744ba73c4197eaa11305756",
+  "device": "cuda:0",
+  "wall_seconds": 16.03471402078867,
+  "conversion": "prediction.clamp(0,1) * 255 -> np.uint8"
+}

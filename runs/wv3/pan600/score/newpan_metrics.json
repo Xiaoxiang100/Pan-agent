@@ -1,0 +1,15 @@
+{
+  "protocol": "newpan/py_tra/demo_deep_methods.py ref_evaluate; mean of per-image metrics",
+  "images": 200,
+  "gt_dir": "/work/astra/wv3/test128/ms",
+  "prediction_dir": "/work/astra/runs/wv3/pan600/score/predictions",
+  "metrics": {
+    "psnr": 31.23520474865321,
+    "ssim": 0.930778972771744,
+    "sam_rad": 0.06973095626675352,
+    "ergas": 2.866545478221433,
+    "scc": 0.9653561807339307,
+    "q": 0.8924016968344158
+  },
+  "sam_deg": 3.9952894954962948
+}

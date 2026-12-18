@@ -1,0 +1,7 @@
+/opt/env/lib/python3.10/site-packages/torch/_utils.py:831: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.  To access UntypedStorage directly, use tensor.untyped_storage() instead of tensor.storage()
+  return self.fget.__get__(instance, owner)()
+range -0.14837908744812012 1.6810394525527954 under 3717 over 567 numel 13107200 fraction 0.0003268432628829032 matches 200
+band fraction tensor([3.0518e-06, 1.6144e-04, 4.1840e-04, 7.2449e-04])
+constant 0.15 (1, 4, 512, 512) True 0.11326824128627777 0.2145269811153412
+constant 0.3 (1, 4, 512, 512) True 0.24112221598625183 0.3612998127937317
+constant 0.5 (1, 4, 512, 512) True 0.3165969252586365 0.5775799751281738

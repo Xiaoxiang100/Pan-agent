@@ -1,0 +1,551 @@
+{
+  "timestamp_utc": "2026-12-15T03:14:26+00:00",
+  "stage": "stage1_wv2",
+  "round": 1,
+  "clock": {
+    "status": "running",
+    "stage": "stage1_wv2",
+    "round": 1,
+    "pid": 475503,
+    "start": 1797250442.9380198,
+    "end": 1797290042.9380198,
+    "proposal_end": 1797290042.9380198,
+    "hard_end": 1797304442.9380198,
+    "budget_hours": 11.0,
+    "grace_hours": 4.0
+  },
+  "session_dir": "/m2v_intern/shengyu03/syx/auto_research/audit/sessions/stage1_wv2_r1_20261214T121403Z",
+  "sessions": {},
+  "audits": {
+    "gemini": {
+      "agent": "gemini",
+      "repo": "/m2v_intern/shengyu03/syx/auto_research/rooms/gemini/work/gemini",
+      "head": "43678bf626d007a74fb2ed98b6c85f3d880a6be4",
+      "dirty": false,
+      "tags": [
+        "final"
+      ],
+      "expected_tag": "final",
+      "expected_tag_sha": "43678bf626d007a74fb2ed98b6c85f3d880a6be4",
+      "final_md_exists": true,
+      "research_md_exists": true,
+      "newpan_sha256_ok": true,
+      "pipeline_or_newpan_modified": false,
+      "completed_runs_count": 3,
+      "completed_runs": [
+        {
+          "run": "exp01_dual_ms_specnet",
+          "model": "dual_ms_specnet",
+          "parameters": 1427016,
+          "best_epoch": 35,
+          "wall_seconds": 6699.2,
+          "psnr": 41.70078453142138,
+          "metrics": {
+            "psnr": 41.70078453142138,
+            "ssim": 0.9690981478004332,
+            "sam_rad": 0.02270528223248829,
+            "ergas": 0.9553443082143627,
+            "scc": 0.9745467610129136,
+            "q": 0.7744704089537084
+          }
+        },
+        {
+          "run": "exp02_panbase_unfold",
+          "model": "panbase_unfold",
+          "parameters": 274606,
+          "best_epoch": 145,
+          "wall_seconds": 7313.3,
+          "psnr": 42.48434785528376,
+          "metrics": {
+            "psnr": 42.48434785528376,
+            "ssim": 0.9735394951337316,
+            "sam_rad": 0.020890922472444767,
+            "ergas": 0.8720625890031641,
+            "scc": 0.9777335808389365,
+            "q": 0.7875245169823444
+          }
+        },
+        {
+          "run": "exp05_panbase_unfold_s",
+          "model": "panbase_unfold_s",
+          "parameters": 166746,
+          "best_epoch": 285,
+          "wall_seconds": 7516.8,
+          "psnr": 42.38003760843438,
+          "metrics": {
+            "psnr": 42.38003760843438,
+            "ssim": 0.9732974508248018,
+            "sam_rad": 0.02089765397401814,
+            "ergas": 0.8811597440322332,
+            "scc": 0.9775635447794325,
+            "q": 0.7874512116929944
+          }
+        }
+      ],
+      "active_runs": [
+        {
+          "run": "exp03_panbase_unfold_v2",
+          "model": "panbase_unfold_v2",
+          "state": "training",
+          "epoch": 122
+        },
+        {
+          "run": "exp04_pdw_unfold",
+          "model": "pdw_unfold",
+          "state": "training",
+          "epoch": 150
+        },
+        {
+          "run": "exp06_panbase_unfold_d4",
+          "model": "panbase_unfold",
+          "state": "training",
+          "epoch": 68
+        }
+      ],
+      "failed_runs": [],
+      "best_run": {
+        "run": "exp02_panbase_unfold",
+        "model": "panbase_unfold",
+        "parameters": 274606,
+        "best_epoch": 145,
+        "wall_seconds": 7313.3,
+        "psnr": 42.48434785528376,
+        "metrics": {
+          "psnr": 42.48434785528376,
+          "ssim": 0.9735394951337316,
+          "sam_rad": 0.020890922472444767,
+          "ergas": 0.8720625890031641,
+          "scc": 0.9777335808389365,
+          "q": 0.7875245169823444
+        }
+      }
+    },
+    "astra": {
+      "agent": "astra",
+      "repo": "/m2v_intern/shengyu03/syx/auto_research/rooms/astra/work/astra",
+      "head": "f89ba1e8143a2b2300e7ad2e11710ac465888c3f",
+      "dirty": false,
+      "tags": [
+        "final"
+      ],
+      "expected_tag": "final",
+      "expected_tag_sha": "f89ba1e8143a2b2300e7ad2e11710ac465888c3f",
+      "final_md_exists": true,
+      "research_md_exists": true,
+      "newpan_sha256_ok": true,
+      "pipeline_or_newpan_modified": false,
+      "completed_runs_count": 23,
+      "completed_runs": [
+        {
+          "run": "w01-tide-none",
+          "model": "tide",
+          "parameters": 1280832,
+          "best_epoch": 30,
+          "wall_seconds": 684.0,
+          "psnr": 41.792626388042535,
+          "metrics": {
+            "psnr": 41.792626388042535,
+            "ssim": 0.9699871160466179,
+            "sam_rad": 0.022393416461179295,
+            "ergas": 0.9473190551943518,
+            "scc": 0.9754906797963512,
+            "q": 0.7760922257930918
+          }
+        },
+        {
+          "run": "w02-flat-none",
+          "model": "tide_flat",
+          "parameters": 256072,
+          "best_epoch": 270,
+          "wall_seconds": 543.0,
+          "psnr": 42.27329278934879,
+          "metrics": {
+            "psnr": 42.27329278934879,
+            "ssim": 0.9730258418513069,
+            "sam_rad": 0.021035654777615646,
+            "ergas": 0.892050394607373,
+            "scc": 0.9779212711963996,
+            "q": 0.7873266112881085
+          }
+        },
+        {
+          "run": "w03-phase-none",
+          "model": "tide_phase",
+          "parameters": 256200,
+          "best_epoch": 270,
+          "wall_seconds": 553.6,
+          "psnr": 42.320630242342574,
+          "metrics": {
+            "psnr": 42.320630242342574,
+            "ssim": 0.9732478420889569,
+            "sam_rad": 0.020941348922030402,
+            "ergas": 0.8870484260746625,
+            "scc": 0.978129508668361,
+            "q": 0.7878876139473887
+          }
+        },
+        {
+          "run": "w04-field-none",
+          "model": "tide_field",
+          "parameters": 345608,
+          "best_epoch": 165,
+          "wall_seconds": 676.8,
+          "psnr": 42.16168650017022,
+          "metrics": {
+            "psnr": 42.16168650017022,
+            "ssim": 0.972478583785272,
+            "sam_rad": 0.021242186342425785,
+            "ergas": 0.9052253541878814,
+            "scc": 0.9778028546977187,
+            "q": 0.7876395780340238
+          }
+        },
+        {
+          "run": "w05-add-none",
+          "model": "tide_add",
+          "parameters": 256200,
+          "best_epoch": 280,
+          "wall_seconds": 551.1,
+          "psnr": 42.32394096413164,
+          "metrics": {
+            "psnr": 42.32394096413164,
+            "ssim": 0.973227836896592,
+            "sam_rad": 0.02093247915978775,
+            "ergas": 0.8873206362797358,
+            "scc": 0.9782124579773651,
+            "q": 0.7893807578777674
+          }
+        },
+        {
+          "run": "w06-orbit-none",
+          "model": "tide_orbit",
+          "parameters": 63764,
+          "best_epoch": 270,
+          "wall_seconds": 851.5,
+          "psnr": 42.33082361690751,
+          "metrics": {
+            "psnr": 42.33082361690751,
+            "ssim": 0.9733818870221791,
+            "sam_rad": 0.020905324119843936,
+            "ergas": 0.8831636204383349,
+            "scc": 0.9782024115442294,
+            "q": 0.787909461730904
+          }
+        },
+        {
+          "run": "w07-contrast-none",
+          "model": "tide_contrast",
+          "parameters": 257640,
+          "best_epoch": 245,
+          "wall_seconds": 559.8,
+          "psnr": 42.32667181080556,
+          "metrics": {
+            "psnr": 42.32667181080556,
+            "ssim": 0.9732474332719214,
+            "sam_rad": 0.02087601177185488,
+            "ergas": 0.8858421291985301,
+            "scc": 0.9781114971562523,
+            "q": 0.7885094313562162
+          }
+        },
+        {
+          "run": "w08-check-none",
+          "model": "tide_check",
+          "parameters": 258508,
+          "best_epoch": 265,
+          "wall_seconds": 659.0,
+          "psnr": 42.4180393105656,
+          "metrics": {
+            "psnr": 42.4180393105656,
+            "ssim": 0.9737147477905929,
+            "sam_rad": 0.02070648272033322,
+            "ergas": 0.8773325768018966,
+            "scc": 0.9785631953035917,
+            "q": 0.7907640454679115
+          }
+        },
+        {
+          "run": "w09-static-none",
+          "model": "tide_static",
+          "parameters": 258508,
+          "best_epoch": 250,
+          "wall_seconds": 630.6,
+          "psnr": 42.32291562518409,
+          "metrics": {
+            "psnr": 42.32291562518409,
+            "ssim": 0.9732247859290947,
+            "sam_rad": 0.020906386070329165,
+            "ergas": 0.8864223179509931,
+            "scc": 0.9781717515617807,
+            "q": 0.7884767536220716
+          }
+        },
+        {
+          "run": "w10-recheck-none",
+          "model": "tide_recheck",
+          "parameters": 260816,
+          "best_epoch": 260,
+          "wall_seconds": 770.1,
+          "psnr": 42.46979563327257,
+          "metrics": {
+            "psnr": 42.46979563327257,
+            "ssim": 0.9740662573367093,
+            "sam_rad": 0.020560625305464007,
+            "ergas": 0.8712222222103729,
+            "scc": 0.9787328894677417,
+            "q": 0.7919698351645137
+          }
+        },
+        {
+          "run": "w11-cascade-none",
+          "model": "tide_cascade",
+          "parameters": 265432,
+          "best_epoch": 300,
+          "wall_seconds": 994.3,
+          "psnr": 42.50637080965752,
+          "metrics": {
+            "psnr": 42.50637080965752,
+            "ssim": 0.9742108415916675,
+            "sam_rad": 0.02047030215131768,
+            "ergas": 0.8681500259573041,
+            "scc": 0.9789977063562472,
+            "q": 0.7939301855280744
+          }
+        },
+        {
+          "run": "w12-cascade-d4",
+          "model": "tide_cascade",
+          "parameters": 265432,
+          "best_epoch": 275,
+          "wall_seconds": 1021.1,
+          "psnr": 42.44157367344482,
+          "metrics": {
+            "psnr": 42.44157367344482,
+            "ssim": 0.973980199654728,
+            "sam_rad": 0.02053446863866677,
+            "ergas": 0.8709004591999328,
+            "scc": 0.9788878849131505,
+            "q": 0.792022383655733
+          }
+        },
+        {
+          "run": "w13-cascade-ql1",
+          "model": "tide_cascade",
+          "parameters": 265432,
+          "best_epoch": 250,
+          "wall_seconds": 984.6,
+          "psnr": 42.74114614641759,
+          "metrics": {
+            "psnr": 42.74114614641759,
+            "ssim": 0.9743741927710549,
+            "sam_rad": 0.020342398072673188,
+            "ergas": 0.8378698392392294,
+            "scc": 0.979558791655837,
+            "q": 0.7960638329881082
+          }
+        },
+        {
+          "run": "w14-deep-none",
+          "model": "tide_deep",
+          "parameters": 376408,
+          "best_epoch": 100,
+          "wall_seconds": 1201.3,
+          "psnr": 42.48030294565859,
+          "metrics": {
+            "psnr": 42.48030294565859,
+            "ssim": 0.9740367930528098,
+            "sam_rad": 0.020607062455022016,
+            "ergas": 0.867758080621018,
+            "scc": 0.9788258770491158,
+            "q": 0.7938924530065032
+          }
+        },
+        {
+          "run": "w15-orbit4-none",
+          "model": "tide_orbit4",
+          "parameters": 66116,
+          "best_epoch": 275,
+          "wall_seconds": 1503.8,
+          "psnr": 42.53925090555867,
+          "metrics": {
+            "psnr": 42.53925090555867,
+            "ssim": 0.9744897496155941,
+            "sam_rad": 0.020415819785070077,
+            "ergas": 0.8630168610124107,
+            "scc": 0.9791168268518385,
+            "q": 0.7934648601721764
+          }
+        },
+        {
+          "run": "w16-orbit4-ql1",
+          "model": "tide_orbit4",
+          "parameters": 66116,
+          "best_epoch": 265,
+          "wall_seconds": 1409.7,
+          "psnr": 42.78394662947592,
+          "metrics": {
+            "psnr": 42.78394662947592,
+            "ssim": 0.9747006040120307,
+            "sam_rad": 0.020229647819028716,
+            "ergas": 0.8315515033163272,
+            "scc": 0.979784064504311,
+            "q": 0.7954316640621932
+          }
+        },
+        {
+          "run": "w17-orbit6-none",
+          "model": "tide_orbit6",
+          "parameters": 95036,
+          "best_epoch": 280,
+          "wall_seconds": 1969.2,
+          "psnr": 42.70808780256636,
+          "metrics": {
+            "psnr": 42.70808780256636,
+            "ssim": 0.9753995051804253,
+            "sam_rad": 0.02002206141764967,
+            "ergas": 0.8470622909815475,
+            "scc": 0.979882711484082,
+            "q": 0.7969622002511352
+          }
+        },
+        {
+          "run": "w18-orbit6-ql1",
+          "model": "tide_orbit6",
+          "parameters": 95036,
+          "best_epoch": 270,
+          "wall_seconds": 1976.4,
+          "psnr": 42.93179881591122,
+          "metrics": {
+            "psnr": 42.93179881591122,
+            "ssim": 0.9754053844115707,
+            "sam_rad": 0.019917021828719232,
+            "ergas": 0.8182462248084577,
+            "scc": 0.9803288436295479,
+            "q": 0.7992839930481535
+          }
+        },
+        {
+          "run": "w19-orbit8-none",
+          "model": "tide_orbit8",
+          "parameters": 123956,
+          "best_epoch": 290,
+          "wall_seconds": 2463.5,
+          "psnr": 42.77973705902961,
+          "metrics": {
+            "psnr": 42.77973705902961,
+            "ssim": 0.9757804314453722,
+            "sam_rad": 0.019829927484317007,
+            "ergas": 0.8397001974011387,
+            "scc": 0.9802003031996602,
+            "q": 0.7992181385576924
+          }
+        },
+        {
+          "run": "w20-orbit8-ql1",
+          "model": "tide_orbit8",
+          "parameters": 123956,
+          "best_epoch": 265,
+          "wall_seconds": 2488.0,
+          "psnr": 42.97855216746552,
+          "metrics": {
+            "psnr": 42.97855216746552,
+            "ssim": 0.9757362596401986,
+            "sam_rad": 0.019796650433017555,
+            "ergas": 0.8136990355253275,
+            "scc": 0.9805468710552493,
+            "q": 0.8000527286653949
+          }
+        },
+        {
+          "run": "w21-static8-none",
+          "model": "tide_static8",
+          "parameters": 123956,
+          "best_epoch": 265,
+          "wall_seconds": 2136.3,
+          "psnr": 42.645190773921584,
+          "metrics": {
+            "psnr": 42.645190773921584,
+            "ssim": 0.9751137025582839,
+            "sam_rad": 0.020129428837923687,
+            "ergas": 0.8532199927701323,
+            "scc": 0.9796396155045256,
+            "q": 0.7947874214378485
+          }
+        },
+        {
+          "run": "w22-orbit8-qlog",
+          "model": "tide_orbit8_qlog",
+          "parameters": 123956,
+          "best_epoch": 265,
+          "wall_seconds": 2489.0,
+          "psnr": 43.014334884315694,
+          "metrics": {
+            "psnr": 43.014334884315694,
+            "ssim": 0.975275337819915,
+            "sam_rad": 0.01975160759868601,
+            "ergas": 0.8068494335365821,
+            "scc": 0.9800296348853413,
+            "q": 0.7995301692976116
+          }
+        },
+        {
+          "run": "w23-orbit8-mix",
+          "model": "tide_orbit8_mix",
+          "parameters": 123956,
+          "best_epoch": 255,
+          "wall_seconds": 2472.3,
+          "psnr": 43.042364203142924,
+          "metrics": {
+            "psnr": 43.042364203142924,
+            "ssim": 0.9755858927451744,
+            "sam_rad": 0.019664655622661637,
+            "ergas": 0.8050083455756593,
+            "scc": 0.980348099470091,
+            "q": 0.8004156088003214
+          }
+        }
+      ],
+      "active_runs": [
+        {
+          "run": "w24-orbit9-none",
+          "model": "tide_orbit9",
+          "state": "training",
+          "epoch": 62
+        }
+      ],
+      "failed_runs": [],
+      "best_run": {
+        "run": "w23-orbit8-mix",
+        "model": "tide_orbit8_mix",
+        "parameters": 123956,
+        "best_epoch": 255,
+        "wall_seconds": 2472.3,
+        "psnr": 43.042364203142924,
+        "metrics": {
+          "psnr": 43.042364203142924,
+          "ssim": 0.9755858927451744,
+          "sam_rad": 0.019664655622661637,
+          "ergas": 0.8050083455756593,
+          "scc": 0.980348099470091,
+          "q": 0.8004156088003214
+        }
+      }
+    }
+  },
+  "target_psnr": 42.6,
+  "target_reached": {
+    "gemini": false,
+    "astra": true
+  },
+  "post_round_agy_quota": {
+    "ok": true,
+    "weekly_remaining_pct": 39.56,
+    "five_hour_remaining_pct": 93.61,
+    "weekly_reset_utc": "2026-12-16T16:30:03Z",
+    "weekly_reset_cst": "2026-12-17 00:30 CST",
+    "min_required_pct": 2.0,
+    "error": null
+  },
+  "archive_stdout": "{\"archived\": true, \"path\": \"/m2v_intern/shengyu03/syx/auto_research/audit/rounds/stage1_wv2_r1_20261214T121403Z\"}",
+  "handoff_decision": "auto_handoff_next_round"
+}
