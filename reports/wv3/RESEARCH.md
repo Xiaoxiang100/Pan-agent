@@ -49,3 +49,17 @@
   python launch.py --dataset wv3 --model awunet_v2_s2 --run wv3_exp01_v2s2_main300 --epochs 300 --batch-size 4 --lr 5e-4 --eta-min 1e-7 --weight-decay 1e-6 --clip-norm 1.0 --loss model --augmentation none --eval-every 5
   ```
 - **状态**：已启动，等待收敛与完整 200 图 NewPan 正式评测。
+
+- **中断核验（2026-12-19 接续）**：该轮次在 `rack-wlf2-ge26-176` 运行至 `epoch 86/300` 后中断（最后更新时间 `2026-12-18T08:21:32Z`，进程已退出）。迁移至 `rack-wlf2-ge26-10`（本轮预算 `2026-12-19T12:12:02Z → 2026-12-20T12:12:02Z`，宽限至 `16:12:02Z`）后，对已保存的 `bestPSNR.pth`（Epoch 85，`val_psnr_float = 31.4384 dB`，`lr = 4.09e-4`）补做了 200 图 NewPan 正式评测（`--label ep85_check`）与训练集抽样检查：
+  - **Epoch 85 正式 NewPan 指标**：`PSNR = 31.3908 dB` / `SSIM = 0.932846` / `SAM = 0.067999 rad (3.8961°)` / `ERGAS = 2.815282` / `SCC = 0.966754` / `Q = 0.894625`（浮点→uint8 落差仅 `-0.0476 dB`）。
+  - **训练/验证一致性**：仅 Epoch 85 已超越 `mmmamba 31.23 dB`（`+0.16 dB`）并逼近 `31.4 dB` 目标；`train128` 抽样（`N=196`）浮点 PSNR `31.0784 dB` 低于验证集 `31.4384 dB`，无任何过拟合迹象，且损失仍在稳定下降（`0.04303 → 0.03052`）。
+  - **实测单轮耗时**：Epoch 1 含缓存解码 `465.2 s`，Epoch 2–86 中位数 `129.6 s/ep`（均值 `132.4 s/ep`），预计完整 300 ep 耗时约 `10.9–11.2 h`。
+
+### Exp WV3-02 (`wv3_r1_exp01_v2s2_main300`) — 原定型架构 `awunet_v2_s2` 完整 `300 ep` 无增强正式探路
+
+- **目的**：严格遵循 Stage 3 规范，不改动 `models/awunet_v2_s2.py`，在新节点 `ge26-10` 使用唯一运行名完整跑通 `300 ep` 探路主训（`--loss model`, `--lr 5e-4`, `--eta-min 1e-7`, `--weight-decay 1e-6`, `--clip-norm 1.0`, `--batch-size 4`, `--augmentation none`, `--eval-every 5`）与 200 图 NewPan 正式评测，获取完整 300 轮收敛曲线，并据此决策 L1 扩训/配方优化与 Resume 冲刺。
+- **启动命令**：
+  ```bash
+  python launch.py --dataset wv3 --model awunet_v2_s2 --run wv3_r1_exp01_v2s2_main300 --epochs 300 --batch-size 4 --lr 5e-4 --eta-min 1e-7 --weight-decay 1e-6 --clip-norm 1.0 --loss model --augmentation none --eval-every 5
+  ```
+- **状态**：已启动，等待 300 ep 收敛与 200 图 NewPan 正式评测。
