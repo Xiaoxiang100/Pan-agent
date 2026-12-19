@@ -63,3 +63,16 @@
   python launch.py --dataset wv3 --model awunet_v2_s2 --run wv3_r1_exp01_v2s2_main300 --epochs 300 --batch-size 4 --lr 5e-4 --eta-min 1e-7 --weight-decay 1e-6 --clip-norm 1.0 --loss model --augmentation none --eval-every 5
   ```
 - **状态**：已启动，等待 300 ep 收敛与 200 图 NewPan 正式评测。
+
+- **中断核验（Epoch 141/300）**：`wv3_r1_exp01_v2s2_main300` 于 `2026-12-19T18:12:35Z` 在 `epoch 142` 中途意外中断（`wall_seconds = 21288.7 s`，无 Python 异常，`status.json.tmp` 为 0 字节，属外部信号终止）。对已保存最优权重 `checkpoints/bestPSNR.pth`（Epoch 135，`lr = 2.92e-4`，`val_psnr_float = 31.4530 dB`）补做完整 200 图 NewPan 正式评测（`--label ep135_check`）与训练集诊断：
+  - **Epoch 135 正式 NewPan 指标**：**`PSNR = 31.4208 dB`** / **`SSIM = 0.933540`** / **`SAM = 0.067668 rad (3.8771°)`** / **`ERGAS = 2.806562`** / **`SCC = 0.966840`** / **`Q = 0.895762`**（尚未完成一半训练即已突破阶段目标 `31.4 dB`，超越 `mmmamba 31.23 dB` 达 **`+0.1908 dB`**）。
+  - **训练/验证一致性**：Epoch 135 训练集抽样（`N=196`）浮点 PSNR `31.2414 dB`（分波段 `33.809 / 30.617 / 31.779 / 28.331 dB`），仍低于验证集 `31.4530 dB`，**无任何过拟合**；实测平均单轮耗时 `148.3 s/ep`，预计完整 300 ep 耗时约 `12.4 h`。
+
+### Exp WV3-03 (`wv3_r1_exp02_v2s2_main300`) — 原定型架构 `awunet_v2_s2` 完整 `300 ep` 无增强正式主训（重跑完整闭环）
+
+- **目的**：由于前次运行在 ep 141 中断，未形成 `COMPLETE` 主训闭环（且未经历后半程余弦退火 `2.9e-4 → 1e-7` 的关键收敛红利期）。现使用唯一运行名 `wv3_r1_exp02_v2s2_main300` 按相同 Stage 3 配方完整跑满 `300 ep`（预计约 `12.4 h`，约 `2026-12-20T09:00Z` 完成，仍早于 `proposal_end 12:12Z` 逾 3 小时，留足时间执行 L1 续训 Resume 或进一步优化），并每 1 小时主动巡检状态。
+- **启动命令**：
+  ```bash
+  python launch.py --dataset wv3 --model awunet_v2_s2 --run wv3_r1_exp02_v2s2_main300 --epochs 300 --batch-size 4 --lr 5e-4 --eta-min 1e-7 --weight-decay 1e-6 --clip-norm 1.0 --loss model --augmentation none --eval-every 5
+  ```
+- **状态**：准备启动。
