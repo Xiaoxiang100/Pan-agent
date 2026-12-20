@@ -76,3 +76,14 @@
   python launch.py --dataset wv3 --model awunet_v2_s2 --run wv3_r1_exp02_v2s2_main300 --epochs 300 --batch-size 4 --lr 5e-4 --eta-min 1e-7 --weight-decay 1e-6 --clip-norm 1.0 --loss model --augmentation none --eval-every 5
   ```
 - **状态**：准备启动。
+
+- **中断核验（Epoch 114/300，2026-12-20 新轮次接续）**：`wv3_r1_exp02_v2s2_main300` 于 `2026-12-20T01:14:55Z` 在 `epoch 114` 处随旧会话中断（`wall_seconds = 16967.9 s`，无 Python 异常；`best_epoch = 110`，`best_val_psnr_float = 31.4352 dB`，未超越 `wv3_r1_exp01` Epoch 135 的 `31.4530 dB` / NewPan `31.4208 dB`）。本轮全新 24 小时时钟于 `2026-12-20T01:37:28Z` 开启（`proposal_end = 2026-12-21T01:37:28Z`，`hard_end = 2026-12-21T05:37:28Z`），硬件仍为 `NVIDIA A800-SXM4-80GB`（`cuda:0`），磁盘与显存充裕，立即使用新唯一运行名启动完整 `300 ep` 无增强正式主训。
+
+### Exp WV3-04 (`wv3_r1_exp03_v2s2_main300`) — 原定型架构 `awunet_v2_s2` 完整 `300 ep` 无增强正式主训
+
+- **目的**：严格遵循 Stage 3 第 2–3 节规范，在不修改定型架构 `models/awunet_v2_s2.py` 的前提下，按 Stage 3 配方（`--loss model`, `--lr 5e-4`, `--eta-min 1e-7`, `--weight-decay 1e-6`, `--clip-norm 1.0`, `--batch-size 4`, `--augmentation none`, `--eval-every 5`）完成首个闭环 `300 ep` 训练与 200 图 NewPan 正式评测（预计耗时 `10.5–12.5 h`，约 `2026-12-20T12:15Z–14:15Z` 完成，随后留有 `11–13 h` 提案窗 + `4 h` 宽限窗，根据完整收敛曲线执行 L1 扩训/配方优化或 Resume 冲刺）。
+- **启动命令**：
+  ```bash
+  python launch.py --dataset wv3 --model awunet_v2_s2 --run wv3_r1_exp03_v2s2_main300 --epochs 300 --batch-size 4 --lr 5e-4 --eta-min 1e-7 --weight-decay 1e-6 --clip-norm 1.0 --loss model --augmentation none --eval-every 5
+  ```
+- **状态**：准备启动。
