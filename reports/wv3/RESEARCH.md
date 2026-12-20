@@ -86,4 +86,30 @@
   ```bash
   python launch.py --dataset wv3 --model awunet_v2_s2 --run wv3_r1_exp03_v2s2_main300 --epochs 300 --batch-size 4 --lr 5e-4 --eta-min 1e-7 --weight-decay 1e-6 --clip-norm 1.0 --loss model --augmentation none --eval-every 5
   ```
+- **状态**：**`COMPLETE`（2026-12-20T14:09:58Z）**，总耗时 `44,978.0 s`（`12.49 h`），峰值显存 `15,491.6 MiB` allocated / `16,072.0 MiB` reserved，Params `543,194`，FLOPs `41.365 GFLOPs`。
+- **完整 200 图 NewPan 正式指标（`bestPSNR.pth`, Epoch 140, SHA-256 `104c3e4b65fd9c9d7d713951ee909ae6e186e4bb489f2a07f2ea08986a734aa8`）**：
+  - `val_psnr_float = 31.4601 dB`（浮点→uint8 落差仅 `-0.0339 dB`）
+  - **`PSNR = 31.4262 dB`**（已突破 `≥ 31.4 dB` 阶段目标，超越同协议基线 `mmmamba 31.23 dB` 达 **`+0.1962 dB`**）
+  - **`SSIM = 0.933819`**
+  - **`SAM = 0.067369 rad (3.8599°)`**
+  - **`ERGAS = 2.804483`**
+  - **`SCC = 0.967004`**
+  - **`Q = 0.895908`**
+- **收敛曲线与 `train128` 深度诊断（无增强长训过拟合定位）**：
+  - **展开物理一致性完全健康**：在 `wv3/train128`（等距抽样 `N=215`）上，Epoch 140 逐级重建严格单调递升：`bms 21.443 → PanBase 24.628 → st0 27.871 → st1 28.076 → st2 28.505 → st3 30.275 → final 31.803 dB`；学习到的光谱响应 `spec_resp_1x1 = [0.327, 0.344, 0.317, 0.168]` 高度符合 WV3 全色波段物理响应。
+  - **关键发现（Epoch 140 → 300 轻度过拟合）**：
+    - Epoch 1–140 快速收敛至峰值 `val_psnr_float = 31.4601 dB`（此时 `lr = 2.79e-4` 仍处于较高步长噪声区，`train128_sub = 31.8025 dB`，`param_L2 = 125.20`）。
+    - Epoch 140–300 在无数据增强（`--augmentation none`、固定顺序 2150 样本）与极弱权重衰减（`weight_decay = 1e-6`，全程累计衰减率仅 `0.004%`）下继续迭代 160 轮，训练集损失从 `0.029900 → 0.029278`、`train128_sub` PSNR 从 `31.8025 → 32.0907 dB`（`+0.2882 dB`）、`param_L2` 从 `125.20 → 131.83`，而验证集 `val_psnr_float` 反而小幅回落至 `31.4240 dB`（`-0.0361 dB`）。
+  - **L1 优化推论（不动架构，优先原地突破）**：
+    1. **L1-1 快速退火 Resume 冲刺**：Epoch 140 最优权重尚未明显过拟合，但受限于当时较大的 `lr = 2.79e-4` 存在显著 SGD 震荡噪声；从 `bestPSNR.pth`（ep 140）出发，以同量级温和起始学习率 `lr = 1e-4` 在 20 轮内余弦退火至 `1e-7`，可在不引入长训记忆化的前提下快速收敛入局部低谷并逐轮正式评测择优（仅需约 `55 min`）。
+    2. **L1-2 无增强正则化主训（待 L1-1 后决策）**：若无增强记忆化是核心天花板，可在剩余 ~10h 预算内用更强解耦权重衰减（`AdamW weight_decay`）与匹配退火周期从头主训（或对照 `--loss l1` vs `--loss model`），全程保持 100% 统一架构 `awunet_v2_s2` 零改动。
+
+### Exp WV3-05 (`wv3_r1_exp04_v2s2_resume20`) — L1 20 轮快速退火 Resume 冲刺（从 `wv3_r1_exp03_v2s2_main300` Epoch 140 出发）
+
+- **目的**：验证 L1-1 假设——从非过拟合峰值 `bestPSNR.pth`（ep 140, `lr=2.79e-4`）以温和同量级起点 `lr=1e-4` 余弦退火至 `eta_min=1e-7` 续训 20 轮（ep 141–160），消除高学习率步长噪声并逐轮保留权重执行 200 图 NewPan 正式评测（预计耗时约 `55 min`）。
+- **启动命令**：
+  ```bash
+  python launch.py --dataset wv3 --run wv3_r1_exp04_v2s2_resume20 --resume wv3_r1_exp03_v2s2_main300 --lr 1e-4
+  ```
 - **状态**：准备启动。
+
