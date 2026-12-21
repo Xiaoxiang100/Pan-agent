@@ -1,0 +1,1 @@
+{"state": "starting", "pid": 1246208, "host": "rack-wlf2-ge26-10.idchb2az2.hb2.kwaidc.com", "dataset": "wv2", "model": "awunet_v2_s2", "epochs": 300, "started_at": "2026-12-21T05:12:41+00:00", "launch_log": "runs/.launch/wv2_regression_v2s2_d4.log"}

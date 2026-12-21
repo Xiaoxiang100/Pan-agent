@@ -1,0 +1,11 @@
+{
+  "model": "awunet_v2_s2",
+  "checkpoint": "/ytech_m2v5_hdd/shengyu03/auto_research_ge26_10/acceptance/gemini_awunet_v2_s2_wv2_20261221/repo/runs/wv2_regression_v2s2_d4/checkpoints/bestPSNR.pth",
+  "checkpoint_sha256": "2bcf8a21226cff20d750c591b2f39b00689657504b2ed43676bbf43586c788d1",
+  "checkpoint_epoch": 105,
+  "images": 80,
+  "split_order_sha256": "76cff396e8df1e0ce3154014ace1645a970759e1b45500948e536f10d6313520",
+  "device": "cuda:0",
+  "wall_seconds": 3.1116955790203065,
+  "conversion": "prediction.clamp(0,1) * 255 -> np.uint8"
+}

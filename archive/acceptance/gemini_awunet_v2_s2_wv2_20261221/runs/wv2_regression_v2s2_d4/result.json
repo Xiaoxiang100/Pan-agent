@@ -1,0 +1,18 @@
+{
+  "protocol": "newpan/py_tra/demo_deep_methods.py ref_evaluate; mean of per-image metrics",
+  "images": 80,
+  "gt_dir": "/ytech_m2v5_hdd/shengyu03/auto_research_ge26_10/acceptance/gemini_awunet_v2_s2_wv2_20261221/repo/wv2/test128/ms",
+  "prediction_dir": "/ytech_m2v5_hdd/shengyu03/auto_research_ge26_10/acceptance/gemini_awunet_v2_s2_wv2_20261221/repo/runs/wv2_regression_v2s2_d4/score/predictions",
+  "metrics": {
+    "psnr": 42.749413809333916,
+    "ssim": 0.9757333192082568,
+    "sam_rad": 0.01985718697269506,
+    "ergas": 0.8407318119225122,
+    "scc": 0.9801232037687526,
+    "q": 0.8005048426038736
+  },
+  "sam_deg": 1.1377330065375866,
+  "checkpoint": "bestPSNR.pth",
+  "checkpoint_epoch": 105,
+  "parameters": 543194
+}
