@@ -1,0 +1,22 @@
+Imported in 341.3s
+Oracle HR joint shift (N=100):
+  GT dy: mean=+0.7257, std=0.4873, min/max=[-0.450, +1.978], frac(|dy|>1)=26.0%
+  GT dx: mean=+0.4292, std=0.1371, min/max=[+0.086, +0.761]
+Per-band HR oracle shift (mean dy, mean dx | std of diff from joint):
+  Band 0: dy=+0.3774 (diff=-0.3483±0.3245), dx=+0.1722 (diff=-0.2570±0.2513)
+  Band 1: dy=+0.6386 (diff=-0.0872±0.2254), dx=+0.2467 (diff=-0.1825±0.1935)
+  Band 2: dy=+0.4379 (diff=-0.2879±0.2603), dx=+0.1145 (diff=-0.3146±0.2465)
+  Band 3: dy=+0.7469 (diff=+0.0211±0.0584), dx=+0.4801 (diff=+0.0510±0.0551)
+
+LR SubPixelPanAlign accuracy vs GT HR joint shift:
+  n4_max1.0 (orig)  : MAE_y=0.1072 (p95=0.5870, r_y=0.9249) | MAE_x=0.0327 (r_x=0.9599)
+  n4_max2.5         : MAE_y=0.0281 (p95=0.0695, r_y=0.9975) | MAE_x=0.0337 (r_x=0.9571)
+  n6_max2.5         : MAE_y=0.0245 (p95=0.0616, r_y=0.9977) | MAE_x=0.0325 (r_x=0.9589)
+  n8_max2.5         : MAE_y=0.0249 (p95=0.0617, r_y=0.9977) | MAE_x=0.0325 (r_x=0.9591)
+
+bms PSNR by GT shift bucket (check scene difficulty confound):
+  <=0.8    (n=53): mean bms PSNR = 41.515 dB
+  0.8-1.0  (n=21): mean bms PSNR = 42.046 dB
+  1.0-1.3  (n=14): mean bms PSNR = 40.947 dB
+  >1.3     (n=12): mean bms PSNR = 41.221 dB
+DONE

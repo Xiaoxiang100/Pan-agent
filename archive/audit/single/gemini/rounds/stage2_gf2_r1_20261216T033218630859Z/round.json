@@ -1,0 +1,15 @@
+{
+  "status": "stopped",
+  "participants": [
+    "gemini"
+  ],
+  "stage": "stage2_gf2",
+  "round": 1,
+  "pid": 673593,
+  "start": 1797391938.1314766,
+  "end": 1797478338.1314766,
+  "proposal_end": 1797478338.1314766,
+  "hard_end": 1797492738.1314766,
+  "budget_hours": 24.0,
+  "grace_hours": 4.0
+}

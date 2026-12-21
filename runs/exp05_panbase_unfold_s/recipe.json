@@ -1,0 +1,48 @@
+{
+  "model": "panbase_unfold_s",
+  "recipe": {
+    "epochs": 300,
+    "batch_size": 4,
+    "workers": 0,
+    "seed": 123,
+    "lr": 0.0004,
+    "eta_min": 1e-06,
+    "weight_decay": 1e-06,
+    "clip_norm": 1.0,
+    "eval_every": 5,
+    "augmentation": "none",
+    "device": "cuda:0",
+    "loss": "l1",
+    "optimizer": "adamw"
+  },
+  "data": {
+    "root": "/work/gemini/wv2",
+    "train_images": 760,
+    "test_images": 80,
+    "train_order_sha256": "e4e96b2d29534d7a5235efe8af23082b0bd2cf07a01c34963e77a6b6813221a5",
+    "test_order_sha256": "76cff396e8df1e0ce3154014ace1645a970759e1b45500948e536f10d6313520"
+  },
+  "parameter_count": 166746,
+  "software": {
+    "python": "3.10.13",
+    "python_executable": "/opt/env/bin/python",
+    "packages": {
+      "torch": "2.1.1+cu118",
+      "torchvision": "0.16.1+cu118",
+      "numpy": "1.26.4",
+      "Pillow": "11.3.0",
+      "scipy": "1.15.3",
+      "opencv-python-headless": "4.11.0.86",
+      "mamba-ssm": "1.1.1",
+      "causal-conv1d": "1.4.0"
+    },
+    "torch_cuda": "11.8"
+  },
+  "gpu_name": "NVIDIA A800-SXM4-80GB",
+  "source": {
+    "git_commit": "27aace83737fa935b997edecca2f3303da8b371f",
+    "git_dirty": false,
+    "snapshot": "source.tar.gz"
+  },
+  "final_only": false
+}

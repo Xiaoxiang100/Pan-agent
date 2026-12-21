@@ -1,0 +1,61 @@
+Imports done in 211.6s
+/opt/env/lib/python3.10/site-packages/torch/_utils.py:831: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.  To access UntypedStorage directly, use tensor.untyped_storage() instead of tensor.storage()
+  return self.fget.__get__(instance, owner)()
+Loaded bestPSNR epoch=240
+
+=== 1. LEARNED PHYSICAL PARAMETERS ===
+pan_base.alpha_proj: [0.0051 0.9877 0.0272 1.2164]
+pan_base.gains (bands x [r1,r2,r3] x [f1,f2,f3]):
+  band 0: r1=[0. 0. 0.] r2=[-0. -0.  0.] r3=[ 0. -0. -0.]
+  band 1: r1=[0.1   0.219 0.314] r2=[ 0.02  -0.009 -0.064] r3=[0.067 0.137 0.184]
+  band 2: r1=[ 0.     0.    -0.003] r2=[0.    0.    0.005] r3=[ 0.    -0.     0.003]
+  band 3: r1=[0.134 0.412 0.518] r2=[0.17  0.539 0.492] r3=[0.173 0.265 0.266]
+spec_adj.weight: [-3.000e-04  2.457e-01  0.000e+00  5.684e-01]
+down_res L2 norm per band: [0.0504 0.0143 0.023  0.0105]
+down_res sum per band: [ 0.0022 -0.0092 -0.1042 -0.0303]
+stage 0: film_gamma std=0.2776 mean=-0.1227 | film_beta std=0.0762
+stage 1: film_gamma std=0.2209 mean=-0.3276 | film_beta std=0.1478
+stage 2: film_gamma std=0.1715 mean=-0.4060 | film_beta std=0.2140
+stage 3: film_gamma std=0.1886 mean=-0.3674 | film_beta std=0.1791
+
+=== 2. INTER-BAND SHIFT ON GF2 TRAIN128 (N=50) ===
+  Band 0 -> Band 1: dy=+0.0396±0.1141, dx=-0.0233±0.0674, corr=0.9001
+  Band 1 -> Band 2: dy=-0.0253±0.0745, dx=-0.0471±0.0423, corr=0.9267
+  Band 0 -> Band 2: dy=+0.0224±0.1427, dx=-0.0682±0.0768, corr=0.9167
+  Band 0 -> Band 3: dy=+0.1375±0.4614, dx=+0.1443±0.4235, corr=0.2868
+  Band 1 -> Band 3: dy=+0.1665±0.3205, dx=+0.2489±0.2746, corr=0.5278
+  Band 2 -> Band 3: dy=+0.2480±0.4448, dx=+0.2289±0.4615, corr=0.3822
+  PAN_hp -> Band 0_hp: dy=+0.3554±0.2059, dx=+0.1853±0.1301, corr=0.3462
+  PAN_hp -> Band 1_hp: dy=+0.6101±0.3248, dx=+0.2501±0.1159, corr=0.6361
+  PAN_hp -> Band 2_hp: dy=+0.4628±0.2874, dx=+0.1455±0.1285, corr=0.4468
+  PAN_hp -> Band 3_hp: dy=+0.5309±0.4854, dx=+0.4032±0.2292, corr=0.7812
+
+=== 3. STAGE-BY-STAGE, BORDER PROFILE, ERROR TAIL (N=200 train128) ===
+  bms       : 41.7615 dB
+  panbase   : 45.8734 dB
+  st0       : 40.7433 dB
+  st1       : 40.6490 dB
+  st2       : 41.7619 dB
+  st3       : 44.8345 dB
+  final     : 50.1727 dB
+  u8_trunc  : 47.8535 dB
+  u8_round  : 49.8193 dB
+
+Ring PSNR profile:
+  r0_1  : 46.307 dB (mse=2.340e-05)
+  r1_2  : 49.611 dB (mse=1.094e-05)
+  r2_4  : 49.796 dB (mse=1.048e-05)
+  r4_8  : 49.915 dB (mse=1.020e-05)
+  inner : 50.110 dB (mse=9.749e-06)
+
+Mean RMSE/MAE ratio: 1.4873 (Gaussian=1.253, Laplace=1.414)
+Float PSNR percentiles [5,10,25,50,75,90,95]: [47.44 48.16 49.09 50.32 51.35 52.03 52.38]
+U8    PSNR percentiles [5,10,25,50,75,90,95]: [46.16 46.68 47.3  48.04 48.53 48.88 49.05]
+Gap (u8-f) percentiles [5,10,25,50,75,90,95]: [-3.4  -3.14 -2.82 -2.31 -1.8  -1.44 -1.27]
+
+=== 4. COMPONENT TIMING (bs=4, fwd+bwd) ===
+  Full awunet_v2 fwd+bwd: 208.16 ms/iter
+  SubPixelPanAlign (n=4): 7.11 ms/iter
+  DifferentiablePanBase:  1.03 ms/iter
+  mmmamba fwd+bwd:        396.32 ms/iter
+ALL DONE

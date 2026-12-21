@@ -1,0 +1,1 @@
+{"state": "starting", "pid": 587687, "host": "rack-wlf2-ge26-176.idchb2az2.hb2.kwaidc.com", "dataset": "wv2", "model": "aligned_wavelet_unfold", "epochs": 300, "started_at": "2026-12-15T09:55:31+00:00", "launch_log": "runs/.launch/r2_exp02_awunet_d4.log"}

@@ -1,0 +1,11 @@
+{
+  "model": "aligned_wavelet_unfold",
+  "checkpoint": "/work/gemini/runs/r2_exp01_awunet_none/checkpoints/bestPSNR.pth",
+  "checkpoint_sha256": "93803e70ce2d5381e7d84ddb44ec36437715700c6950425343f80dd434a90fa0",
+  "checkpoint_epoch": 175,
+  "images": 80,
+  "split_order_sha256": "76cff396e8df1e0ce3154014ace1645a970759e1b45500948e536f10d6313520",
+  "device": "cuda:0",
+  "wall_seconds": 3.742875926196575,
+  "conversion": "prediction.clamp(0,1) * 255 -> np.uint8"
+}

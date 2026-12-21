@@ -1,0 +1,44 @@
+/opt/env/lib/python3.10/site-packages/torch/_utils.py:831: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.  To access UntypedStorage directly, use tensor.untyped_storage() instead of tensor.storage()
+  return self.fget.__get__(instance, owner)()
+model=awunet_v2_s2 params=543,194 train=2712 test=200 steps/epoch=678 device=cuda:0 augmentation=d4
+epoch=206/225 steps=139668 loss=0.0033421 val_psnr=50.1168 seconds=1408.17
+epoch=207/225 steps=140346 loss=0.0033424 val_psnr=50.1050 seconds=189.92
+epoch=208/225 steps=141024 loss=0.0033418 val_psnr=50.0720 seconds=188.81
+epoch=209/225 steps=141702 loss=0.0033405 val_psnr=50.0793 seconds=193.68
+epoch=210/225 steps=142380 loss=0.0033393 val_psnr=50.0798 seconds=184.34
+epoch=211/225 steps=143058 loss=0.0033388 val_psnr=50.0958 seconds=167.72
+epoch=212/225 steps=143736 loss=0.0033378 val_psnr=50.0633 seconds=171.66
+epoch=213/225 steps=144414 loss=0.0033363 val_psnr=50.0922 seconds=185.24
+epoch=214/225 steps=145092 loss=0.0033353 val_psnr=50.0611 seconds=218.65
+epoch=215/225 steps=145770 loss=0.0033341 val_psnr=50.0622 seconds=189.47
+epoch=216/225 steps=146448 loss=0.0033329 val_psnr=50.0802 seconds=187.16
+epoch=217/225 steps=147126 loss=0.0033319 val_psnr=50.0829 seconds=209.33
+epoch=218/225 steps=147804 loss=0.0033305 val_psnr=50.0612 seconds=175.80
+epoch=219/225 steps=148482 loss=0.0033298 val_psnr=50.0905 seconds=223.09
+epoch=220/225 steps=149160 loss=0.0033291 val_psnr=50.1010 seconds=182.76
+epoch=221/225 steps=149838 loss=0.0033278 val_psnr=50.1092 seconds=199.76
+epoch=222/225 steps=150516 loss=0.0033274 val_psnr=50.1116 seconds=186.80
+epoch=223/225 steps=151194 loss=0.0033270 val_psnr=50.1147 seconds=176.01
+epoch=224/225 steps=151872 loss=0.0033265 val_psnr=50.1169 seconds=172.22
+epoch=225/225 steps=152550 loss=0.0033262 val_psnr=50.1184 seconds=173.05
+NewPan epoch=206 psnr=48.007035
+NewPan epoch=207 psnr=48.280933
+NewPan epoch=208 psnr=48.302727
+NewPan epoch=209 psnr=48.230792
+NewPan epoch=210 psnr=48.149961
+NewPan epoch=211 psnr=48.335270
+NewPan epoch=212 psnr=48.131818
+NewPan epoch=213 psnr=48.200352
+NewPan epoch=214 psnr=48.143286
+NewPan epoch=215 psnr=48.127570
+NewPan epoch=216 psnr=48.101838
+NewPan epoch=217 psnr=48.163629
+NewPan epoch=218 psnr=48.207867
+NewPan epoch=219 psnr=48.093756
+NewPan epoch=220 psnr=48.203041
+NewPan epoch=221 psnr=48.154537
+NewPan epoch=222 psnr=48.179550
+NewPan epoch=223 psnr=48.141091
+NewPan epoch=224 psnr=48.135055
+NewPan epoch=225 psnr=48.143201
+NewPan images=200 psnr=48.335270 ssim=0.991048 sam_rad=0.009493 ergas=0.494938 scc=0.964714 q=0.806190

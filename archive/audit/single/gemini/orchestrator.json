@@ -1,0 +1,19 @@
+{
+  "state": "completed",
+  "supervisor_pid": 682628,
+  "orchestrator_pid": 682631,
+  "started_at_utc": "2026-12-20T01:37:19+00:00",
+  "log_file": "/m2v_model/shengyu03/syx/auto_research_ge26_10_ctrl/audit/single/gemini/orchestrator_20261220T013719065323Z.log",
+  "command": [
+    "/opt/conda/bin/python",
+    "-u",
+    "/m2v_model/shengyu03/syx/auto_research_ge26_10_ctrl/operator/handoff.py",
+    "run",
+    "--stage",
+    "stage3_wv3",
+    "--start-round",
+    "1"
+  ],
+  "returncode": 0,
+  "finished_at_utc": "2026-12-21T03:42:49+00:00"
+}

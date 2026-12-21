@@ -1,0 +1,1 @@
+{"state": "starting", "pid": 508753, "host": "rack-wlf2-ge26-176.idchb2az2.hb2.kwaidc.com", "model": "pdw_unfold", "epochs": 300, "started_at": "2026-12-14T17:27:41+00:00", "launch_log": "runs/.launch/exp04_pdw_unfold.log"}

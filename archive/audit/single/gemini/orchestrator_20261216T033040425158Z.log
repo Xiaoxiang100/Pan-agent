@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/m2v_model/shengyu03/syx/auto_research/operator/handoff.py", line 1930, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/m2v_model/shengyu03/syx/auto_research/operator/handoff.py", line 1919, in main
+    return cmd_run(args)
+  File "/m2v_model/shengyu03/syx/auto_research/operator/handoff.py", line 1639, in cmd_run
+    prompts = preflight_clients(args, agents, plan)
+  File "/m2v_model/shengyu03/syx/auto_research/operator/handoff.py", line 984, in preflight_clients
+    raise RuntimeError("Invalid Gemini pan_room config")
+RuntimeError: Invalid Gemini pan_room config

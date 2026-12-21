@@ -1,0 +1,17 @@
+Traceback (most recent call last):
+  File "/m2v_intern/shengyu03/auto_research_ge26_10/operator/handoff.py", line 1934, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/m2v_intern/shengyu03/auto_research_ge26_10/operator/handoff.py", line 1923, in main
+    return cmd_run(args)
+  File "/m2v_intern/shengyu03/auto_research_ge26_10/operator/handoff.py", line 1642, in cmd_run
+    check_stage_prereqs(stage)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "/m2v_intern/shengyu03/auto_research_ge26_10/operator/handoff.py", line 744, in check_stage_prereqs
+    if data.is_symlink() or (repo / ds).resolve(strict=True) != data:
+                            ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.13/pathlib/_local.py", line 670, in resolve
+    return self.with_segments(os.path.realpath(self, strict=strict))
+                              ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen posixpath>", line 445, in realpath
+FileNotFoundError: [Errno 2] No such file or directory: '/m2v_intern/shengyu03/auto_research_ge26_10/rooms/gemini/data/wv3'

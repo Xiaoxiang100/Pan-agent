@@ -1,0 +1,7 @@
+{"index": 0, "event": "round_start", "original_time": "2026-12-15 15:04:27 CST", "sent_at": "2026-12-15 15:14:01 CST", "channel": "feishu", "ok": true, "response": "HTTP 200"}
+{"index": 1, "event": "run_complete", "original_time": "2026-12-15 17:52:28 CST", "sent_at": "2026-12-15 17:52:33 CST", "channel": "feishu", "ok": true, "response": "HTTP 200"}
+{"index": 2, "event": "new_best", "original_time": "2026-12-15 20:58:55 CST", "sent_at": "2026-12-15 20:59:00 CST", "channel": "feishu", "ok": true, "response": "HTTP 200"}
+{"index": 3, "event": "target_reached", "original_time": "2026-12-16 00:31:29 CST", "sent_at": "2026-12-16 00:31:32 CST", "channel": "feishu", "ok": true, "response": "HTTP 200"}
+{"index": 4, "event": "draining", "original_time": "2026-12-16 02:05:07 CST", "sent_at": "2026-12-16 02:05:08 CST", "channel": "feishu", "ok": true, "response": "HTTP 200"}
+{"index": 5, "event": "run_complete", "original_time": "2026-12-16 04:00:56 CST", "sent_at": "2026-12-16 04:01:00 CST", "channel": "feishu", "ok": true, "response": "HTTP 200"}
+{"index": 6, "event": "round_complete", "original_time": "2026-12-16 04:07:43 CST", "sent_at": "2026-12-16 04:07:48 CST", "channel": "feishu", "ok": true, "response": "HTTP 200"}

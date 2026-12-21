@@ -1,0 +1,11 @@
+{
+  "model": "awunet_v2",
+  "checkpoint": "/work/gemini/runs/r2_exp03_awunet_v2_d4/checkpoints/bestPSNR.pth",
+  "checkpoint_sha256": "21f1a5fa80c3c5be0ee61fbd3607b53536484cc7cd925d12e57b36e8f65de1fa",
+  "checkpoint_epoch": 275,
+  "images": 80,
+  "split_order_sha256": "76cff396e8df1e0ce3154014ace1645a970759e1b45500948e536f10d6313520",
+  "device": "cuda:0",
+  "wall_seconds": 4.099879093468189,
+  "conversion": "prediction.clamp(0,1) * 255 -> np.uint8"
+}

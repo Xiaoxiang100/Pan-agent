@@ -1,0 +1,1 @@
+{"state": "starting", "pid": 477982, "host": "rack-wlf2-ge26-176.idchb2az2.hb2.kwaidc.com", "model": "dual_ms_specnet", "epochs": 300, "started_at": "2026-12-14T12:19:59+00:00", "launch_log": "runs/.launch/exp01_dual_ms_specnet.log"}

@@ -1,0 +1,43 @@
+Imports in 299.8s
+/opt/env/lib/python3.10/site-packages/torch/_utils.py:831: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.  To access UntypedStorage directly, use tensor.untyped_storage() instead of tensor.storage()
+  return self.fget.__get__(instance, owner)()
+Loaded bestPSNR epoch=40
+eta_spec:
+ [[-0.408 -0.494 -0.303  0.125]
+ [ 0.106  0.395  0.485  0.703]
+ [-0.047  0.291  0.398  0.647]
+ [ 0.024  0.028  0.172  0.853]]
+eta_pan:
+ [[ 0.028  0.184  0.139  0.151]
+ [-0.011  0.166  0.104  0.103]
+ [-0.003  0.152  0.089  0.111]
+ [ 0.014  0.146  0.094  0.129]]
+step_x:
+ [[0.037 0.126 0.141 0.189]
+ [0.046 0.091 0.096 0.129]
+ [0.069 0.095 0.097 0.13 ]
+ [0.163 0.147 0.152 0.189]]
+alpha_final: [0.05  0.624 0.627 0.656]
+pan_base.alpha_proj: [0.234 0.986 0.986 0.811]
+spec_adj: [0.26  0.438 0.365 0.381]
+spec_resp_1x1 w: [0.4006 0.4367 0.3689 0.3695] b: [-0.0003]
+
+=== STAGE-BY-STAGE (N=200 train128) ===
+  bms       : 41.7615 dB
+  panbase   : 45.9149 dB
+  st0       : 46.5302 dB
+  st1       : 47.8382 dB
+  st2       : 49.1713 dB
+  st3       : 49.5196 dB
+  final     : 49.7792 dB
+  u8_trunc  : 47.9756 dB
+Mean bias: -0.000061 (DN: -0.0155) | RMSE/MAE: 1.4143
+Per-band PSNR: [51.318, 49.533, 49.918, 47.657] | share %: [16.1 24.3 22.2 37.4]
+Freq MSE share (LL2, H2, H1) %: [ 9.1 39.  51.9]
+Ring PSNR: {'r0_1': 45.731, 'r1_2': 49.131, 'r2_4': 49.265, 'inner': 49.663}
+By shift bucket:
+  <=0.8    (n=99): float=50.1429 dB, u8=48.2420 dB
+  0.8-1.0  (n=41): float=49.4825 dB, u8=47.7864 dB
+  1.0-1.3  (n=41): float=49.7693 dB, u8=47.9413 dB
+  >1.3     (n=19): float=48.5462 dB, u8=47.0698 dB
+DONE

@@ -1,0 +1,15 @@
+{
+  "protocol": "newpan/py_tra/demo_deep_methods.py ref_evaluate; mean of per-image metrics",
+  "images": 80,
+  "gt_dir": "/work/gemini/wv2/test128/ms",
+  "prediction_dir": "/work/gemini/runs/exp02_panbase_unfold/score/predictions",
+  "metrics": {
+    "psnr": 42.48434785528376,
+    "ssim": 0.9735394951337316,
+    "sam_rad": 0.020890922472444767,
+    "ergas": 0.8720625890031641,
+    "scc": 0.9777335808389365,
+    "q": 0.7875245169823444
+  },
+  "sam_deg": 1.1969616878060925
+}

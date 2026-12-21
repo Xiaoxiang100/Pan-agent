@@ -1,0 +1,300 @@
+{"epoch": 1, "global_step": 678, "learning_rate": 0.0004, "loss": 0.004495842312599991, "seconds": 796.36, "val_psnr_float": 48.07432291030884}
+{"epoch": 2, "global_step": 1356, "learning_rate": 0.0003999890366146342, "loss": 0.004233840054552178, "seconds": 214.92}
+{"epoch": 3, "global_step": 2034, "learning_rate": 0.0003999561476607954, "loss": 0.004134292068003861, "seconds": 185.2}
+{"epoch": 4, "global_step": 2712, "learning_rate": 0.00039990133674512807, "loss": 0.004075284945987341, "seconds": 172.1}
+{"epoch": 5, "global_step": 3390, "learning_rate": 0.00039982460987826677, "loss": 0.0040352486014217795, "seconds": 174.77, "val_psnr_float": 48.58947956085205}
+{"epoch": 6, "global_step": 4068, "learning_rate": 0.00039972597547417705, "loss": 0.0039998741297100765, "seconds": 170.53}
+{"epoch": 7, "global_step": 4746, "learning_rate": 0.0003996054443492329, "loss": 0.0039749469472078885, "seconds": 176.63}
+{"epoch": 8, "global_step": 5424, "learning_rate": 0.00039946302972103035, "loss": 0.003953650972536685, "seconds": 173.75}
+{"epoch": 9, "global_step": 6102, "learning_rate": 0.0003992987472069384, "loss": 0.003931690233754087, "seconds": 167.12}
+{"epoch": 10, "global_step": 6780, "learning_rate": 0.00039911261482238584, "loss": 0.003911397843978815, "seconds": 167.19, "val_psnr_float": 48.76887319564819}
+{"epoch": 11, "global_step": 7458, "learning_rate": 0.00039890465297888624, "loss": 0.003894937543368797, "seconds": 169.94}
+{"epoch": 12, "global_step": 8136, "learning_rate": 0.0003986748844817993, "loss": 0.003882670876704662, "seconds": 179.5}
+{"epoch": 13, "global_step": 8814, "learning_rate": 0.00039842333452782993, "loss": 0.0038679918898599204, "seconds": 174.46}
+{"epoch": 14, "global_step": 9492, "learning_rate": 0.0003981500307022652, "loss": 0.0038559804406088495, "seconds": 165.82}
+{"epoch": 15, "global_step": 10170, "learning_rate": 0.0003978550029759496, "loss": 0.0038444537354858487, "seconds": 169.68, "val_psnr_float": 49.10847187042236}
+{"epoch": 16, "global_step": 10848, "learning_rate": 0.0003975382837019979, "loss": 0.0038333179931922825, "seconds": 172.86}
+{"epoch": 17, "global_step": 11526, "learning_rate": 0.00039719990761224755, "loss": 0.0038257666209652185, "seconds": 182.39}
+{"epoch": 18, "global_step": 12204, "learning_rate": 0.00039683991181344995, "loss": 0.0038139209928056968, "seconds": 168.25}
+{"epoch": 19, "global_step": 12882, "learning_rate": 0.0003964583357832014, "loss": 0.003805389062908085, "seconds": 170.6}
+{"epoch": 20, "global_step": 13560, "learning_rate": 0.00039605522136561337, "loss": 0.0037965870759062536, "seconds": 170.79, "val_psnr_float": 49.20722480773926}
+{"epoch": 21, "global_step": 14238, "learning_rate": 0.0003956306127667245, "loss": 0.0037875456888651735, "seconds": 168.34}
+{"epoch": 22, "global_step": 14916, "learning_rate": 0.0003951845565496526, "loss": 0.0037796062834225706, "seconds": 172.05}
+{"epoch": 23, "global_step": 15594, "learning_rate": 0.00039471710162948846, "loss": 0.0037703761263615876, "seconds": 172.07}
+{"epoch": 24, "global_step": 16272, "learning_rate": 0.00039422829926793183, "loss": 0.0037670793732254597, "seconds": 171.12}
+{"epoch": 25, "global_step": 16950, "learning_rate": 0.00039371820306766987, "loss": 0.003755290680743512, "seconds": 172.39, "val_psnr_float": 49.348816623687746}
+{"epoch": 26, "global_step": 17628, "learning_rate": 0.00039318686896649925, "loss": 0.0037496097208684787, "seconds": 171.01}
+{"epoch": 27, "global_step": 18306, "learning_rate": 0.0003926343552311918, "loss": 0.003748393416676703, "seconds": 167.69}
+{"epoch": 28, "global_step": 18984, "learning_rate": 0.0003920607224511048, "loss": 0.0037368121824795956, "seconds": 171.93}
+{"epoch": 29, "global_step": 19662, "learning_rate": 0.00039146603353153685, "loss": 0.0037318470769020615, "seconds": 173.93}
+{"epoch": 30, "global_step": 20340, "learning_rate": 0.0003908503536868296, "loss": 0.0037292866060334453, "seconds": 186.19, "val_psnr_float": 49.37487445831299}
+{"epoch": 31, "global_step": 21018, "learning_rate": 0.00039021375043321604, "loss": 0.0037237189673738976, "seconds": 173.67}
+{"epoch": 32, "global_step": 21696, "learning_rate": 0.0003895562935814167, "loss": 0.0037178105463831516, "seconds": 166.37}
+{"epoch": 33, "global_step": 22374, "learning_rate": 0.0003888780552289844, "loss": 0.003713154814695077, "seconds": 164.36}
+{"epoch": 34, "global_step": 23052, "learning_rate": 0.00038817910975239744, "loss": 0.0037050198315118047, "seconds": 169.02}
+{"epoch": 35, "global_step": 23730, "learning_rate": 0.0003874595337989037, "loss": 0.003702325100123135, "seconds": 172.38, "val_psnr_float": 49.424006156921386}
+{"epoch": 36, "global_step": 24408, "learning_rate": 0.0003867194062781155, "loss": 0.003696552794742615, "seconds": 190.26}
+{"epoch": 37, "global_step": 25086, "learning_rate": 0.00038595880835335587, "loss": 0.0036928463252645896, "seconds": 173.85}
+{"epoch": 38, "global_step": 25764, "learning_rate": 0.0003851778234327585, "loss": 0.003686032903581242, "seconds": 172.26}
+{"epoch": 39, "global_step": 26442, "learning_rate": 0.0003843765371601207, "loss": 0.003689878212925387, "seconds": 170.53}
+{"epoch": 40, "global_step": 27120, "learning_rate": 0.00038355503740551206, "loss": 0.0036798470161146426, "seconds": 168.85, "val_psnr_float": 49.62022747039795}
+{"epoch": 41, "global_step": 27798, "learning_rate": 0.00038271341425563806, "loss": 0.0036726213536969767, "seconds": 191.41}
+{"epoch": 42, "global_step": 28476, "learning_rate": 0.0003818517600039614, "loss": 0.0036696472155770894, "seconds": 179.91}
+{"epoch": 43, "global_step": 29154, "learning_rate": 0.00038097016914058067, "loss": 0.0036658451481719548, "seconds": 187.97}
+{"epoch": 44, "global_step": 29832, "learning_rate": 0.00038006873834186866, "loss": 0.003662225531048765, "seconds": 182.71}
+{"epoch": 45, "global_step": 30510, "learning_rate": 0.00037914756645987064, "loss": 0.003660224336556607, "seconds": 209.06, "val_psnr_float": 49.530050163269046}
+{"epoch": 46, "global_step": 31188, "learning_rate": 0.0003782067545114642, "loss": 0.0036509943412408054, "seconds": 193.03}
+{"epoch": 47, "global_step": 31866, "learning_rate": 0.00037724640566728137, "loss": 0.0036475821669490946, "seconds": 189.39}
+{"epoch": 48, "global_step": 32544, "learning_rate": 0.00037626662524039515, "loss": 0.0036448396379705024, "seconds": 192.39}
+{"epoch": 49, "global_step": 33222, "learning_rate": 0.0003752675206747705, "loss": 0.0036398535436376446, "seconds": 192.85}
+{"epoch": 50, "global_step": 33900, "learning_rate": 0.00037424920153348185, "loss": 0.003636329576982993, "seconds": 178.79, "val_psnr_float": 49.73631607055664}
+{"epoch": 51, "global_step": 34578, "learning_rate": 0.00037321177948669847, "loss": 0.0036310607888172643, "seconds": 161.72}
+{"epoch": 52, "global_step": 35256, "learning_rate": 0.0003721553682994385, "loss": 0.0036275177523713547, "seconds": 161.79}
+{"epoch": 53, "global_step": 35934, "learning_rate": 0.0003710800838190933, "loss": 0.003619807698849072, "seconds": 168.82}
+{"epoch": 54, "global_step": 36612, "learning_rate": 0.0003699860439627234, "loss": 0.003616425839587936, "seconds": 186.81}
+{"epoch": 55, "global_step": 37290, "learning_rate": 0.0003688733687041279, "loss": 0.0036134394246310126, "seconds": 182.0, "val_psnr_float": 49.57921764373779}
+{"epoch": 56, "global_step": 37968, "learning_rate": 0.00036774218006068756, "loss": 0.0036061643300012063, "seconds": 166.54}
+{"epoch": 57, "global_step": 38646, "learning_rate": 0.0003665926020799844, "loss": 0.003598950485970858, "seconds": 161.31}
+{"epoch": 58, "global_step": 39324, "learning_rate": 0.00036542476082619864, "loss": 0.003594566090581911, "seconds": 163.06}
+{"epoch": 59, "global_step": 40002, "learning_rate": 0.0003642387843662841, "loss": 0.003588693978808886, "seconds": 170.65}
+{"epoch": 60, "global_step": 40680, "learning_rate": 0.0003630348027559244, "loss": 0.003581827797289597, "seconds": 164.73, "val_psnr_float": 49.82743984222412}
+{"epoch": 61, "global_step": 41358, "learning_rate": 0.00036181294802527074, "loss": 0.003579899983598705, "seconds": 170.91}
+{"epoch": 62, "global_step": 42036, "learning_rate": 0.0003605733541644633, "loss": 0.003571687808815269, "seconds": 172.75}
+{"epoch": 63, "global_step": 42714, "learning_rate": 0.000359316157108938, "loss": 0.003569015479305962, "seconds": 170.84}
+{"epoch": 64, "global_step": 43392, "learning_rate": 0.0003580414947245192, "loss": 0.003562325289593817, "seconds": 170.64}
+{"epoch": 65, "global_step": 44070, "learning_rate": 0.0003567495067923016, "loss": 0.003560455110759246, "seconds": 167.59, "val_psnr_float": 49.742201251983644}
+{"epoch": 66, "global_step": 44748, "learning_rate": 0.0003554403349933213, "loss": 0.003552400907790041, "seconds": 171.71}
+{"epoch": 67, "global_step": 45426, "learning_rate": 0.000354114122893019, "loss": 0.0035515488726347902, "seconds": 171.45}
+{"epoch": 68, "global_step": 46104, "learning_rate": 0.0003527710159254967, "loss": 0.003547794447599149, "seconds": 170.99}
+{"epoch": 69, "global_step": 46782, "learning_rate": 0.00035141116137756863, "loss": 0.003544132275353007, "seconds": 168.34}
+{"epoch": 70, "global_step": 47460, "learning_rate": 0.00035003470837261034, "loss": 0.003542235712136161, "seconds": 181.64, "val_psnr_float": 49.77128089904785}
+{"epoch": 71, "global_step": 48138, "learning_rate": 0.000348641807854205, "loss": 0.0035345772951621574, "seconds": 167.62}
+{"epoch": 72, "global_step": 48816, "learning_rate": 0.00034723261256959086, "loss": 0.0035320443762631147, "seconds": 163.74}
+{"epoch": 73, "global_step": 49494, "learning_rate": 0.0003458072770529112, "loss": 0.0035328870061592673, "seconds": 166.86}
+{"epoch": 74, "global_step": 50172, "learning_rate": 0.0003443659576082675, "loss": 0.0035228939259227, "seconds": 167.55}
+{"epoch": 75, "global_step": 50850, "learning_rate": 0.000342908812292579, "loss": 0.003521355271482274, "seconds": 169.36, "val_psnr_float": 49.86453239440918}
+{"epoch": 76, "global_step": 51528, "learning_rate": 0.00034143600089825014, "loss": 0.003523807687297529, "seconds": 167.91}
+{"epoch": 77, "global_step": 52206, "learning_rate": 0.00033994768493564743, "loss": 0.003515005798853802, "seconds": 167.5}
+{"epoch": 78, "global_step": 52884, "learning_rate": 0.0003384440276153878, "loss": 0.003512363451269282, "seconds": 172.64}
+{"epoch": 79, "global_step": 53562, "learning_rate": 0.0003369251938304413, "loss": 0.0035086304494001213, "seconds": 177.2}
+{"epoch": 80, "global_step": 54240, "learning_rate": 0.000335391350138048, "loss": 0.0035063110863388816, "seconds": 170.08, "val_psnr_float": 49.88369583129883}
+{"epoch": 81, "global_step": 54918, "learning_rate": 0.00033384266474145366, "loss": 0.003503600098700936, "seconds": 163.1}
+{"epoch": 82, "global_step": 55596, "learning_rate": 0.00033227930747146414, "loss": 0.0034981980208296515, "seconds": 176.86}
+{"epoch": 83, "global_step": 56274, "learning_rate": 0.00033070144976782154, "loss": 0.003499874832784444, "seconds": 171.36}
+{"epoch": 84, "global_step": 56952, "learning_rate": 0.00032910926466040385, "loss": 0.0034938100017991827, "seconds": 196.43}
+{"epoch": 85, "global_step": 57630, "learning_rate": 0.00032750292675025046, "loss": 0.0034981888394725884, "seconds": 173.33, "val_psnr_float": 49.902320346832276}
+{"epoch": 86, "global_step": 58308, "learning_rate": 0.00032588261219041495, "loss": 0.0034900078179787263, "seconds": 182.76}
+{"epoch": 87, "global_step": 58986, "learning_rate": 0.00032424849866664814, "loss": 0.00348638791101916, "seconds": 179.15}
+{"epoch": 88, "global_step": 59664, "learning_rate": 0.0003226007653779126, "loss": 0.0034839429536828864, "seconds": 179.42}
+{"epoch": 89, "global_step": 60342, "learning_rate": 0.0003209395930167318, "loss": 0.003483699159051091, "seconds": 171.44}
+{"epoch": 90, "global_step": 61020, "learning_rate": 0.0003192651637493748, "loss": 0.003481255261815403, "seconds": 190.92, "val_psnr_float": 49.87972755432129}
+{"epoch": 91, "global_step": 61698, "learning_rate": 0.0003175776611958799, "loss": 0.0034784251115913983, "seconds": 178.63}
+{"epoch": 92, "global_step": 62376, "learning_rate": 0.0003158772704099185, "loss": 0.003476208109878399, "seconds": 179.34}
+{"epoch": 93, "global_step": 63054, "learning_rate": 0.00031416417785850204, "loss": 0.003481007470600966, "seconds": 171.45}
+{"epoch": 94, "global_step": 63732, "learning_rate": 0.0003124385714015334, "loss": 0.0034718629306561386, "seconds": 169.95}
+{"epoch": 95, "global_step": 64410, "learning_rate": 0.0003107006402712065, "loss": 0.0034705583390073746, "seconds": 169.57, "val_psnr_float": 49.96210153579712}
+{"epoch": 96, "global_step": 65088, "learning_rate": 0.0003089505750512545, "loss": 0.003467671246237635, "seconds": 174.17}
+{"epoch": 97, "global_step": 65766, "learning_rate": 0.0003071885676560502, "loss": 0.003469341631997981, "seconds": 182.98}
+{"epoch": 98, "global_step": 66444, "learning_rate": 0.00030541481130956055, "loss": 0.0034650558726669763, "seconds": 177.6}
+{"epoch": 99, "global_step": 67122, "learning_rate": 0.00030362950052415725, "loss": 0.003464110403055199, "seconds": 174.28}
+{"epoch": 100, "global_step": 67800, "learning_rate": 0.00030183283107928664, "loss": 0.0034605073746002573, "seconds": 172.03, "val_psnr_float": 49.97750370025635}
+{"epoch": 101, "global_step": 68478, "learning_rate": 0.0003000249999999999, "loss": 0.0034604913388189356, "seconds": 167.12}
+{"epoch": 102, "global_step": 69156, "learning_rate": 0.0002982062055353473, "loss": 0.0034558513870732006, "seconds": 167.17}
+{"epoch": 103, "global_step": 69834, "learning_rate": 0.00029637664713663784, "loss": 0.0034571994263623844, "seconds": 165.86}
+{"epoch": 104, "global_step": 70512, "learning_rate": 0.00029453652543556726, "loss": 0.003454848592359144, "seconds": 162.32}
+{"epoch": 105, "global_step": 71190, "learning_rate": 0.0002926860422222163, "loss": 0.0034527907650752933, "seconds": 171.42, "val_psnr_float": 49.877506771087646}
+{"epoch": 106, "global_step": 71868, "learning_rate": 0.0002908254004229223, "loss": 0.0034505705504367747, "seconds": 170.15}
+{"epoch": 107, "global_step": 72546, "learning_rate": 0.0002889548040780261, "loss": 0.0034490360896951987, "seconds": 175.24}
+{"epoch": 108, "global_step": 73224, "learning_rate": 0.0002870744583194968, "loss": 0.003448513314844958, "seconds": 171.77}
+{"epoch": 109, "global_step": 73902, "learning_rate": 0.00028518456934843614, "loss": 0.0034457586649365743, "seconds": 176.55}
+{"epoch": 110, "global_step": 74580, "learning_rate": 0.0002832853444124671, "loss": 0.0034439269179247518, "seconds": 175.63, "val_psnr_float": 49.95440088272095}
+{"epoch": 111, "global_step": 75258, "learning_rate": 0.0002813769917830061, "loss": 0.0034433376417662893, "seconds": 186.77}
+{"epoch": 112, "global_step": 75936, "learning_rate": 0.00027945972073242423, "loss": 0.003440948754375949, "seconds": 191.77}
+{"epoch": 113, "global_step": 76614, "learning_rate": 0.00027753374151109786, "loss": 0.0034395127710378057, "seconds": 169.08}
+{"epoch": 114, "global_step": 77292, "learning_rate": 0.0002755992653243524, "loss": 0.0034392819493311213, "seconds": 177.32}
+{"epoch": 115, "global_step": 77970, "learning_rate": 0.0002736565043093013, "loss": 0.003436180717960154, "seconds": 173.42, "val_psnr_float": 50.03596441268921}
+{"epoch": 116, "global_step": 78648, "learning_rate": 0.00027170567151158263, "loss": 0.003436013589857646, "seconds": 171.8}
+{"epoch": 117, "global_step": 79326, "learning_rate": 0.00026974698086199684, "loss": 0.003433245485566095, "seconds": 179.71}
+{"epoch": 118, "global_step": 80004, "learning_rate": 0.00026778064715304596, "loss": 0.00343398927129904, "seconds": 168.73}
+{"epoch": 119, "global_step": 80682, "learning_rate": 0.0002658068860153796, "loss": 0.0034324736674357435, "seconds": 168.88}
+{"epoch": 120, "global_step": 81360, "learning_rate": 0.00026382591389414897, "loss": 0.003428342458544777, "seconds": 169.54, "val_psnr_float": 50.02466192245483}
+{"epoch": 121, "global_step": 82038, "learning_rate": 0.0002618379480252706, "loss": 0.0034293801005885753, "seconds": 180.6}
+{"epoch": 122, "global_step": 82716, "learning_rate": 0.0002598432064116044, "loss": 0.003425771783649987, "seconds": 177.09}
+{"epoch": 123, "global_step": 83394, "learning_rate": 0.00025784190779904695, "loss": 0.003423931866961155, "seconds": 182.69}
+{"epoch": 124, "global_step": 84072, "learning_rate": 0.00025583427165254375, "loss": 0.0034248731088766878, "seconds": 182.85}
+{"epoch": 125, "global_step": 84750, "learning_rate": 0.0002538205181320222, "loss": 0.0034231537957140038, "seconds": 179.14, "val_psnr_float": 50.01175609588623}
+{"epoch": 126, "global_step": 85428, "learning_rate": 0.0002518008680682489, "loss": 0.003423056397642006, "seconds": 206.26}
+{"epoch": 127, "global_step": 86106, "learning_rate": 0.0002497755429386125, "loss": 0.0034187086644942343, "seconds": 168.16}
+{"epoch": 128, "global_step": 86784, "learning_rate": 0.00024774476484283706, "loss": 0.0034187648573802414, "seconds": 164.3}
+{"epoch": 129, "global_step": 87462, "learning_rate": 0.00024570875647862543, "loss": 0.0034153299202873293, "seconds": 171.86}
+{"epoch": 130, "global_step": 88140, "learning_rate": 0.00024366774111723853, "loss": 0.0034144688078276485, "seconds": 163.11, "val_psnr_float": 49.9972057723999}
+{"epoch": 131, "global_step": 88818, "learning_rate": 0.0002416219425790108, "loss": 0.0034134108906304105, "seconds": 173.6}
+{"epoch": 132, "global_step": 89496, "learning_rate": 0.00023957158520880606, "loss": 0.003414596924778063, "seconds": 183.9}
+{"epoch": 133, "global_step": 90174, "learning_rate": 0.0002375168938514155, "loss": 0.0034115634436903187, "seconds": 188.04}
+{"epoch": 134, "global_step": 90852, "learning_rate": 0.00023545809382690053, "loss": 0.003409138661575748, "seconds": 165.13}
+{"epoch": 135, "global_step": 91530, "learning_rate": 0.0002333954109058845, "loss": 0.003406363167486821, "seconds": 164.03, "val_psnr_float": 50.08557243347168}
+{"epoch": 136, "global_step": 92208, "learning_rate": 0.00023132907128479402, "loss": 0.0034062712162095713, "seconds": 167.97}
+{"epoch": 137, "global_step": 92886, "learning_rate": 0.00022925930156105406, "loss": 0.003405964603664073, "seconds": 199.42}
+{"epoch": 138, "global_step": 93564, "learning_rate": 0.000227186328708239, "loss": 0.0034047853064951335, "seconds": 199.06}
+{"epoch": 139, "global_step": 94242, "learning_rate": 0.00022511038005118246, "loss": 0.0034027283744760143, "seconds": 177.59}
+{"epoch": 140, "global_step": 94920, "learning_rate": 0.00022303168324104854, "loss": 0.0034012687911078947, "seconds": 170.6, "val_psnr_float": 50.05184158325196}
+{"epoch": 141, "global_step": 95598, "learning_rate": 0.0002209504662303672, "loss": 0.0034002988571081322, "seconds": 190.97}
+{"epoch": 142, "global_step": 96276, "learning_rate": 0.00021886695724803682, "loss": 0.0033993648192062313, "seconds": 188.58}
+{"epoch": 143, "global_step": 96954, "learning_rate": 0.00021678138477429634, "loss": 0.0033990507907643475, "seconds": 182.65}
+{"epoch": 144, "global_step": 97632, "learning_rate": 0.00021469397751566982, "loss": 0.0033977195224930753, "seconds": 210.85}
+{"epoch": 145, "global_step": 98310, "learning_rate": 0.0002126049643798861, "loss": 0.003395107456285144, "seconds": 191.52, "val_psnr_float": 50.038148422241214}
+{"epoch": 146, "global_step": 98988, "learning_rate": 0.0002105145744507765, "loss": 0.003393760041655165, "seconds": 180.43}
+{"epoch": 147, "global_step": 99666, "learning_rate": 0.00020842303696315333, "loss": 0.00339298604975199, "seconds": 175.35}
+{"epoch": 148, "global_step": 100344, "learning_rate": 0.00020633058127767154, "loss": 0.003390343518787583, "seconds": 198.77}
+{"epoch": 149, "global_step": 101022, "learning_rate": 0.00020423743685567706, "loss": 0.0033910820180973297, "seconds": 199.56}
+{"epoch": 150, "global_step": 101700, "learning_rate": 0.00020214383323404318, "loss": 0.003389439982386817, "seconds": 208.58, "val_psnr_float": 50.05976070404053}
+{"epoch": 151, "global_step": 102378, "learning_rate": 0.00020004999999999985, "loss": 0.0033898122095610056, "seconds": 191.65}
+{"epoch": 152, "global_step": 103056, "learning_rate": 0.0001979561667659565, "loss": 0.0033904966780816956, "seconds": 175.13}
+{"epoch": 153, "global_step": 103734, "learning_rate": 0.0001958625631443227, "loss": 0.003384992574715223, "seconds": 192.97}
+{"epoch": 154, "global_step": 104412, "learning_rate": 0.0001937694187223281, "loss": 0.003384459681347408, "seconds": 196.51}
+{"epoch": 155, "global_step": 105090, "learning_rate": 0.00019167696303684637, "loss": 0.0033826425037646233, "seconds": 186.16, "val_psnr_float": 50.05986810684204}
+{"epoch": 156, "global_step": 105768, "learning_rate": 0.0001895854255492232, "loss": 0.0033827189608150133, "seconds": 177.89}
+{"epoch": 157, "global_step": 106446, "learning_rate": 0.00018749503562011366, "loss": 0.0033829088063888624, "seconds": 167.11}
+{"epoch": 158, "global_step": 107124, "learning_rate": 0.0001854060224843299, "loss": 0.003381078007526608, "seconds": 175.14}
+{"epoch": 159, "global_step": 107802, "learning_rate": 0.00018331861522570333, "loss": 0.0033809436357423533, "seconds": 185.09}
+{"epoch": 160, "global_step": 108480, "learning_rate": 0.00018123304275196288, "loss": 0.0033795834751799703, "seconds": 164.83, "val_psnr_float": 50.109516296386715}
+{"epoch": 161, "global_step": 109158, "learning_rate": 0.00017914953376963255, "loss": 0.003379013299719488, "seconds": 183.03}
+{"epoch": 162, "global_step": 109836, "learning_rate": 0.0001770683167589512, "loss": 0.003375679239765315, "seconds": 176.61}
+{"epoch": 163, "global_step": 110514, "learning_rate": 0.0001749896199488172, "loss": 0.003376319508582002, "seconds": 206.31}
+{"epoch": 164, "global_step": 111192, "learning_rate": 0.00017291367129176067, "loss": 0.00337662202667357, "seconds": 194.88}
+{"epoch": 165, "global_step": 111870, "learning_rate": 0.0001708406984389457, "loss": 0.0033740156788961374, "seconds": 174.91, "val_psnr_float": 50.08358247756958}
+{"epoch": 166, "global_step": 112548, "learning_rate": 0.0001687709287152057, "loss": 0.003373597042874095, "seconds": 185.6}
+{"epoch": 167, "global_step": 113226, "learning_rate": 0.00016670458909411512, "loss": 0.0033733957061807796, "seconds": 169.2}
+{"epoch": 168, "global_step": 113904, "learning_rate": 0.00016464190617309913, "loss": 0.0033713448287886194, "seconds": 160.87}
+{"epoch": 169, "global_step": 114582, "learning_rate": 0.00016258310614858417, "loss": 0.00336985795066354, "seconds": 179.31}
+{"epoch": 170, "global_step": 115260, "learning_rate": 0.00016052841479119353, "loss": 0.0033693581202773482, "seconds": 177.48, "val_psnr_float": 50.06437685012818}
+{"epoch": 171, "global_step": 115938, "learning_rate": 0.00015847805742098882, "loss": 0.0033692787415114476, "seconds": 179.97}
+{"epoch": 172, "global_step": 116616, "learning_rate": 0.00015643225888276114, "loss": 0.0033666033391870974, "seconds": 165.45}
+{"epoch": 173, "global_step": 117294, "learning_rate": 0.00015439124352137424, "loss": 0.0033671908083325115, "seconds": 210.1}
+{"epoch": 174, "global_step": 117972, "learning_rate": 0.0001523552351571626, "loss": 0.003365473172374641, "seconds": 228.37}
+{"epoch": 175, "global_step": 118650, "learning_rate": 0.00015032445706138713, "loss": 0.0033649269709154785, "seconds": 201.34, "val_psnr_float": 50.029078845977786}
+{"epoch": 176, "global_step": 119328, "learning_rate": 0.00014829913193175083, "loss": 0.003367157407780796, "seconds": 206.13}
+{"epoch": 177, "global_step": 120006, "learning_rate": 0.0001462794818679775, "loss": 0.0033628007930711704, "seconds": 202.79}
+{"epoch": 178, "global_step": 120684, "learning_rate": 0.00014426572834745592, "loss": 0.003362787188275286, "seconds": 207.35}
+{"epoch": 179, "global_step": 121362, "learning_rate": 0.0001422580922009527, "loss": 0.003361857460830965, "seconds": 191.87}
+{"epoch": 180, "global_step": 122040, "learning_rate": 0.0001402567935883953, "loss": 0.0033612310272369502, "seconds": 167.33, "val_psnr_float": 50.086783695220944}
+{"epoch": 181, "global_step": 122718, "learning_rate": 0.0001382620519747291, "loss": 0.0033596208165221158, "seconds": 190.24}
+{"epoch": 182, "global_step": 123396, "learning_rate": 0.00013627408610585072, "loss": 0.003359026597005076, "seconds": 175.15}
+{"epoch": 183, "global_step": 124074, "learning_rate": 0.0001342931139846201, "loss": 0.003359389659992603, "seconds": 168.26}
+{"epoch": 184, "global_step": 124752, "learning_rate": 0.0001323193528469538, "loss": 0.0033581391166467053, "seconds": 176.38}
+{"epoch": 185, "global_step": 125430, "learning_rate": 0.00013035301913800289, "loss": 0.003357580901401057, "seconds": 162.48, "val_psnr_float": 50.08032716751099}
+{"epoch": 186, "global_step": 126108, "learning_rate": 0.00012839432848841707, "loss": 0.0033563596153890047, "seconds": 202.93}
+{"epoch": 187, "global_step": 126786, "learning_rate": 0.0001264434956906985, "loss": 0.003355537917242443, "seconds": 171.17}
+{"epoch": 188, "global_step": 127464, "learning_rate": 0.0001245007346756473, "loss": 0.0033552729401731957, "seconds": 165.23}
+{"epoch": 189, "global_step": 128142, "learning_rate": 0.00012256625848890184, "loss": 0.003353355152966526, "seconds": 203.53}
+{"epoch": 190, "global_step": 128820, "learning_rate": 0.00012064027926757541, "loss": 0.003352606072225182, "seconds": 171.77, "val_psnr_float": 50.09589767456055}
+{"epoch": 191, "global_step": 129498, "learning_rate": 0.00011872300821699357, "loss": 0.0033528991143155986, "seconds": 184.75}
+{"epoch": 192, "global_step": 130176, "learning_rate": 0.00011681465558753265, "loss": 0.0033510086627314443, "seconds": 195.32}
+{"epoch": 193, "global_step": 130854, "learning_rate": 0.00011491543065156356, "loss": 0.003351646490603861, "seconds": 215.44}
+{"epoch": 194, "global_step": 131532, "learning_rate": 0.00011302554168050297, "loss": 0.0033501839783086624, "seconds": 179.23}
+{"epoch": 195, "global_step": 132210, "learning_rate": 0.00011114519592197363, "loss": 0.003349209003422442, "seconds": 173.09, "val_psnr_float": 50.091143970489505}
+{"epoch": 196, "global_step": 132888, "learning_rate": 0.00010927459957707746, "loss": 0.0033493734690825012, "seconds": 174.73}
+{"epoch": 197, "global_step": 133566, "learning_rate": 0.00010741395777778354, "loss": 0.0033484474501014852, "seconds": 195.37}
+{"epoch": 198, "global_step": 134244, "learning_rate": 0.00010556347456443253, "loss": 0.003346850815336261, "seconds": 205.95}
+{"epoch": 199, "global_step": 134922, "learning_rate": 0.00010372335286336186, "loss": 0.0033475212388119732, "seconds": 195.8}
+{"epoch": 200, "global_step": 135600, "learning_rate": 0.00010189379446465245, "loss": 0.003345583550766616, "seconds": 220.26, "val_psnr_float": 50.087659492492676}
+{"epoch": 201, "global_step": 136278, "learning_rate": 0.00010007499999999982, "loss": 0.0033452412646516588, "seconds": 193.18}
+{"epoch": 202, "global_step": 136956, "learning_rate": 9.826716892071312e-05, "loss": 0.0033449144277771094, "seconds": 184.62}
+{"epoch": 203, "global_step": 137634, "learning_rate": 9.647049947584251e-05, "loss": 0.003344139934498212, "seconds": 179.3}
+{"epoch": 204, "global_step": 138312, "learning_rate": 9.468518869043919e-05, "loss": 0.003343684702512745, "seconds": 192.46}
+{"epoch": 205, "global_step": 138990, "learning_rate": 9.291143234394953e-05, "loss": 0.0033425257591376835, "seconds": 195.1, "val_psnr_float": 50.12244676589966}
+{"epoch": 206, "global_step": 139668, "learning_rate": 9.114942494874526e-05, "loss": 0.0033419264369207407, "seconds": 198.53}
+{"epoch": 207, "global_step": 140346, "learning_rate": 8.939935972879324e-05, "loss": 0.00334205377948605, "seconds": 195.97}
+{"epoch": 208, "global_step": 141024, "learning_rate": 8.766142859846641e-05, "loss": 0.003341441971983398, "seconds": 168.67}
+{"epoch": 209, "global_step": 141702, "learning_rate": 8.593582214149778e-05, "loss": 0.0033402545398216596, "seconds": 192.18}
+{"epoch": 210, "global_step": 142380, "learning_rate": 8.422272959008123e-05, "loss": 0.0033394090294189597, "seconds": 203.04, "val_psnr_float": 50.080241451263426}
+{"epoch": 211, "global_step": 143058, "learning_rate": 8.252233880411991e-05, "loss": 0.0033392652437904064, "seconds": 174.31}
+{"epoch": 212, "global_step": 143736, "learning_rate": 8.083483625062499e-05, "loss": 0.003338818377567933, "seconds": 190.94}
+{"epoch": 213, "global_step": 144414, "learning_rate": 7.916040698326804e-05, "loss": 0.0033378753327602483, "seconds": 173.62}
+{"epoch": 214, "global_step": 145092, "learning_rate": 7.749923462208729e-05, "loss": 0.003337419578451169, "seconds": 161.2}
+{"epoch": 215, "global_step": 145770, "learning_rate": 7.585150133335175e-05, "loss": 0.0033367861516960516, "seconds": 183.34, "val_psnr_float": 50.08781354904175}
+{"epoch": 216, "global_step": 146448, "learning_rate": 7.421738780958493e-05, "loss": 0.0033364423054784184, "seconds": 202.54}
+{"epoch": 217, "global_step": 147126, "learning_rate": 7.259707324974937e-05, "loss": 0.003335575331043683, "seconds": 185.7}
+{"epoch": 218, "global_step": 147804, "learning_rate": 7.099073533959601e-05, "loss": 0.0033349945274481116, "seconds": 205.13}
+{"epoch": 219, "global_step": 148482, "learning_rate": 6.939855023217837e-05, "loss": 0.00333452913161521, "seconds": 207.17}
+{"epoch": 220, "global_step": 149160, "learning_rate": 6.782069252853567e-05, "loss": 0.0033344329660346286, "seconds": 172.85, "val_psnr_float": 50.08473958969116}
+{"epoch": 221, "global_step": 149838, "learning_rate": 6.62573352585462e-05, "loss": 0.0033331842351963076, "seconds": 203.23}
+{"epoch": 222, "global_step": 150516, "learning_rate": 6.470864986195191e-05, "loss": 0.003333307547524989, "seconds": 191.25}
+{"epoch": 223, "global_step": 151194, "learning_rate": 6.317480616955859e-05, "loss": 0.003332341438060445, "seconds": 194.49}
+{"epoch": 224, "global_step": 151872, "learning_rate": 6.165597238461208e-05, "loss": 0.003331917025915355, "seconds": 186.33}
+{"epoch": 225, "global_step": 152550, "learning_rate": 6.0152315064352465e-05, "loss": 0.0033312156768295926, "seconds": 180.74, "val_psnr_float": 50.098999214172366}
+{"epoch": 226, "global_step": 153228, "learning_rate": 5.866399910174974e-05, "loss": 0.003330828894649503, "seconds": 192.21}
+{"epoch": 227, "global_step": 153906, "learning_rate": 5.7191187707420925e-05, "loss": 0.0033310546243019335, "seconds": 196.18}
+{"epoch": 228, "global_step": 154584, "learning_rate": 5.57340423917324e-05, "loss": 0.003329950373463201, "seconds": 178.06}
+{"epoch": 229, "global_step": 155262, "learning_rate": 5.4292722947088724e-05, "loss": 0.0033293771056134174, "seconds": 181.51}
+{"epoch": 230, "global_step": 155940, "learning_rate": 5.286738743040911e-05, "loss": 0.003329198821901088, "seconds": 171.83, "val_psnr_float": 50.05691291809082}
+{"epoch": 231, "global_step": 156618, "learning_rate": 5.145819214579492e-05, "loss": 0.0033281114495669803, "seconds": 186.28}
+{"epoch": 232, "global_step": 157296, "learning_rate": 5.006529162738953e-05, "loss": 0.0033289594153370875, "seconds": 188.05}
+{"epoch": 233, "global_step": 157974, "learning_rate": 4.8688838622431256e-05, "loss": 0.003327937883594153, "seconds": 183.82}
+{"epoch": 234, "global_step": 158652, "learning_rate": 4.732898407450321e-05, "loss": 0.0033271442442874156, "seconds": 189.49}
+{"epoch": 235, "global_step": 159330, "learning_rate": 4.598587710698089e-05, "loss": 0.0033272202511298796, "seconds": 188.04, "val_psnr_float": 50.07775177001953}
+{"epoch": 236, "global_step": 160008, "learning_rate": 4.4659665006678604e-05, "loss": 0.003326575123776399, "seconds": 185.64}
+{"epoch": 237, "global_step": 160686, "learning_rate": 4.3350493207698284e-05, "loss": 0.00332614522671827, "seconds": 182.74}
+{"epoch": 238, "global_step": 161364, "learning_rate": 4.2058505275480686e-05, "loss": 0.003325666306790371, "seconds": 183.68}
+{"epoch": 239, "global_step": 162042, "learning_rate": 4.07838428910619e-05, "loss": 0.0033250736047934115, "seconds": 180.77}
+{"epoch": 240, "global_step": 162720, "learning_rate": 3.952664583553663e-05, "loss": 0.003325386170317092, "seconds": 180.65, "val_psnr_float": 50.09696575164795}
+{"epoch": 241, "global_step": 163398, "learning_rate": 3.828705197472922e-05, "loss": 0.003325109412978818, "seconds": 196.93}
+{"epoch": 242, "global_step": 164076, "learning_rate": 3.706519724407551e-05, "loss": 0.0033248198245429492, "seconds": 183.53}
+{"epoch": 243, "global_step": 164754, "learning_rate": 3.586121563371583e-05, "loss": 0.0033244183019166236, "seconds": 183.51}
+{"epoch": 244, "global_step": 165432, "learning_rate": 3.467523917380129e-05, "loss": 0.0033239420719038157, "seconds": 196.33}
+{"epoch": 245, "global_step": 166110, "learning_rate": 3.350739792001557e-05, "loss": 0.003323932353800003, "seconds": 211.02, "val_psnr_float": 50.06133434295654}
+{"epoch": 246, "global_step": 166788, "learning_rate": 3.235781993931244e-05, "loss": 0.0033229294742641636, "seconds": 181.8}
+{"epoch": 247, "global_step": 167466, "learning_rate": 3.1226631295872046e-05, "loss": 0.003323383984405954, "seconds": 183.04}
+{"epoch": 248, "global_step": 168144, "learning_rate": 3.0113956037276547e-05, "loss": 0.003322239475157167, "seconds": 184.61}
+{"epoch": 249, "global_step": 168822, "learning_rate": 2.9019916180906664e-05, "loss": 0.003322143142336875, "seconds": 183.97}
+{"epoch": 250, "global_step": 169500, "learning_rate": 2.794463170056145e-05, "loss": 0.003321895618637293, "seconds": 175.14, "val_psnr_float": 50.086428813934326}
+{"epoch": 251, "global_step": 170178, "learning_rate": 2.6888220513301484e-05, "loss": 0.003321690456721943, "seconds": 173.24}
+{"epoch": 252, "global_step": 170856, "learning_rate": 2.5850798466518054e-05, "loss": 0.003321793919379732, "seconds": 193.65}
+{"epoch": 253, "global_step": 171534, "learning_rate": 2.483247932522944e-05, "loss": 0.003321335480306682, "seconds": 182.26}
+{"epoch": 254, "global_step": 172212, "learning_rate": 2.383337475960478e-05, "loss": 0.003320959447484716, "seconds": 190.83}
+{"epoch": 255, "global_step": 172890, "learning_rate": 2.285359433271858e-05, "loss": 0.00332093620288205, "seconds": 207.2, "val_psnr_float": 50.09247371673584}
+{"epoch": 256, "global_step": 173568, "learning_rate": 2.189324548853583e-05, "loss": 0.0033205969270818747, "seconds": 183.55}
+{"epoch": 257, "global_step": 174246, "learning_rate": 2.0952433540129403e-05, "loss": 0.0033199581356065286, "seconds": 176.75}
+{"epoch": 258, "global_step": 174924, "learning_rate": 2.0031261658131375e-05, "loss": 0.0033200026965757782, "seconds": 177.39}
+{"epoch": 259, "global_step": 175602, "learning_rate": 1.91298308594194e-05, "loss": 0.0033196079219172223, "seconds": 184.32}
+{"epoch": 260, "global_step": 176280, "learning_rate": 1.824823999603862e-05, "loss": 0.0033195565590651427, "seconds": 194.91, "val_psnr_float": 50.1000036239624}
+{"epoch": 261, "global_step": 176958, "learning_rate": 1.7386585744361952e-05, "loss": 0.00331961289137481, "seconds": 181.91}
+{"epoch": 262, "global_step": 177636, "learning_rate": 1.654496259448799e-05, "loss": 0.003319401293992996, "seconds": 187.35}
+{"epoch": 263, "global_step": 178314, "learning_rate": 1.5723462839879275e-05, "loss": 0.0033191728390544475, "seconds": 173.26}
+{"epoch": 264, "global_step": 178992, "learning_rate": 1.4922176567241533e-05, "loss": 0.003319241388448154, "seconds": 165.64}
+{"epoch": 265, "global_step": 179670, "learning_rate": 1.4141191646644123e-05, "loss": 0.0033180583141343037, "seconds": 188.96, "val_psnr_float": 50.09349561691284}
+{"epoch": 266, "global_step": 180348, "learning_rate": 1.3380593721884493e-05, "loss": 0.003317819671309759, "seconds": 169.94}
+{"epoch": 267, "global_step": 181026, "learning_rate": 1.2640466201096287e-05, "loss": 0.003318037968582218, "seconds": 183.32}
+{"epoch": 268, "global_step": 181704, "learning_rate": 1.1920890247602605e-05, "loss": 0.003317962460368212, "seconds": 180.37}
+{"epoch": 269, "global_step": 182382, "learning_rate": 1.122194477101566e-05, "loss": 0.003318229005781928, "seconds": 196.94}
+{"epoch": 270, "global_step": 183060, "learning_rate": 1.0543706418583356e-05, "loss": 0.0033175689721161327, "seconds": 187.87, "val_psnr_float": 50.11907144546509}
+{"epoch": 271, "global_step": 183738, "learning_rate": 9.88624956678404e-06, "loss": 0.003317244152763754, "seconds": 184.39}
+{"epoch": 272, "global_step": 184416, "learning_rate": 9.249646313170438e-06, "loss": 0.003317626347699392, "seconds": 184.11}
+{"epoch": 273, "global_step": 185094, "learning_rate": 8.633966468463146e-06, "loss": 0.0033172916509018754, "seconds": 182.27}
+{"epoch": 274, "global_step": 185772, "learning_rate": 8.039277548895227e-06, "loss": 0.0033168689317583685, "seconds": 192.86}
+{"epoch": 275, "global_step": 186450, "learning_rate": 7.465644768808255e-06, "loss": 0.0033170456093513465, "seconds": 189.24, "val_psnr_float": 50.11226009368897}
+{"epoch": 276, "global_step": 187128, "learning_rate": 6.913131033500784e-06, "loss": 0.003316846771981666, "seconds": 191.83}
+{"epoch": 277, "global_step": 187806, "learning_rate": 6.38179693233021e-06, "loss": 0.003316846950897249, "seconds": 185.83}
+{"epoch": 278, "global_step": 188484, "learning_rate": 5.8717007320682824e-06, "loss": 0.0033163903329169768, "seconds": 191.85}
+{"epoch": 279, "global_step": 189162, "learning_rate": 5.382898370511594e-06, "loss": 0.003316258695690857, "seconds": 189.07}
+{"epoch": 280, "global_step": 189840, "learning_rate": 4.9154434503474676e-06, "loss": 0.0033162872160710723, "seconds": 189.94, "val_psnr_float": 50.11513904571533}
+{"epoch": 281, "global_step": 190518, "learning_rate": 4.46938723327557e-06, "loss": 0.0033165273946163224, "seconds": 172.71}
+{"epoch": 282, "global_step": 191196, "learning_rate": 4.044778634386731e-06, "loss": 0.003315797699258215, "seconds": 192.58}
+{"epoch": 283, "global_step": 191874, "learning_rate": 3.641664216798708e-06, "loss": 0.003315914899267388, "seconds": 173.68}
+{"epoch": 284, "global_step": 192552, "learning_rate": 3.260088186550082e-06, "loss": 0.003316026183729854, "seconds": 189.68}
+{"epoch": 285, "global_step": 193230, "learning_rate": 2.9000923877525252e-06, "loss": 0.003315897483672606, "seconds": 182.68, "val_psnr_float": 50.11583948135376}
+{"epoch": 286, "global_step": 193908, "learning_rate": 2.5617162980022218e-06, "loss": 0.003315970789267514, "seconds": 182.61}
+{"epoch": 287, "global_step": 194586, "learning_rate": 2.24499702405048e-06, "loss": 0.003315479608642756, "seconds": 190.2}
+{"epoch": 288, "global_step": 195264, "learning_rate": 1.9499692977348505e-06, "loss": 0.003315671438428197, "seconds": 199.48}
+{"epoch": 289, "global_step": 195942, "learning_rate": 1.676665472170169e-06, "loss": 0.003315654236433209, "seconds": 173.8}
+{"epoch": 290, "global_step": 196620, "learning_rate": 1.4251155182007293e-06, "loss": 0.0033154526511124803, "seconds": 183.25, "val_psnr_float": 50.11950101852417}
+{"epoch": 291, "global_step": 197298, "learning_rate": 1.1953470211137548e-06, "loss": 0.0033159476840885077, "seconds": 192.27}
+{"epoch": 292, "global_step": 197976, "learning_rate": 9.873851776141541e-07, "loss": 0.0033154382829205476, "seconds": 178.22}
+{"epoch": 293, "global_step": 198654, "learning_rate": 8.012527930616006e-07, "loss": 0.0033153414950846173, "seconds": 179.43}
+{"epoch": 294, "global_step": 199332, "learning_rate": 6.369702789696033e-07, "loss": 0.003315607798052265, "seconds": 196.59}
+{"epoch": 295, "global_step": 200010, "learning_rate": 4.945556507671016e-07, "loss": 0.003315393684863231, "seconds": 194.87, "val_psnr_float": 50.121719646453855}
+{"epoch": 296, "global_step": 200688, "learning_rate": 3.7402452582296187e-07, "loss": 0.0033156801774757187, "seconds": 177.96}
+{"epoch": 297, "global_step": 201366, "learning_rate": 2.7539012173326615e-07, "loss": 0.0033155234027818768, "seconds": 186.38}
+{"epoch": 298, "global_step": 202044, "learning_rate": 1.9866325487196648e-07, "loss": 0.0033151751114907165, "seconds": 182.94}
+{"epoch": 299, "global_step": 202722, "learning_rate": 1.438523392046423e-07, "loss": 0.003315615384965849, "seconds": 189.91}
+{"epoch": 300, "global_step": 203400, "learning_rate": 1.1096338536584697e-07, "loss": 0.0033155076211224964, "seconds": 163.93, "val_psnr_float": 50.12169311523437}

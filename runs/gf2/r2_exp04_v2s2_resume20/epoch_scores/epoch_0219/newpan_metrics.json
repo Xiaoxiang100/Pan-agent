@@ -1,0 +1,15 @@
+{
+  "protocol": "newpan/py_tra/demo_deep_methods.py ref_evaluate; mean of per-image metrics",
+  "images": 200,
+  "gt_dir": "/work/gemini/gf2/test128/ms",
+  "prediction_dir": "/work/gemini/runs/gf2/r2_exp04_v2s2_resume20/epoch_scores/epoch_0219/predictions",
+  "metrics": {
+    "psnr": 48.09375605428532,
+    "ssim": 0.9909237012248608,
+    "sam_rad": 0.009313486252425809,
+    "ergas": 0.49656673911178195,
+    "scc": 0.9637011281102121,
+    "q": 0.8030351885070437
+  },
+  "sam_deg": 0.5336234548171124
+}

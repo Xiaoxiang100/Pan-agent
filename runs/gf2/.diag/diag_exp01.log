@@ -1,0 +1,38 @@
+Imported in 290.1s
+/opt/env/lib/python3.10/site-packages/torch/_utils.py:831: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.  To access UntypedStorage directly, use tensor.untyped_storage() instead of tensor.storage()
+  return self.fget.__get__(instance, owner)()
+Loaded bestPSNR epoch=240
+Learned eta_spec: [[-0.003 -0.823 -0.306 -1.912]
+ [-0.015 -0.125  0.123 -0.091]
+ [-0.048  0.021  0.035  0.079]
+ [ 0.06  -0.013  0.09   0.221]]
+Learned eta_pan:  [[-0.005  0.022 -0.     0.2  ]
+ [-0.008  0.04   0.002  0.294]
+ [ 0.02   0.024 -0.002  0.259]
+ [-0.006  0.062  0.001  0.059]]
+Learned step_x:   [[ 0.008  0.01   0.001  0.025]
+ [ 0.009  0.007  0.004  0.015]
+ [-0.     0.014 -0.001  0.013]
+ [ 0.089  0.039  0.073  0.037]]
+Learned alpha_final: [0.001 0.523 0.005 0.594]
+Learned spec_resp_1x1 w: [0.2518 0.3042 0.327  0.5586] b: [-0.0263]
+Learned spec_resp_local mean over bands (3x3):
+ [[-0.0349 -0.0181 -0.0334]
+ [-0.0135  0.1104 -0.0117]
+ [-0.0319 -0.0132 -0.0348]]
+
+=== TRAIN128 (N=200) DIAGNOSTICS ===
+Float PSNR: 50.1727 dB | uint8-trunc PSNR: 47.8535 dB (gap=-2.3192 dB)
+Mean pred-gt bias: -0.000023 (in 1/255 DN: -0.0059)
+rot180 - id PSNR (n=40): -0.0048 dB
+Per-band PSNR: [51.47784410703784, 50.130662125069634, 50.10413448019407, 48.34708845807698] | MSE share %: [17.3 23.5 23.7 35.5]
+Freq MSE share (LL2, H2, H1) %: [ 9.7 37.4 53. ]
+Border 4px PSNR: 48.568 dB vs Inner: 50.084 dB (diff=-1.516 dB)
+
+By shift bucket max(|dy|,|dx|):
+  <=0.8    (n= 99, 49.5%): orig_float=50.5183, orig_u8=48.0647, zero_shot_maxs25=50.5149 (delta=-0.0033)
+  0.8-1.0  (n= 41, 20.5%): orig_float=49.9078, orig_u8=47.7297, zero_shot_maxs25=49.9074 (delta=-0.0005)
+  1.0-1.3  (n= 41, 20.5%): orig_float=50.1326, orig_u8=47.8002, zero_shot_maxs25=50.0323 (delta=-0.1004)
+  >1.3     (n= 19, 9.5%): orig_float=49.0307, orig_u8=47.1358, zero_shot_maxs25=48.3487 (delta=-0.6819)
+Overall zero-shot max_shift=2.5 float PSNR: 50.0856 (delta=-0.0871 dB)
+DONE

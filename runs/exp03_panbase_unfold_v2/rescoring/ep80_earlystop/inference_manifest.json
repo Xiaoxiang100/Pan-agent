@@ -1,0 +1,11 @@
+{
+  "model": "panbase_unfold_v2",
+  "checkpoint": "/work/gemini/runs/exp03_panbase_unfold_v2/checkpoints/bestPSNR.pth",
+  "checkpoint_sha256": "4bd854d32cf5bd657de323f2d16e6da8931a123b63bc10dd12d651952833ccd5",
+  "checkpoint_epoch": 80,
+  "images": 80,
+  "split_order_sha256": "76cff396e8df1e0ce3154014ace1645a970759e1b45500948e536f10d6313520",
+  "device": "cuda:0",
+  "wall_seconds": 4.591935999691486,
+  "conversion": "prediction.clamp(0,1) * 255 -> np.uint8"
+}

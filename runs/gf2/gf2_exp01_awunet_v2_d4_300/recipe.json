@@ -1,0 +1,50 @@
+{
+  "model": "awunet_v2",
+  "recipe": {
+    "epochs": 300,
+    "batch_size": 4,
+    "workers": 0,
+    "seed": 123,
+    "lr": 0.0005,
+    "eta_min": 1e-07,
+    "weight_decay": 1e-06,
+    "clip_norm": 1.0,
+    "eval_every": 5,
+    "augmentation": "d4",
+    "device": "cuda:0",
+    "loss": "l1",
+    "optimizer": "adamw"
+  },
+  "dataset": "gf2",
+  "data": {
+    "root": "/work/gemini/gf2",
+    "train_images": 2712,
+    "test_images": 200,
+    "train_order_sha256": "0c48e4c22d692fede712d8aca4494f1b05aff03e197cd72211c5696253a66e55",
+    "test_order_sha256": "180649e8bccc2a0aa397dc0ba6cbfaad4608d0b1a40769fa8e11726b28aff805"
+  },
+  "resume": null,
+  "parameter_count": 543194,
+  "software": {
+    "python": "3.10.13",
+    "python_executable": "/opt/env/bin/python",
+    "packages": {
+      "torch": "2.1.1+cu118",
+      "torchvision": "0.16.1+cu118",
+      "numpy": "1.26.4",
+      "Pillow": "11.3.0",
+      "scipy": "1.15.3",
+      "opencv-python-headless": "4.11.0.86",
+      "mamba-ssm": "1.1.1",
+      "causal-conv1d": "1.4.0"
+    },
+    "torch_cuda": "11.8"
+  },
+  "gpu_name": "NVIDIA A800-SXM4-80GB",
+  "source": {
+    "git_commit": "64877806fa26c6c01a1a45d6795ee6542903f6a7",
+    "git_dirty": false,
+    "snapshot": "source.tar.gz"
+  },
+  "final_only": false
+}

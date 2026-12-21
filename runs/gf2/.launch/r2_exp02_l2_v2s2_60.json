@@ -1,0 +1,1 @@
+{"state": "starting", "pid": 799905, "host": "rack-wlf2-ge26-176.idchb2az2.hb2.kwaidc.com", "dataset": "gf2", "model": "awunet_v2_s2", "epochs": 60, "started_at": "2026-12-17T06:51:24+00:00", "launch_log": "runs/gf2/.launch/r2_exp02_l2_v2s2_60.log"}

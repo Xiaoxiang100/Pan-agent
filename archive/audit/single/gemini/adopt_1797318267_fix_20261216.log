@@ -1,0 +1,29 @@
+env PAN_ROOM_SCOPE=gemini /root/miniconda3/bin/python3 -B /m2v_model/shengyu03/syx/auto_research/operator/launch_auto.py run --agents gemini --stage stage2_gf2 --start-round 1 --require-unstarted-round --grace-hours 4 --min-agy-weekly-pct 2.0 --on-low-quota pause --gemini-model gemini-4-neon-high
+{
+  "state": "running",
+  "supervisor_pid": 1991504,
+  "orchestrator_pid": 1991505,
+  "started_at_utc": "2026-12-16T03:30:40+00:00",
+  "log_file": "/m2v_model/shengyu03/syx/auto_research/audit/single/gemini/orchestrator_20261216T033040425158Z.log",
+  "command": [
+    "/root/miniconda3/bin/python3",
+    "-u",
+    "/m2v_model/shengyu03/syx/auto_research/operator/handoff.py",
+    "run",
+    "--agents",
+    "gemini",
+    "--stage",
+    "stage2_gf2",
+    "--start-round",
+    "1",
+    "--require-unstarted-round",
+    "--grace-hours",
+    "4",
+    "--min-agy-weekly-pct",
+    "2.0",
+    "--on-low-quota",
+    "pause",
+    "--gemini-model",
+    "gemini-4-neon-high"
+  ]
+}

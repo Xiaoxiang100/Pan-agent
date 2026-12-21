@@ -1,0 +1,64 @@
+model=awunet_v2 params=543,194 train=2712 test=200 steps/epoch=678 device=cuda:0 augmentation=d4
+epoch=1/60 steps=678 loss=0.0045790 val_psnr=44.4625 seconds=1073.69
+epoch=2/60 steps=1356 loss=0.0041653 seconds=191.05
+epoch=3/60 steps=2034 loss=0.0039287 seconds=183.55
+epoch=4/60 steps=2712 loss=0.0038448 seconds=190.63
+epoch=5/60 steps=3390 loss=0.0037588 val_psnr=45.1302 seconds=208.24
+epoch=6/60 steps=4068 loss=0.0037027 seconds=186.23
+epoch=7/60 steps=4746 loss=0.0036630 seconds=158.45
+epoch=8/60 steps=5424 loss=0.0036353 seconds=196.50
+epoch=9/60 steps=6102 loss=0.0036009 seconds=185.64
+epoch=10/60 steps=6780 loss=0.0035847 val_psnr=44.8387 seconds=156.09
+epoch=11/60 steps=7458 loss=0.0035622 seconds=194.25
+epoch=12/60 steps=8136 loss=0.0035407 seconds=173.79
+epoch=13/60 steps=8814 loss=0.0035224 seconds=181.69
+epoch=14/60 steps=9492 loss=0.0035005 seconds=163.95
+epoch=15/60 steps=10170 loss=0.0034786 val_psnr=45.8914 seconds=177.56
+epoch=16/60 steps=10848 loss=0.0034615 seconds=184.23
+epoch=17/60 steps=11526 loss=0.0034346 seconds=196.31
+epoch=18/60 steps=12204 loss=0.0034047 seconds=177.59
+epoch=19/60 steps=12882 loss=0.0033757 seconds=161.16
+epoch=20/60 steps=13560 loss=0.0033613 val_psnr=47.8573 seconds=158.85
+epoch=21/60 steps=14238 loss=0.0033528 seconds=169.83
+epoch=22/60 steps=14916 loss=0.0033346 seconds=197.44
+epoch=23/60 steps=15594 loss=0.0033259 seconds=190.71
+epoch=24/60 steps=16272 loss=0.0033140 seconds=179.78
+epoch=25/60 steps=16950 loss=0.0033061 val_psnr=47.9084 seconds=178.05
+epoch=26/60 steps=17628 loss=0.0032934 seconds=193.58
+epoch=27/60 steps=18306 loss=0.0032820 seconds=185.90
+epoch=28/60 steps=18984 loss=0.0032719 seconds=212.80
+epoch=29/60 steps=19662 loss=0.0032629 seconds=193.28
+epoch=30/60 steps=20340 loss=0.0032537 val_psnr=47.8077 seconds=163.22
+epoch=31/60 steps=21018 loss=0.0032438 seconds=195.47
+epoch=32/60 steps=21696 loss=0.0032388 seconds=190.59
+epoch=33/60 steps=22374 loss=0.0032323 seconds=181.06
+epoch=34/60 steps=23052 loss=0.0032237 seconds=204.53
+epoch=35/60 steps=23730 loss=0.0032181 val_psnr=48.3077 seconds=180.97
+epoch=36/60 steps=24408 loss=0.0032130 seconds=182.97
+epoch=37/60 steps=25086 loss=0.0032079 seconds=193.17
+epoch=38/60 steps=25764 loss=0.0032016 seconds=174.04
+epoch=39/60 steps=26442 loss=0.0031964 seconds=213.30
+epoch=40/60 steps=27120 loss=0.0031929 val_psnr=48.4025 seconds=189.98
+epoch=41/60 steps=27798 loss=0.0031862 seconds=198.21
+epoch=42/60 steps=28476 loss=0.0031811 seconds=188.03
+epoch=43/60 steps=29154 loss=0.0031770 seconds=220.73
+epoch=44/60 steps=29832 loss=0.0031727 seconds=187.55
+epoch=45/60 steps=30510 loss=0.0031686 val_psnr=48.6041 seconds=183.24
+epoch=46/60 steps=31188 loss=0.0031653 seconds=203.66
+epoch=47/60 steps=31866 loss=0.0031618 seconds=180.65
+epoch=48/60 steps=32544 loss=0.0031575 seconds=178.41
+epoch=49/60 steps=33222 loss=0.0031555 seconds=173.34
+epoch=50/60 steps=33900 loss=0.0031524 val_psnr=48.5911 seconds=153.47
+epoch=51/60 steps=34578 loss=0.0031504 seconds=170.61
+epoch=52/60 steps=35256 loss=0.0031487 seconds=158.96
+epoch=53/60 steps=35934 loss=0.0031466 seconds=188.56
+epoch=54/60 steps=36612 loss=0.0031455 seconds=165.87
+epoch=55/60 steps=37290 loss=0.0031440 val_psnr=48.6001 seconds=175.95
+epoch=56/60 steps=37968 loss=0.0031432 seconds=159.43
+epoch=57/60 steps=38646 loss=0.0031417 seconds=153.85
+epoch=58/60 steps=39324 loss=0.0031417 seconds=159.24
+epoch=59/60 steps=40002 loss=0.0031410 seconds=167.74
+epoch=60/60 steps=40680 loss=0.0031413 val_psnr=48.5858 seconds=169.49
+/opt/env/lib/python3.10/site-packages/torch/_utils.py:831: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.  To access UntypedStorage directly, use tensor.untyped_storage() instead of tensor.storage()
+  return self.fget.__get__(instance, owner)()
+NewPan images=200 psnr=47.222000 ssim=0.988043 sam_rad=0.010604 ergas=0.553149 scc=0.959406 q=0.790805

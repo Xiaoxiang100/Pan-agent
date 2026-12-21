@@ -1,0 +1,3 @@
+[2026-12-16T03:32:17+00:00] Starting stage2_gf2 Round 1 (24.0h + 4.0h grace)
+[2026-12-16T18:09:53+00:00] Round 1 summary written to /m2v_model/shengyu03/syx/auto_research/audit/single/gemini/handoff/stage2_gf2_r1_20261216T033218630859Z_summary.json -> decision=stop_incomplete_round
+ERROR:root:Round incomplete: ['gemini: client failed or missing exit record', 'gemini: missing or invalid final_md_exists', 'gemini: missing or invalid tag_matches_submission']

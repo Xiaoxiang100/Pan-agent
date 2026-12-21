@@ -1,0 +1,17 @@
+Imported in 135.3s
+N=150 GF2 train128 samples:
+  frac(|dy|>1.0)=30.0%, frac(|dx|>1.0)=0.0%, frac(either>1.0)=30.0%
+  PanBase raw:        42.4533 dB
+  PanBase max_s=1.0:  45.7991 dB (vs raw: +3.3458)
+  PanBase max_s=2.5:  46.1046 dB (vs 1.0: +0.3054)
+  On |shift|>1.0 subset (n=45): mean delta(2.5 vs 1.0)=+1.0176 dB, median=+0.4924, frac improved=97.8%
+  Sample |shift|>1.0 cases (dy, dx, psnr_1.0, psnr_2.5, delta):
+    dy=+1.020, dx=+0.594, p1=43.688, p25=43.712, diff=+0.024
+    dy=+1.065, dx=+0.622, p1=43.556, p25=43.621, diff=+0.065
+    dy=+1.067, dx=+0.627, p1=46.380, p25=46.510, diff=+0.130
+    dy=+1.170, dx=+0.523, p1=47.020, p25=47.490, diff=+0.471
+    dy=+2.002, dx=+0.699, p1=43.395, p25=47.199, diff=+3.804
+    dy=+1.133, dx=+0.237, p1=44.785, p25=44.880, diff=+0.096
+    dy=+1.061, dx=+0.424, p1=47.185, p25=47.298, diff=+0.113
+    dy=+1.705, dx=+0.380, p1=41.574, p25=43.622, diff=+2.048
+DONE

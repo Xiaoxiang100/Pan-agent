@@ -1,0 +1,18 @@
+Starting...
+Imports done in 152.25s
+awunet_v2 params: 543,194
+Full-res check (32x32 -> 128x128): OK, shape=(1, 4, 128, 128), 970.2 ms
+Full-res check (128x128 -> 512x512): OK, shape=(1, 4, 512, 512), 205.1 ms
+Full-res check (64x96 -> 256x384): OK, shape=(1, 4, 256, 384), 112.1 ms
+GF2 sample modes: MS={('CMYK', (128, 128))}, PAN={('L', (128, 128))}
+GF2 train128 (60 samples):
+  MS mean per band: [0.41   0.2793 0.1269 0.2169], std: [0.0091 0.0133 0.0134 0.0364]
+  PAN mean: 0.1917, std: 0.0254
+  Estimated shift dy: mean=+0.8173, std=0.5056, p5/p95=[-0.046, +1.746], max|dy|=2.010
+  Estimated shift dx: mean=+0.4122, std=0.1512, p5/p95=[+0.205, +0.669], max|dx|=0.803
+  bms PSNR:         41.8806 dB
+  PanBase raw PSNR: 42.4842 dB
+  PanBase alig PSNR:45.8347 dB (delta=+3.3506 dB)
+Train step (bs=4): 212.2 ms/iter -> ~143.9 s/epoch -> 300 ep ~11.99 h, 500 ep ~19.98 h, 600 ep ~23.98 h
+Peak VRAM: 13360.1 MiB alloc / 13806.0 MiB resv
+DONE

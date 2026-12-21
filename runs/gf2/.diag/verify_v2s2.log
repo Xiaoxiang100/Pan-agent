@@ -1,0 +1,10 @@
+Imports in 241.6s
+Params: 543,194 (< 1,500,000: True)
+Res (32x32 -> 128x128): OK, 1003.6 ms
+Res (128x128 -> 512x512): OK, 228.6 ms
+Res (64x96 -> 256x384): OK, 123.2 ms
+D4 max equivariance error across all 8 ops: 8.22e-04
+PanBase GF2 (N=100): old_reg(1e-4)=45.8172 dB vs scale_inv_reg(0.02*var)=44.4599 dB (delta=-1.3573)
+PanBase WV2 (N=80): old_reg(1e-4)=38.5594 dB vs scale_inv_reg(0.02*var)=38.5402 dB (delta=-0.0191)
+Train step (bs=4): 265.6 ms/iter | grad_norm=0.0177 | peak VRAM=15490.8 MiB
+VERIFY OK

@@ -1,0 +1,1 @@
+{"state": "starting", "pid": 514963, "host": "rack-wlf2-ge26-176.idchb2az2.hb2.kwaidc.com", "model": "panbase_unfold_s", "epochs": 300, "started_at": "2026-12-14T18:41:36+00:00", "launch_log": "runs/.launch/exp05_panbase_unfold_s.log"}

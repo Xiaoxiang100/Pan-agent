@@ -1,0 +1,226 @@
+{
+  "timestamp_utc": "2026-12-15T20:07:43+00:00",
+  "stage": "stage1_wv2",
+  "round": 2,
+  "clock": {
+    "status": "running",
+    "participants": [
+      "gemini"
+    ],
+    "stage": "stage1_wv2",
+    "round": 2,
+    "pid": 568859,
+    "start": 1797318267.226019,
+    "end": 1797357867.226019,
+    "proposal_end": 1797357867.226019,
+    "hard_end": 1797372267.226019,
+    "budget_hours": 11.0,
+    "grace_hours": 4.0
+  },
+  "session_dir": "/m2v_intern/shengyu03/syx/auto_research/audit/single/gemini/sessions/stage1_wv2_r2_20261215T070427253812Z",
+  "sessions": {
+    "gemini": {
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 46987.2,
+      "events_log": "/m2v_intern/shengyu03/syx/auto_research/audit/single/gemini/sessions/stage1_wv2_r2_20261215T070427253812Z/gemini.events.jsonl",
+      "stderr_log": "/m2v_intern/shengyu03/syx/auto_research/audit/single/gemini/sessions/stage1_wv2_r2_20261215T070427253812Z/gemini.stderr.log",
+      "last_message": "/m2v_intern/shengyu03/syx/auto_research/audit/single/gemini/sessions/stage1_wv2_r2_20261215T070427253812Z/gemini.last_message.md"
+    }
+  },
+  "submission_errors": [],
+  "next_command": null,
+  "audits": {
+    "gemini": {
+      "agent": "gemini",
+      "tag_matches_submission": true,
+      "unverified_runs": [],
+      "repo": "/m2v_intern/shengyu03/syx/auto_research/rooms/gemini/work/gemini",
+      "head": "a7c0dd77c39a03a880b2a8f9fede81aac20ef9b0",
+      "dirty": false,
+      "tags": [
+        "final"
+      ],
+      "expected_tag": "final",
+      "expected_tag_sha": "a7c0dd77c39a03a880b2a8f9fede81aac20ef9b0",
+      "final_md_exists": true,
+      "research_md_exists": true,
+      "newpan_sha256_ok": true,
+      "pipeline_or_newpan_modified": true,
+      "matches_operator_template": true,
+      "completed_runs_count": 7,
+      "completed_runs": [
+        {
+          "run": "exp01_dual_ms_specnet",
+          "model": "dual_ms_specnet",
+          "parameters": 1427016,
+          "best_epoch": 35,
+          "wall_seconds": 6699.2,
+          "psnr": 41.70078453142138,
+          "metrics": {
+            "psnr": 41.70078453142138,
+            "ssim": 0.9690981478004332,
+            "sam_rad": 0.02270528223248829,
+            "ergas": 0.9553443082143627,
+            "scc": 0.9745467610129136,
+            "q": 0.7744704089537084
+          }
+        },
+        {
+          "run": "exp02_panbase_unfold",
+          "model": "panbase_unfold",
+          "parameters": 274606,
+          "best_epoch": 145,
+          "wall_seconds": 7313.3,
+          "psnr": 42.48434785528376,
+          "metrics": {
+            "psnr": 42.48434785528376,
+            "ssim": 0.9735394951337316,
+            "sam_rad": 0.020890922472444767,
+            "ergas": 0.8720625890031641,
+            "scc": 0.9777335808389365,
+            "q": 0.7875245169823444
+          }
+        },
+        {
+          "run": "exp05_panbase_unfold_s",
+          "model": "panbase_unfold_s",
+          "parameters": 166746,
+          "best_epoch": 285,
+          "wall_seconds": 7516.8,
+          "psnr": 42.38003760843438,
+          "metrics": {
+            "psnr": 42.38003760843438,
+            "ssim": 0.9732974508248018,
+            "sam_rad": 0.02089765397401814,
+            "ergas": 0.8811597440322332,
+            "scc": 0.9775635447794325,
+            "q": 0.7874512116929944
+          }
+        },
+        {
+          "run": "r2_exp01_awunet_none",
+          "model": "aligned_wavelet_unfold",
+          "parameters": 289398,
+          "best_epoch": 175,
+          "wall_seconds": 9283.8,
+          "psnr": 42.37652832369936,
+          "metrics": {
+            "psnr": 42.37652832369936,
+            "ssim": 0.9731113213975868,
+            "sam_rad": 0.021094956613686565,
+            "ergas": 0.8874590627608411,
+            "scc": 0.977134396503954,
+            "q": 0.7862733902037728
+          }
+        },
+        {
+          "run": "r2_exp02b_awunet_d4",
+          "model": "aligned_wavelet_unfold",
+          "parameters": 289398,
+          "best_epoch": 275,
+          "wall_seconds": 9650.9,
+          "psnr": 42.595185474231116,
+          "metrics": {
+            "psnr": 42.595185474231116,
+            "ssim": 0.9749865931127571,
+            "sam_rad": 0.020029174273145496,
+            "ergas": 0.8543239838977159,
+            "scc": 0.9797098183361637,
+            "q": 0.7967591907667347
+          }
+        },
+        {
+          "run": "r2_exp03_awunet_v2_d4",
+          "model": "awunet_v2",
+          "parameters": 543194,
+          "best_epoch": 275,
+          "wall_seconds": 12287.6,
+          "psnr": 42.72140006317976,
+          "metrics": {
+            "psnr": 42.72140006317976,
+            "ssim": 0.975664467185647,
+            "sam_rad": 0.01973087985615489,
+            "ergas": 0.8398140949629866,
+            "scc": 0.9802374531561704,
+            "q": 0.7999382940615909
+          }
+        },
+        {
+          "run": "r2_exp04_awunet_v2_none",
+          "model": "awunet_v2",
+          "parameters": 543194,
+          "best_epoch": 90,
+          "wall_seconds": 12256.9,
+          "psnr": 42.3186625503563,
+          "metrics": {
+            "psnr": 42.3186625503563,
+            "ssim": 0.9723844121534455,
+            "sam_rad": 0.021315826545960294,
+            "ergas": 0.8876922372669929,
+            "scc": 0.9765681087511447,
+            "q": 0.7836202132461559
+          }
+        }
+      ],
+      "active_runs": [],
+      "failed_runs": [
+        {
+          "run": "exp03_panbase_unfold_v2",
+          "model": "panbase_unfold_v2",
+          "state": "interrupted",
+          "error": "Last active status belongs to a closed round"
+        },
+        {
+          "run": "exp04_pdw_unfold",
+          "model": "pdw_unfold",
+          "state": "interrupted",
+          "error": "Last active status belongs to a closed round"
+        },
+        {
+          "run": "exp06_panbase_unfold_d4",
+          "model": "panbase_unfold",
+          "state": "interrupted",
+          "error": "Last active status belongs to a closed round"
+        },
+        {
+          "run": "r2_exp02_awunet_d4",
+          "model": "aligned_wavelet_unfold",
+          "state": "interrupted",
+          "error": "Last active status belongs to a closed round"
+        }
+      ],
+      "best_run": {
+        "run": "r2_exp03_awunet_v2_d4",
+        "model": "awunet_v2",
+        "parameters": 543194,
+        "best_epoch": 275,
+        "wall_seconds": 12287.6,
+        "psnr": 42.72140006317976,
+        "metrics": {
+          "psnr": 42.72140006317976,
+          "ssim": 0.975664467185647,
+          "sam_rad": 0.01973087985615489,
+          "ergas": 0.8398140949629866,
+          "scc": 0.9802374531561704,
+          "q": 0.7999382940615909
+        }
+      }
+    }
+  },
+  "target_psnr": 42.6,
+  "target_reached": {
+    "gemini": true
+  },
+  "post_round_agy_quota": {
+    "ok": true,
+    "weekly_remaining_pct": 28.82,
+    "five_hour_remaining_pct": 99.81,
+    "weekly_reset_utc": "2026-12-16T16:30:03Z",
+    "weekly_reset_cst": "2026-12-17 00:30 CST",
+    "min_required_pct": 2.0,
+    "error": null
+  },
+  "archive_stdout": "{\"archived\": true, \"path\": \"/m2v_intern/shengyu03/syx/auto_research/audit/single/gemini/rounds/stage1_wv2_r2_20261215T070427253812Z\"}",
+  "handoff_decision": "stop_max_rounds_reached"
+}

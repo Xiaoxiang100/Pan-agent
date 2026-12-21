@@ -1,0 +1,224 @@
+model=awunet_v2_s2 params=543,194 train=2150 test=200 steps/epoch=538 device=cuda:0 augmentation=none
+epoch=1/220 steps=538 loss=0.0429932 val_psnr=29.6445 seconds=286.74
+epoch=2/220 steps=1076 loss=0.0386711 seconds=139.62
+epoch=3/220 steps=1614 loss=0.0377025 seconds=182.96
+epoch=4/220 steps=2152 loss=0.0369762 seconds=154.17
+epoch=5/220 steps=2690 loss=0.0364513 val_psnr=30.3251 seconds=197.62
+epoch=6/220 steps=3228 loss=0.0361200 seconds=133.02
+epoch=7/220 steps=3766 loss=0.0357345 seconds=122.72
+epoch=8/220 steps=4304 loss=0.0352879 seconds=124.39
+epoch=9/220 steps=4842 loss=0.0350340 seconds=122.54
+epoch=10/220 steps=5380 loss=0.0350115 val_psnr=30.5286 seconds=123.58
+epoch=11/220 steps=5918 loss=0.0346443 seconds=178.09
+epoch=12/220 steps=6456 loss=0.0343647 seconds=123.69
+epoch=13/220 steps=6994 loss=0.0344987 seconds=123.66
+epoch=14/220 steps=7532 loss=0.0344438 seconds=124.44
+epoch=15/220 steps=8070 loss=0.0340664 val_psnr=30.7532 seconds=218.34
+epoch=16/220 steps=8608 loss=0.0338695 seconds=136.56
+epoch=17/220 steps=9146 loss=0.0338135 seconds=190.59
+epoch=18/220 steps=9684 loss=0.0336876 seconds=173.01
+epoch=19/220 steps=10222 loss=0.0335756 seconds=181.46
+epoch=20/220 steps=10760 loss=0.0334055 val_psnr=30.8501 seconds=128.76
+epoch=21/220 steps=11298 loss=0.0335251 seconds=130.90
+epoch=22/220 steps=11836 loss=0.0334056 seconds=175.21
+epoch=23/220 steps=12374 loss=0.0337193 seconds=182.84
+epoch=24/220 steps=12912 loss=0.0332594 seconds=123.31
+epoch=25/220 steps=13450 loss=0.0330954 val_psnr=30.9362 seconds=181.33
+epoch=26/220 steps=13988 loss=0.0329674 seconds=123.36
+epoch=27/220 steps=14526 loss=0.0329444 seconds=181.66
+epoch=28/220 steps=15064 loss=0.0328432 seconds=124.39
+epoch=29/220 steps=15602 loss=0.0327895 seconds=181.35
+epoch=30/220 steps=16140 loss=0.0328085 val_psnr=30.9915 seconds=183.66
+epoch=31/220 steps=16678 loss=0.0326721 seconds=122.65
+epoch=32/220 steps=17216 loss=0.0326684 seconds=122.74
+epoch=33/220 steps=17754 loss=0.0326158 seconds=122.74
+epoch=34/220 steps=18292 loss=0.0324947 seconds=125.41
+epoch=35/220 steps=18830 loss=0.0323823 val_psnr=31.0694 seconds=176.70
+epoch=36/220 steps=19368 loss=0.0322646 seconds=130.05
+epoch=37/220 steps=19906 loss=0.0322575 seconds=122.59
+epoch=38/220 steps=20444 loss=0.0321083 seconds=133.57
+epoch=39/220 steps=20982 loss=0.0320686 seconds=172.68
+epoch=40/220 steps=21520 loss=0.0319270 val_psnr=31.1789 seconds=124.58
+epoch=41/220 steps=22058 loss=0.0318779 seconds=206.18
+epoch=42/220 steps=22596 loss=0.0317893 seconds=200.05
+epoch=43/220 steps=23134 loss=0.0318444 seconds=135.50
+epoch=44/220 steps=23672 loss=0.0317485 seconds=124.08
+epoch=45/220 steps=24210 loss=0.0316790 val_psnr=31.2651 seconds=122.88
+epoch=46/220 steps=24748 loss=0.0316198 seconds=181.79
+epoch=47/220 steps=25286 loss=0.0315443 seconds=180.76
+epoch=48/220 steps=25824 loss=0.0315251 seconds=183.63
+epoch=49/220 steps=26362 loss=0.0314783 seconds=124.51
+epoch=50/220 steps=26900 loss=0.0314369 val_psnr=31.2887 seconds=122.70
+epoch=51/220 steps=27438 loss=0.0314269 seconds=123.90
+epoch=52/220 steps=27976 loss=0.0312919 seconds=181.58
+epoch=53/220 steps=28514 loss=0.0312043 seconds=122.91
+epoch=54/220 steps=29052 loss=0.0312720 seconds=174.37
+epoch=55/220 steps=29590 loss=0.0312730 val_psnr=31.3274 seconds=130.09
+epoch=56/220 steps=30128 loss=0.0312225 seconds=143.79
+epoch=57/220 steps=30666 loss=0.0311338 seconds=163.45
+epoch=58/220 steps=31204 loss=0.0310635 seconds=175.18
+epoch=59/220 steps=31742 loss=0.0310200 seconds=129.22
+epoch=60/220 steps=32280 loss=0.0310546 val_psnr=31.3610 seconds=122.70
+epoch=61/220 steps=32818 loss=0.0309317 seconds=219.37
+epoch=62/220 steps=33356 loss=0.0309854 seconds=138.96
+epoch=63/220 steps=33894 loss=0.0308548 seconds=181.76
+epoch=64/220 steps=34432 loss=0.0309115 seconds=123.77
+epoch=65/220 steps=34970 loss=0.0308781 val_psnr=31.4149 seconds=181.81
+epoch=66/220 steps=35508 loss=0.0308305 seconds=125.00
+epoch=67/220 steps=36046 loss=0.0308142 seconds=181.72
+epoch=68/220 steps=36584 loss=0.0307765 seconds=181.82
+epoch=69/220 steps=37122 loss=0.0307425 seconds=123.54
+epoch=70/220 steps=37660 loss=0.0307738 val_psnr=31.3937 seconds=181.49
+epoch=71/220 steps=38198 loss=0.0307232 seconds=182.74
+epoch=72/220 steps=38736 loss=0.0306696 seconds=122.72
+epoch=73/220 steps=39274 loss=0.0306506 seconds=124.37
+epoch=74/220 steps=39812 loss=0.0306128 seconds=122.82
+epoch=75/220 steps=40350 loss=0.0305977 val_psnr=31.4372 seconds=181.58
+epoch=76/220 steps=40888 loss=0.0305818 seconds=182.63
+epoch=77/220 steps=41426 loss=0.0306835 seconds=125.63
+epoch=78/220 steps=41964 loss=0.0305446 seconds=182.62
+epoch=79/220 steps=42502 loss=0.0305733 seconds=126.51
+epoch=80/220 steps=43040 loss=0.0304956 val_psnr=31.4519 seconds=181.40
+epoch=81/220 steps=43578 loss=0.0304697 seconds=178.41
+epoch=82/220 steps=44116 loss=0.0305455 seconds=182.48
+epoch=83/220 steps=44654 loss=0.0304443 seconds=181.46
+epoch=84/220 steps=45192 loss=0.0304577 seconds=124.63
+epoch=85/220 steps=45730 loss=0.0307147 val_psnr=31.4287 seconds=182.81
+epoch=86/220 steps=46268 loss=0.0304592 seconds=183.36
+epoch=87/220 steps=46806 loss=0.0303891 seconds=204.41
+epoch=88/220 steps=47344 loss=0.0303613 seconds=157.12
+epoch=89/220 steps=47882 loss=0.0303398 seconds=181.81
+epoch=90/220 steps=48420 loss=0.0303143 val_psnr=31.4742 seconds=134.81
+epoch=91/220 steps=48958 loss=0.0303206 seconds=167.52
+epoch=92/220 steps=49496 loss=0.0302886 seconds=174.96
+epoch=93/220 steps=50034 loss=0.0302596 seconds=130.05
+epoch=94/220 steps=50572 loss=0.0303139 seconds=123.40
+epoch=95/220 steps=51110 loss=0.0302535 val_psnr=31.4652 seconds=123.90
+epoch=96/220 steps=51648 loss=0.0302693 seconds=181.54
+epoch=97/220 steps=52186 loss=0.0302491 seconds=123.88
+epoch=98/220 steps=52724 loss=0.0302407 seconds=124.90
+epoch=99/220 steps=53262 loss=0.0302375 seconds=123.17
+epoch=100/220 steps=53800 loss=0.0301924 val_psnr=31.4819 seconds=123.76
+epoch=101/220 steps=54338 loss=0.0301908 seconds=181.96
+epoch=102/220 steps=54876 loss=0.0301772 seconds=123.27
+epoch=103/220 steps=55414 loss=0.0301434 seconds=201.15
+epoch=104/220 steps=55952 loss=0.0301706 seconds=163.62
+epoch=105/220 steps=56490 loss=0.0301390 val_psnr=31.4704 seconds=181.56
+epoch=106/220 steps=57028 loss=0.0300975 seconds=181.69
+epoch=107/220 steps=57566 loss=0.0301278 seconds=124.93
+epoch=108/220 steps=58104 loss=0.0301063 seconds=124.76
+epoch=109/220 steps=58642 loss=0.0300748 seconds=128.56
+epoch=110/220 steps=59180 loss=0.0300554 val_psnr=31.4619 seconds=162.26
+epoch=111/220 steps=59718 loss=0.0300349 seconds=146.08
+epoch=112/220 steps=60256 loss=0.0300392 seconds=123.79
+epoch=113/220 steps=60794 loss=0.0300486 seconds=181.81
+epoch=114/220 steps=61332 loss=0.0300016 seconds=124.44
+epoch=115/220 steps=61870 loss=0.0300084 val_psnr=31.4610 seconds=181.61
+epoch=116/220 steps=62408 loss=0.0299989 seconds=123.83
+epoch=117/220 steps=62946 loss=0.0299911 seconds=181.74
+epoch=118/220 steps=63484 loss=0.0299870 seconds=123.03
+epoch=119/220 steps=64022 loss=0.0299596 seconds=175.26
+epoch=120/220 steps=64560 loss=0.0299580 val_psnr=31.4725 seconds=132.13
+epoch=121/220 steps=65098 loss=0.0299382 seconds=197.28
+epoch=122/220 steps=65636 loss=0.0299376 seconds=168.90
+epoch=123/220 steps=66174 loss=0.0299204 seconds=173.93
+epoch=124/220 steps=66712 loss=0.0299263 seconds=186.78
+epoch=125/220 steps=67250 loss=0.0298984 val_psnr=31.4852 seconds=125.89
+epoch=126/220 steps=67788 loss=0.0298975 seconds=186.05
+epoch=127/220 steps=68326 loss=0.0298836 seconds=126.84
+epoch=128/220 steps=68864 loss=0.0298706 seconds=123.40
+epoch=129/220 steps=69402 loss=0.0298638 seconds=125.32
+epoch=130/220 steps=69940 loss=0.0298429 val_psnr=31.4560 seconds=124.44
+epoch=131/220 steps=70478 loss=0.0298370 seconds=178.78
+epoch=132/220 steps=71016 loss=0.0298288 seconds=123.26
+epoch=133/220 steps=71554 loss=0.0298162 seconds=123.22
+epoch=134/220 steps=72092 loss=0.0298096 seconds=181.83
+epoch=135/220 steps=72630 loss=0.0298240 val_psnr=31.4295 seconds=123.44
+epoch=136/220 steps=73168 loss=0.0297938 seconds=178.35
+epoch=137/220 steps=73706 loss=0.0297779 seconds=126.24
+epoch=138/220 steps=74244 loss=0.0297658 seconds=162.98
+epoch=139/220 steps=74782 loss=0.0297562 seconds=192.42
+epoch=140/220 steps=75320 loss=0.0297532 val_psnr=31.4734 seconds=130.53
+epoch=141/220 steps=75858 loss=0.0297430 seconds=123.56
+epoch=142/220 steps=76396 loss=0.0297251 seconds=123.23
+epoch=143/220 steps=76934 loss=0.0297150 seconds=125.92
+epoch=144/220 steps=77472 loss=0.0297119 seconds=181.88
+epoch=145/220 steps=78010 loss=0.0296996 val_psnr=31.4591 seconds=124.21
+epoch=146/220 steps=78548 loss=0.0296924 seconds=123.74
+epoch=147/220 steps=79086 loss=0.0296755 seconds=178.40
+epoch=148/220 steps=79624 loss=0.0296816 seconds=127.30
+epoch=149/220 steps=80162 loss=0.0296743 seconds=123.13
+epoch=150/220 steps=80700 loss=0.0296667 val_psnr=31.4718 seconds=123.42
+epoch=151/220 steps=81238 loss=0.0296540 seconds=168.03
+epoch=152/220 steps=81776 loss=0.0296512 seconds=139.41
+epoch=153/220 steps=82314 loss=0.0296474 seconds=124.06
+epoch=154/220 steps=82852 loss=0.0296395 seconds=125.17
+epoch=155/220 steps=83390 loss=0.0296277 val_psnr=31.4919 seconds=122.77
+epoch=156/220 steps=83928 loss=0.0296296 seconds=181.61
+epoch=157/220 steps=84466 loss=0.0296156 seconds=161.79
+epoch=158/220 steps=85004 loss=0.0296092 seconds=144.03
+epoch=159/220 steps=85542 loss=0.0296019 seconds=123.01
+epoch=160/220 steps=86080 loss=0.0295968 val_psnr=31.4904 seconds=181.56
+epoch=161/220 steps=86618 loss=0.0296076 seconds=178.28
+epoch=162/220 steps=87156 loss=0.0295996 seconds=122.74
+epoch=163/220 steps=87694 loss=0.0295795 seconds=122.79
+epoch=164/220 steps=88232 loss=0.0295653 seconds=122.90
+epoch=165/220 steps=88770 loss=0.0295579 val_psnr=31.4914 seconds=123.01
+epoch=166/220 steps=89308 loss=0.0295524 seconds=181.50
+epoch=167/220 steps=89846 loss=0.0295477 seconds=123.04
+epoch=168/220 steps=90384 loss=0.0295453 seconds=124.22
+epoch=169/220 steps=90922 loss=0.0295390 seconds=183.55
+epoch=170/220 steps=91460 loss=0.0295314 val_psnr=31.4871 seconds=123.59
+epoch=171/220 steps=91998 loss=0.0295280 seconds=182.01
+epoch=172/220 steps=92536 loss=0.0295234 seconds=122.65
+epoch=173/220 steps=93074 loss=0.0295198 seconds=122.74
+epoch=174/220 steps=93612 loss=0.0295170 seconds=122.77
+epoch=175/220 steps=94150 loss=0.0295113 val_psnr=31.4709 seconds=122.71
+epoch=176/220 steps=94688 loss=0.0295057 seconds=181.35
+epoch=177/220 steps=95226 loss=0.0295031 seconds=181.26
+epoch=178/220 steps=95764 loss=0.0294987 seconds=181.15
+epoch=179/220 steps=96302 loss=0.0294944 seconds=196.99
+epoch=180/220 steps=96840 loss=0.0294902 val_psnr=31.4917 seconds=165.41
+epoch=181/220 steps=97378 loss=0.0294853 seconds=122.93
+epoch=182/220 steps=97916 loss=0.0294816 seconds=122.49
+epoch=183/220 steps=98454 loss=0.0294777 seconds=122.45
+epoch=184/220 steps=98992 loss=0.0294738 seconds=181.20
+epoch=185/220 steps=99530 loss=0.0294704 val_psnr=31.5043 seconds=181.41
+epoch=186/220 steps=100068 loss=0.0294667 seconds=181.17
+epoch=187/220 steps=100606 loss=0.0294631 seconds=140.28
+epoch=188/220 steps=101144 loss=0.0294594 seconds=163.69
+epoch=189/220 steps=101682 loss=0.0294562 seconds=122.45
+epoch=190/220 steps=102220 loss=0.0294540 val_psnr=31.5025 seconds=126.84
+epoch=191/220 steps=102758 loss=0.0294507 seconds=181.34
+epoch=192/220 steps=103296 loss=0.0294481 seconds=163.30
+epoch=193/220 steps=103834 loss=0.0294450 seconds=142.67
+epoch=194/220 steps=104372 loss=0.0294429 seconds=182.01
+epoch=195/220 steps=104910 loss=0.0294398 val_psnr=31.4996 seconds=139.82
+epoch=196/220 steps=105448 loss=0.0294376 seconds=160.56
+epoch=197/220 steps=105986 loss=0.0294352 seconds=183.25
+epoch=198/220 steps=106524 loss=0.0294333 seconds=122.40
+epoch=199/220 steps=107062 loss=0.0294312 seconds=183.32
+epoch=200/220 steps=107600 loss=0.0294294 val_psnr=31.4984 seconds=181.18
+epoch=201/220 steps=108138 loss=0.0294274 seconds=123.67
+epoch=202/220 steps=108676 loss=0.0294259 seconds=181.19
+epoch=203/220 steps=109214 loss=0.0294242 seconds=122.34
+epoch=204/220 steps=109752 loss=0.0294228 seconds=123.24
+epoch=205/220 steps=110290 loss=0.0294215 val_psnr=31.5022 seconds=122.35
+epoch=206/220 steps=110828 loss=0.0294203 seconds=181.24
+epoch=207/220 steps=111366 loss=0.0294192 seconds=123.38
+epoch=208/220 steps=111904 loss=0.0294182 seconds=122.34
+epoch=209/220 steps=112442 loss=0.0294172 seconds=181.02
+epoch=210/220 steps=112980 loss=0.0294164 val_psnr=31.5086 seconds=122.31
+epoch=211/220 steps=113518 loss=0.0294157 seconds=181.25
+epoch=212/220 steps=114056 loss=0.0294150 seconds=123.60
+epoch=213/220 steps=114594 loss=0.0294145 seconds=123.62
+epoch=214/220 steps=115132 loss=0.0294139 seconds=129.25
+epoch=215/220 steps=115670 loss=0.0294134 val_psnr=31.5126 seconds=174.49
+epoch=216/220 steps=116208 loss=0.0294129 seconds=123.36
+epoch=217/220 steps=116746 loss=0.0294125 seconds=122.39
+epoch=218/220 steps=117284 loss=0.0294120 seconds=122.34
+epoch=219/220 steps=117822 loss=0.0294116 seconds=123.37
+epoch=220/220 steps=118360 loss=0.0294114 val_psnr=31.5138 seconds=168.80
+/opt/env/lib/python3.10/site-packages/torch/_utils.py:831: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.  To access UntypedStorage directly, use tensor.untyped_storage() instead of tensor.storage()
+  return self.fget.__get__(instance, owner)()
+NewPan images=200 psnr=31.482149 ssim=0.934650 sam_rad=0.066749 ergas=2.796150 scc=0.967452 q=0.897190

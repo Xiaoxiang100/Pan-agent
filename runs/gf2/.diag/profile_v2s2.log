@@ -1,0 +1,1 @@
+{"model": "awunet_v2_s2", "parameters": 543194, "trainable_parameters": 543194, "frozen_parameter_elements": 0, "within_param_budget": true, "flops_estimate": 41365470920, "gflops_estimate": 41.365, "aten_flops": 41365470920, "fused_mamba_flops_estimate": 0}
