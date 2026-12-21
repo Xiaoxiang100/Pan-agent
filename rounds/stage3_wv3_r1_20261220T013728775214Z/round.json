@@ -1,0 +1,1 @@
+{"agents": ["gemini"], "clock": {"status": "running", "participants": ["gemini"], "stage": "stage3_wv3", "round": 1, "pid": 3685537, "start": 1797730648.4763649, "end": 1797817048.4763649, "proposal_end": 1797817048.4763649, "hard_end": 1797831448.4763649, "budget_hours": 24.0, "grace_hours": 4.0}}

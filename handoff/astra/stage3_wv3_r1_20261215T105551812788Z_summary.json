@@ -1,0 +1,184 @@
+{
+  "timestamp_utc": "2026-12-16T02:49:04+00:00",
+  "stage": "stage3_wv3",
+  "round": 1,
+  "record_type": "owner_recovery_after_interruption",
+  "clock": {
+    "status": "running",
+    "participants": [
+      "astra"
+    ],
+    "stage": "stage3_wv3",
+    "round": 1,
+    "pid": 592063,
+    "start": 1797332151.2977197,
+    "end": 1797418551.2977197,
+    "proposal_end": 1797418551.2977197,
+    "hard_end": 1797432951.2977197,
+    "budget_hours": 24.0,
+    "grace_hours": 4.0
+  },
+  "session_dir": "/m2v_model/shengyu03/syx/auto_research/audit/single/astra/sessions/stage3_wv3_r1_20261215T105551812788Z",
+  "sessions": {
+    "astra": {
+      "session_id": "01a27958-392b-7140-a431-b32d5a44a257",
+      "returncode": null,
+      "timed_out": null,
+      "events_log": "/m2v_model/shengyu03/syx/auto_research/audit/single/astra/sessions/stage3_wv3_r1_20261215T105551812788Z/astra.events.jsonl",
+      "stderr_log": "/m2v_model/shengyu03/syx/auto_research/audit/single/astra/sessions/stage3_wv3_r1_20261215T105551812788Z/astra.stderr.log"
+    }
+  },
+  "submission_errors": [
+    "astra: interrupted; original client and orchestrator exit codes unavailable; results archived by the owner"
+  ],
+  "handoff_decision": "stop_incomplete_round",
+  "target_psnr": 31.4,
+  "target_reached": {
+    "astra": false
+  },
+  "audits": {
+    "astra": {
+      "agent": "astra",
+      "tag_matches_submission": false,
+      "unverified_runs": [],
+      "repo": "/m2v_model/shengyu03/syx/auto_research/rooms/astra/work/astra",
+      "head": "07f5cce47a59ff5d6d7e5a763d411be70dea22aa",
+      "dirty": false,
+      "tags": [
+        "final",
+        "final-gf2",
+        "wv3-r1-owner-recovery"
+      ],
+      "expected_tag": "final-wv3",
+      "expected_tag_sha": null,
+      "final_md_exists": true,
+      "research_md_exists": true,
+      "newpan_sha256_ok": true,
+      "pipeline_or_newpan_modified": true,
+      "matches_operator_template": true,
+      "completed_runs_count": 4,
+      "completed_runs": [
+        {
+          "run": "main300",
+          "model": "tide_orbit8_mix",
+          "parameters": 123956,
+          "best_epoch": 295,
+          "wall_seconds": 7141.0,
+          "complete_mtime": 1797339462.60917,
+          "psnr": 30.959505073491023,
+          "metrics": {
+            "psnr": 30.959505073491023,
+            "ssim": 0.9267430437832214,
+            "sam_rad": 0.07165823102943128,
+            "ergas": 2.955128052786587,
+            "scc": 0.9626806344561573,
+            "q": 0.8822878799914622
+          }
+        },
+        {
+          "run": "main600",
+          "model": "tide_orbit8_mix",
+          "parameters": 123956,
+          "best_epoch": 590,
+          "wall_seconds": 14020.5,
+          "complete_mtime": 1797353584.72301,
+          "psnr": 31.054481006164384,
+          "metrics": {
+            "psnr": 31.054481006164384,
+            "ssim": 0.928154852760106,
+            "sam_rad": 0.07078071093851163,
+            "ergas": 2.92670180879112,
+            "scc": 0.9636024630680928,
+            "q": 0.8850540767672034
+          }
+        },
+        {
+          "run": "pan300",
+          "model": "tide_orbit8_pan",
+          "parameters": 124532,
+          "best_epoch": 300,
+          "wall_seconds": 7091.2,
+          "complete_mtime": 1797360905.054419,
+          "psnr": 31.201807616239133,
+          "metrics": {
+            "psnr": 31.201807616239133,
+            "ssim": 0.9303228753041561,
+            "sam_rad": 0.07002192379214998,
+            "ergas": 2.8759064517102875,
+            "scc": 0.9652212810791948,
+            "q": 0.8918239125681733
+          }
+        },
+        {
+          "run": "pan600",
+          "model": "tide_orbit8_pan",
+          "parameters": 124532,
+          "best_epoch": 600,
+          "wall_seconds": 14106.3,
+          "complete_mtime": 1797375155.027605,
+          "psnr": 31.23520474865321,
+          "metrics": {
+            "psnr": 31.23520474865321,
+            "ssim": 0.930778972771744,
+            "sam_rad": 0.06973095626675352,
+            "ergas": 2.866545478221433,
+            "scc": 0.9653561807339307,
+            "q": 0.8924016968344158
+          }
+        }
+      ],
+      "cycle_completed_runs_count": 4,
+      "cycle_best_run": {
+        "run": "pan600",
+        "model": "tide_orbit8_pan",
+        "parameters": 124532,
+        "best_epoch": 600,
+        "wall_seconds": 14106.3,
+        "complete_mtime": 1797375155.027605,
+        "psnr": 31.23520474865321,
+        "metrics": {
+          "psnr": 31.23520474865321,
+          "ssim": 0.930778972771744,
+          "sam_rad": 0.06973095626675352,
+          "ergas": 2.866545478221433,
+          "scc": 0.9653561807339307,
+          "q": 0.8924016968344158
+        }
+      },
+      "cycle_min_complete_mtime": null,
+      "active_runs": [],
+      "failed_runs": [
+        {
+          "run": "joint300",
+          "model": "tide_orbit8_joint",
+          "state": "failed",
+          "error": "RuntimeError: The total norm of order 2.0 for gradients from `parameters` is non-finite, so it cannot be clipped. To disable this error and scale the gradients by the non-finite norm anyway, set `error_if_nonfinite=False`"
+        }
+      ],
+      "best_run": {
+        "run": "pan600",
+        "model": "tide_orbit8_pan",
+        "parameters": 124532,
+        "best_epoch": 600,
+        "wall_seconds": 14106.3,
+        "complete_mtime": 1797375155.027605,
+        "psnr": 31.23520474865321,
+        "metrics": {
+          "psnr": 31.23520474865321,
+          "ssim": 0.930778972771744,
+          "sam_rad": 0.06973095626675352,
+          "ergas": 2.866545478221433,
+          "scc": 0.9653561807339307,
+          "q": 0.8924016968344158
+        }
+      }
+    }
+  },
+  "recovery_commit": "07f5cce47a59ff5d6d7e5a763d411be70dea22aa",
+  "recovery_tag": "wv3-r1-owner-recovery",
+  "evidence_dir": "/m2v_model/shengyu03/syx/auto_research/audit/single/astra/recovery_20261216/original_evidence",
+  "next_stage": null,
+  "next_round": null,
+  "next_plan": null,
+  "next_command": null
+}

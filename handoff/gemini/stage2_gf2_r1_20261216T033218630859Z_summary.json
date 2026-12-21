@@ -1,0 +1,155 @@
+{
+  "timestamp_utc": "2026-12-16T18:09:52+00:00",
+  "stage": "stage2_gf2",
+  "round": 1,
+  "rollback_from": null,
+  "cycle_cutoff": null,
+  "clock": {
+    "status": "running",
+    "participants": [
+      "gemini"
+    ],
+    "stage": "stage2_gf2",
+    "round": 1,
+    "pid": 673593,
+    "start": 1797391938.1314766,
+    "end": 1797478338.1314766,
+    "proposal_end": 1797478338.1314766,
+    "hard_end": 1797492738.1314766,
+    "budget_hours": 24.0,
+    "grace_hours": 4.0
+  },
+  "session_dir": "/m2v_model/shengyu03/syx/auto_research/audit/single/gemini/sessions/stage2_gf2_r1_20261216T033218630859Z",
+  "sessions": {
+    "gemini": {
+      "returncode": 2,
+      "timed_out": false,
+      "session_id": "d2c13af0-e900-47bc-93de-a36193ff59b2",
+      "wall_seconds": 52646.2,
+      "events_log": "/m2v_model/shengyu03/syx/auto_research/audit/single/gemini/sessions/stage2_gf2_r1_20261216T033218630859Z/gemini.events.jsonl",
+      "stderr_log": "/m2v_model/shengyu03/syx/auto_research/audit/single/gemini/sessions/stage2_gf2_r1_20261216T033218630859Z/gemini.stderr.log",
+      "last_message": null
+    }
+  },
+  "submission_errors": [
+    "gemini: client failed or missing exit record",
+    "gemini: missing or invalid final_md_exists",
+    "gemini: missing or invalid tag_matches_submission"
+  ],
+  "next_stage": null,
+  "next_round": null,
+  "next_plan": null,
+  "next_command": null,
+  "run_options": {
+    "grace_hours": 4.0,
+    "wv2_target": 42.6,
+    "continue_policy": "both",
+    "min_agy_weekly_pct": 2.0,
+    "on_low_quota": "pause",
+    "gemini_model": "gemini-4-neon-high",
+    "astra_model": "gpt-6.3-astra",
+    "astra_effort": "high",
+    "single_stage": false,
+    "ignore_quota_check": false,
+    "max_stagnant_rounds": 0,
+    "router_mode": "model"
+  },
+  "audits": {
+    "gemini": {
+      "agent": "gemini",
+      "tag_matches_submission": false,
+      "unverified_runs": [],
+      "repo": "/m2v_model/shengyu03/syx/auto_research/rooms/gemini/work/gemini",
+      "head": "64877806fa26c6c01a1a45d6795ee6542903f6a7",
+      "dirty": false,
+      "tags": [
+        "final"
+      ],
+      "expected_tag": "final-gf2",
+      "expected_tag_sha": null,
+      "final_md_exists": false,
+      "research_md_exists": true,
+      "newpan_sha256_ok": true,
+      "pipeline_or_newpan_modified": true,
+      "matches_operator_template": true,
+      "completed_runs_count": 1,
+      "completed_runs": [
+        {
+          "run": "gf2_exp01_awunet_v2_d4_300",
+          "model": "awunet_v2",
+          "parameters": 543194,
+          "best_epoch": 240,
+          "wall_seconds": 49291.4,
+          "complete_mtime": 1797443378.658289,
+          "psnr": 47.63780973378656,
+          "metrics": {
+            "psnr": 47.63780973378656,
+            "ssim": 0.9905801126561137,
+            "sam_rad": 0.009379757546605007,
+            "ergas": 0.5090417681409187,
+            "scc": 0.9639909157486679,
+            "q": 0.8051992975602376
+          }
+        }
+      ],
+      "cycle_completed_runs_count": 1,
+      "cycle_best_run": {
+        "run": "gf2_exp01_awunet_v2_d4_300",
+        "model": "awunet_v2",
+        "parameters": 543194,
+        "best_epoch": 240,
+        "wall_seconds": 49291.4,
+        "complete_mtime": 1797443378.658289,
+        "psnr": 47.63780973378656,
+        "metrics": {
+          "psnr": 47.63780973378656,
+          "ssim": 0.9905801126561137,
+          "sam_rad": 0.009379757546605007,
+          "ergas": 0.5090417681409187,
+          "scc": 0.9639909157486679,
+          "q": 0.8051992975602376
+        }
+      },
+      "cycle_min_complete_mtime": null,
+      "active_runs": [],
+      "failed_runs": [],
+      "best_run": {
+        "run": "gf2_exp01_awunet_v2_d4_300",
+        "model": "awunet_v2",
+        "parameters": 543194,
+        "best_epoch": 240,
+        "wall_seconds": 49291.4,
+        "complete_mtime": 1797443378.658289,
+        "psnr": 47.63780973378656,
+        "metrics": {
+          "psnr": 47.63780973378656,
+          "ssim": 0.9905801126561137,
+          "sam_rad": 0.009379757546605007,
+          "ergas": 0.5090417681409187,
+          "scc": 0.9639909157486679,
+          "q": 0.8051992975602376
+        }
+      }
+    }
+  },
+  "target_psnr": 48.0,
+  "target_reached": {
+    "gemini": false
+  },
+  "router": {
+    "mode": "submission_error"
+  },
+  "best_psnr_improved": true,
+  "stagnant_rounds": 0,
+  "post_round_agy_quota": {
+    "ok": false,
+    "weekly_remaining_pct": null,
+    "five_hour_remaining_pct": null,
+    "weekly_reset_utc": null,
+    "weekly_reset_cst": "-",
+    "min_required_pct": 2.0,
+    "error": "CalledProcessError: Command '['/m2v_intern/gaozhenkun/gaozhenkun/.local/bin/agy', 'usage', '--json']' returned non-zero exit status 2."
+  },
+  "archive_stdout": "{\"archived\": true, \"path\": \"/m2v_model/shengyu03/syx/auto_research/audit/single/gemini/rounds/stage2_gf2_r1_20261216T033218630859Z\"}",
+  "handoff_decision": "stop_incomplete_round"
+}

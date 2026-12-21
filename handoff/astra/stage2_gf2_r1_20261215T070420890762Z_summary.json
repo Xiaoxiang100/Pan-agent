@@ -1,0 +1,114 @@
+{
+  "timestamp_utc": "2026-12-15T09:55:04+00:00",
+  "stage": "stage2_gf2",
+  "round": 1,
+  "clock": {
+    "status": "running",
+    "participants": [
+      "astra"
+    ],
+    "stage": "stage2_gf2",
+    "round": 1,
+    "pid": 568804,
+    "start": 1797318260.8589315,
+    "end": 1797404660.8589315,
+    "proposal_end": 1797404660.8589315,
+    "hard_end": 1797419060.8589315,
+    "budget_hours": 24.0,
+    "grace_hours": 4.0
+  },
+  "session_dir": "/m2v_intern/shengyu03/syx/auto_research/audit/single/astra/sessions/stage2_gf2_r1_20261215T070420890762Z",
+  "sessions": {
+    "astra": {
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 10238.9,
+      "events_log": "/m2v_intern/shengyu03/syx/auto_research/audit/single/astra/sessions/stage2_gf2_r1_20261215T070420890762Z/astra.events.jsonl",
+      "stderr_log": "/m2v_intern/shengyu03/syx/auto_research/audit/single/astra/sessions/stage2_gf2_r1_20261215T070420890762Z/astra.stderr.log",
+      "last_message": "/m2v_intern/shengyu03/syx/auto_research/audit/single/astra/sessions/stage2_gf2_r1_20261215T070420890762Z/astra.last_message.md"
+    }
+  },
+  "submission_errors": [],
+  "next_command": null,
+  "audits": {
+    "astra": {
+      "agent": "astra",
+      "tag_matches_submission": true,
+      "unverified_runs": [],
+      "repo": "/m2v_intern/shengyu03/syx/auto_research/rooms/astra/work/astra",
+      "head": "43a480dd5d3bf019d8535efb2053cd9a9746dba7",
+      "dirty": false,
+      "tags": [
+        "final",
+        "final-gf2"
+      ],
+      "expected_tag": "final-gf2",
+      "expected_tag_sha": "43a480dd5d3bf019d8535efb2053cd9a9746dba7",
+      "final_md_exists": true,
+      "research_md_exists": true,
+      "newpan_sha256_ok": true,
+      "pipeline_or_newpan_modified": true,
+      "matches_operator_template": true,
+      "completed_runs_count": 2,
+      "completed_runs": [
+        {
+          "run": "main300",
+          "model": "tide_orbit8_mix",
+          "parameters": 123956,
+          "best_epoch": 225,
+          "wall_seconds": 8792.5,
+          "psnr": 48.819591693941135,
+          "metrics": {
+            "psnr": 48.819591693941135,
+            "ssim": 0.9897722159578346,
+            "sam_rad": 0.009294443166765351,
+            "ergas": 0.45968557477933464,
+            "scc": 0.9621154291293689,
+            "q": 0.8031197725633464
+          }
+        },
+        {
+          "run": "short01",
+          "model": "tide_orbit8_mix",
+          "parameters": 123956,
+          "best_epoch": 229,
+          "wall_seconds": 845.5,
+          "psnr": 48.822173391431676,
+          "metrics": {
+            "psnr": 48.822173391431676,
+            "ssim": 0.9897760867748826,
+            "sam_rad": 0.009291700045207768,
+            "ergas": 0.4595473367359013,
+            "scc": 0.9621433380043655,
+            "q": 0.803249031414764
+          }
+        }
+      ],
+      "active_runs": [],
+      "failed_runs": [],
+      "best_run": {
+        "run": "short01",
+        "model": "tide_orbit8_mix",
+        "parameters": 123956,
+        "best_epoch": 229,
+        "wall_seconds": 845.5,
+        "psnr": 48.822173391431676,
+        "metrics": {
+          "psnr": 48.822173391431676,
+          "ssim": 0.9897760867748826,
+          "sam_rad": 0.009291700045207768,
+          "ergas": 0.4595473367359013,
+          "scc": 0.9621433380043655,
+          "q": 0.803249031414764
+        }
+      }
+    }
+  },
+  "target_psnr": 48.0,
+  "target_reached": {
+    "astra": true
+  },
+  "post_round_agy_quota": null,
+  "archive_stdout": "{\"archived\": true, \"path\": \"/m2v_intern/shengyu03/syx/auto_research/audit/single/astra/rounds/stage2_gf2_r1_20261215T070420890762Z\"}",
+  "handoff_decision": "stop_max_rounds_reached"
+}
