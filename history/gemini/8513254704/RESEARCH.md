@@ -1,0 +1,101 @@
+# Stage 1 · WV2 通用全色锐化架构自主研究日志
+
+## 0. 环境确认与基线诊断
+
+- **环境与硬件**：容器 `/work/gemini`，单卡 `NVIDIA A800-SXM4-80GB` (`cuda:0`)，PyTorch `2.1.1+cu118`，`mamba_ssm 1.1.1`，`einops 0.8.2`。
+- **预算时间窗**：`2026-12-14T12:14:02Z` 至 `2026-12-14T23:14:02Z`（11 小时提案截止，含 4 小时收尾宽限至 `2026-12-15T03:14:02Z`）。
+- **数据与协议统计（`wv2/test128` 80 图）**：
+  - `PIL bms`（真实输入）平均浮点 PSNR：`35.1973 dB`（L1 = `0.010561`）；
+  - 最近邻 `F.interpolate(lms, scale_factor=4)` 平均浮点 PSNR：`33.9441 dB`（L1 = `0.011774`，比 `bms` 差 `1.25 dB`）；
+  - `F.interpolate(gt, 0.25, mode='bicubic', align_corners=False, antialias=True)` 与 `lms` 的 L1 误差仅 `0.00103`（比 `area` 池化的 `0.00215` 精确 2 倍），说明可微反锯齿双三次降采样极佳地逼近 PIL 退化算子。
+- **基线瓶颈诊断（对照 `BASELINES.md` 统一 300 ep `--augmentation none` 配方）**：
+  1. **`mmmamba`（42.2846 dB, 330k params, 15.46 GFLOPs, 实测 ~397 ms/step ≈ 6.3h/300ep）** 与 **`pan_mamba`（42.1739 dB, 478k params, 17.84 GFLOPs, ~1.76h/300ep）**：
+     - 均存在严重输入缺陷：丢弃高质量 `bms`，在 `forward` 中调用默认最近邻 `F.interpolate(ms, scale_factor=4)` 作为基础特征与全局残差底座；
+     - 均为单尺度（`128×128`）窄通道（`32` ch）架构，缺乏多尺度语义/上下文感受野，且未在网络内部利用原生 `lms` 实施显式光谱数据一致性约束；
+     - `mmmamba` 在全分辨率做 4 向双模态交错长序列扫描（`L = 2×128×128 = 32768`），训练效率极低。
+  2. **`msddn`（41.7803 dB, 670k params, 6.47 GFLOPs, ~0.41h/300ep）**：
+     - 多尺度结构极快，但每尺度仅 1 个轻量 `InvBlock`，缺乏全局跨通道光谱建模与门控前馈，且下采样跳跃连接只保留 PAN 特征导致全分辨率细节丢失。
+  3. **`fame_net`（41.6882 dB, 708k params, 18.65 GFLOPs）**：
+     - 单尺度 MoE 路由在 300 ep 预算下优化效率低。
+
+---
+
+## 1. 实验记录
+
+### Exp 01 (`exp01_dual_ms_specnet`) — 宏观范式 A：双流多尺度空谱编解码网络 + 显式 LMS 光谱一致性精修
+- **Commit**：`797780c`（`models/dual_ms_specnet.py`）
+- **核心假设与架构设计**：
+  1. 彻底修复基线输入短板：以 `bms` 为高分辨率残差底座，构造分辨率无关的多尺度 PAN 高频先验（`pan_hp2`, `pan_hp4`），并在 `1/4×` 瓶颈层（恰好与 `lms` 同尺寸 `h×w`）直接注入原生 `lms` 特征；
+  2. **双流多尺度宏拓扑**（`1× / 1/2× / 1/4×`，通道 `40 / 60 / 88`）：独立 PAN 空间金字塔（`PanSpatialBlock`：SimpleGate + SCA）与 MS 空谱主干（`SpecSpatialBlock`：Restormer `MDTA` 跨通道转置注意力 + 融合 `3×3`/`d=2` 的多尺度门控深度前馈 `MS-GDFN`），编码端逐尺度双向空间自适应调制（`BiModalModulate`），解码端逐尺度 PAN 细节门控注入（`PanToMSInject`）；
+  3. **显式光谱数据一致性精修**：先输出中间预测 `x_mid`，经反锯齿双三次降采样计算 `lms - D(x_mid)` 光谱误差，上采样并与全分辨率特征、PAN 高频拼接后进入全分辨率精修模块输出最终残差。
+  4. **外部思想借鉴与许可**：`MDTA`/`GDFN` 源自 Restormer (CVPR 2022, [swz30/Restormer](https://github.com/swz30/Restormer/tree/68dc6ac472), MIT)；`SimpleGate`/`SCA` 源自 NAFNet (ECCV 2022, [megvii-research/NAFNet](https://github.com/megvii-research/NAFNet/tree/2b4af71ebe098a92a75910c233a3965a3e93ede4), MIT)；双流多尺度思想参考 U2Net (ACM MM 2023)；物理降采样残差一致性思想参考 MDCUN (CVPR 2022)。所有组件均从零重写适配任意整倍 `(4h, 4w)` 四波段输入。
+- **复杂度核验**：`Params = 1,427,016`（`< 1.5M`），`GFLOPs = 12.401`（纯 PyTorch 标准算子，无未统计重算子）；已通过 `128×128`、`144×192`、`512×512` 任意分辨率前向验证。
+- **训练配方**：Stage 1 默认公共配方（`epochs=300`, `bs=4`, `AdamW(lr=4e-4, wd=1e-6)`, `Cosine(eta_min=1e-6)`, `clip=1.0`, `L1`, `seed=123`, `--augmentation none`）。
+- **状态**：运行中（待完成后补全 6 项 NewPan 实测指标与决策分析）。
+
+#### Exp 01 实测结果与决策（`exp01_dual_ms_specnet`，`--augmentation none`）
+- **NewPan 正式 6 项指标（80 图，best epoch = `35`，`val_psnr_float = 42.0911 dB`）**：
+  - **PSNR**: `41.7008 dB` | **SSIM**: `0.9691` | **SAM**: `0.0227 rad` (`1.3009°`) | **ERGAS**: `0.9553` | **SCC**: `0.9745` | **Q**: `0.7745`
+- **资源实测**：Params = `1,427,016`，GFLOPs = `12.401`，总训练耗时 = `6699.2 s`（`1.86 h`），峰值显存 = `4609.5 MiB`（reserved `4914.0 MiB`）。
+- **核心诊断与决策（放弃该纯非共享重瓶颈范式）**：
+  - Epoch 20 即达 `val_psnr_float = 42.05 dB`，Epoch 35 达峰值 `42.09 dB`（此时 `train_loss = 0.00496`）；但此后 265 轮 `train_loss` 持续压低至 `0.00359`，而 `val_psnr_float` 反而跌至 `41.25–41.86 dB`；
+  - 证实：**在仅 760 张无增强训练样本下，`1.43M` 非共享多尺度参数（尤其是 `1/4×` 低分辨率瓶颈层的全局 `MDTA` 注意力）会产生严重场景记忆过拟合**，无法享受后期余弦退火增益。这一诊断对 Stage 1 无增强对照与 Stage 3（WV3 强制无增强）均具指导意义。
+
+---
+
+### Exp 02 (`exp02_panbase_unfold`) — 宏观范式 B：可微 `PanBase` 物理起点 + 权重共享 Haar 小波双域深度展开网络
+- **模型文件**：`models/panbase_unfold.py`
+- **核心假设与架构设计（直击 Exp 01 过拟合与基线缺陷）**：
+  1. **Differentiable Multi-Frequency PanBase（物理起点）**：受 `PanBase`（KAIST, arXiv:2611.32002）启发，在模型内以纯可微算子构造 3 种物理细节注入形态（加性 `d`、Brovey 比值 `m·d`、`5×5` 局部回归 GLP-CBD `β·d`）× 3 频段拉普拉斯金字塔分解，仅用 `36` 个可学习波段增益 + 观测一致性光谱投影 `s = u + α·Up(lms - Down_bic_aa(u))`；在 `train128` 抽样上零参数即可将初始底座从 `35.20 dB` 抬升至 `39.12 dB`（`+3.92 dB`）；
+  2. **K=4 显式双物理数据一致性深度展开**：受 `MDCUN`（CVPR 2022）启发，每阶段显式计算双域物理残差：
+     - 光谱数据一致性：`e_spec = Up(lms - (Down_bic_aa(x) + D_res(x)))`（轻量零初始化深度可分离步进卷积残差对齐 PIL 退化核）；
+     - 空间/PAN 数据一致性：`e_pan = pan - R_spec(z)`（显式指明各像素尚未注入或过冲的 PAN 高频结构）；
+  3. **权重共享 + 阶段 FiLM + 跨阶段隐状态记忆**：4 个展开阶段共享同一组 3 层 `WaveletSpecGateBlock`（`dim=64`），以仅 **`274,606`** 参数实现 `12` 层深度的空谱迭代精修与强结构正则化，从根本上抑制无增强小样本过拟合；
+  4. **2 级精确正交 Haar 小波 + PAN 方向高频门控**：受 `WTConv`（ECCV 2024, MIT）与 `PanWSR`（arXiv:2612.00786）启发，手写零依赖正交 Haar DWT/IDWT（重构误差 `4.77e-7`），在 `1/2×` 与 `1/4×` 对 `(LH, HL, HH)` 方向高频分支实施同尺度 PAN 小波方向门控，兼顾大感受野、方向高频建模与全分辨率 `1×` 像素精确对齐。
+- **复杂度与合规核验**：`Params = 274,606`（`< 1.5M`），`GFLOPs = 21.573`（无未统计重算子）；已通过 GPU `128×128 / 144×192 / 512×512` 任意分辨率验证。
+- **训练配方**：Stage 1 默认公共配方（`epochs=300`, `bs=4`, `AdamW(lr=4e-4, wd=1e-6)`, `Cosine(eta_min=1e-6)`, `clip=1.0`, `L1`, `seed=123`, `--augmentation none`）。
+- **状态**：运行中（预计 ~1.85 h）。
+
+#### Exp 02 实测结果与诊断（`exp02_panbase_unfold`，`--augmentation none`）
+- **NewPan 正式 6 项指标（80 图，best epoch = `145`，`val_psnr_float = 42.8933 dB`）**：
+  - **PSNR**: **`42.4843 dB`**（超越全部公开同协议基线，高于最高基线 `mmmamba` `42.2846 dB` **`+0.200 dB`**，高于 `exp01` `+0.784 dB`！）
+  - **SSIM**: **`0.9735`**（全面超越基线） | **SAM**: **`0.0209 rad`** (`1.1970°`，最优) | **ERGAS**: **`0.8721`**（大幅低于 `mmmamba` `0.8901`） | **SCC**: `0.9777` | **Q**: `0.7875`
+- **资源实测**：Params = `274,606`（全基线最轻量），GFLOPs = `21.573`，总训练耗时 = `7313.3 s`（`2.03 h`，较 `mmmamba` 快 `3.1×`），峰值显存 = `7958.9 MiB`。
+- **精细诊断与保留决策（保留并作为主干演进基座）**：
+  1. 权重共享深度展开 + 可微 `PanBase` 彻底扭转了无增强小样本过拟合，仅用 `274k` 参数即实现大幅跨范式超越（且学到的 `PanBase` 三形态增益与分阶段 `eta_spec` 呈清晰物理规律，终阶 `eta_spec` 达 `0.46–0.91`）；
+  2. **定向瓶颈定位**：虽然 PSNR/SSIM/SAM/ERGAS 全部大幅领先，但空间高频相关性 **SCC (`0.9777` vs `mmmamba 0.9780`)** 与 **Q (`0.7875` vs `0.7887`)** 仍有提升空间；且在 Epoch 145 后（145→285 轮）仍存在轻微无增强过拟合（回落 `~0.11 dB`）。
+  3. 造成 SCC 偏弱的三大结构短板：① 缺少显式空间/PAN 数据一致性反投影梯度步 $R^T(e_{pan})$；② 小波高频门控为对 MS 盲视的正向 `Sigmoid`，无法针对植被 NIR 等波段与 PAN 的负相关性做有符号注入；③ `1/4×` 低频子带缺少全局 2D 空间长程交互（如 4 向 Mamba）。
+
+---
+
+### Exp 03 (`exp03_panbase_unfold_v2`) — 宏架构演进 v2（`PWU-Mamba`）：多窗口 `PanBase++` + 真原对偶双域 DC + MS-PAN 联合有符号小波注入 + `1/4×` 四向全局 Mamba
+- **模型文件**：`models/panbase_unfold_v2.py`
+- **相对 Exp 02 的四项定向升级**：
+  1. **多窗口 `PanBase++`**：融合 4 种物理细节形态（加性、Brovey、`3×3` 锐边局部回归、`7×7` 平滑局部回归）× 3 频段拉普拉斯金字塔（`48` 标量增益）+ 观测一致性投影；
+  2. **真原对偶（Primal-Dual）双物理数据一致性**：每阶段在光谱 DC 步后，新增显式空间/PAN 反投影梯度步 $z_2 = z_1 + \eta_{pan,lin}^{(k)} R^T(e_{pan}) + \eta_{pan,reg}^{(k)} (\beta_{hr} \odot e_{pan})$，直击 SCC 与高频边缘保真；
+  3. **MS-PAN 联合有符号内容自适应小波细节注入（`SignedWaveletInject`）**：在 `1/2×` 与 `1/4×` 小波方向高频子带 `(LH, HL, HH)` 上，基于 `[LL_ms, PAN_w]` 联合预测有符号调制 `(1 + tanh(γ))` 与有符号注入 `tanh(α)·PAN_w`，自然适配正/负波段相关性；
+  4. **`1/4×` 低频子带（`LL2`）融合原生 `lms` + 交替水平/垂直双向 Mamba（`mamba_ssm v2`）**：每展开阶段内 Block 0 水平双向扫描 + Block 2 垂直双向扫描，以 `1/16` 序列长度实现完整 4 向 2D 全局感受野与任意分辨率泛化。
+- **外部思想借鉴与许可**：同 Exp 02，并引入 `mamba-ssm` 双向选择性扫描（Apache-2.0 / Pan-Mamba, Inf. Fusion 2025）。
+- **复杂度与合规核验**：`Params = 664,130`（`< 1.5M`），`GFLOPs = 26.937`（含 `profile_models.py` 自动核算的融合 Mamba 扫描 `0.258 GFLOPs`）；通过 GPU `128×128 / 144×192 / 512×512` 任意分辨率检查。
+- **训练配方**：严格同口径 Stage 1 默认配方（`epochs=300`, `bs=4`, `AdamW(lr=4e-4, wd=1e-6)`, `Cosine(eta_min=1e-6)`, `clip=1.0`, `L1`, `seed=123`, `--augmentation none`）。
+- **状态**：运行中（预计 ~2.5 h）。
+
+#### Exp 03 实测结果与诊断（`exp03_panbase_unfold_v2`，`--augmentation none`，第 122 轮早停并正式评测 best ep 80）
+- **NewPan 正式 6 项指标（80 图，best epoch = `80`，`val_psnr_float = 42.5743 dB`，通过 `run.py evaluate --label ep80_earlystop` 实测）**：
+  - **PSNR**: `42.0852 dB` | **SSIM**: `0.9715` | **SAM**: `0.0218 rad` | **ERGAS**: `0.9163` | **SCC**: `0.9760` | **Q**: `0.7801`
+- **资源实测**：Params = `664,130`，GFLOPs = `26.937`，122 轮耗时 `3944.5 s`（`~31.9 s/ep`），峰值显存 = `9037.9 MiB`。
+- **核心发现与放弃决策（放弃 `1/4×` 全局 `BiMamba2D` 与重参数注入）**：
+  - 早期（Epoch 1–35）显著领先 `exp02`（Ep 1 `+0.41 dB`、Ep 20 `+0.21 dB`），证实 `PanBase++`、原对偶 PAN 反投影 DC 与有符号小波注入具备极强表征力；
+  - 但从 Epoch 80 至 120，`train_loss` 快速压至 `0.00440`，验证 `val_psnr` 单调下滑至 `42.40 dB`（落后 `exp02` `-0.32 dB` float / `-0.40 dB` NewPan），遂在第 122 轮果断早停并补测最佳权重以节省 95 分钟算力；
+  - **建立三点受控缩放律（WV2 760 图无增强）**：`exp01`（`1,427k`, `1/4× MDTA`）`41.70 dB`（best ep 35）< `exp03`（`664k`, `1/4× BiMamba2D`）`42.09 dB`（best ep 80）< `exp02`（`274k`, 严格平移等变 Haar 小波展开）**`42.48 dB`**（best ep 145）。这表明在无增强小样本条件下，`1/4×` 全局整图扫描/注意力模块会诱导整图布局记忆，而**严格平移等变 + 紧凑参数共享物理展开**才是最优泛化范式。
+
+---
+
+### Exp 04 (`exp04_pdw_unfold`) — 严格平移等变原对偶物理小波展开网络（`PDWUnfoldNet`）
+- **模型文件**：`models/pdw_unfold.py`
+- **受控设计（相对 Exp 02 保持 `K=4` 阶段与平移等变紧凑参数区，吸收 Exp 03 验证有效的物理升级并剥离过拟合源）**：
+  1. 彻底剥离 `1/4×` `BiMamba2D` 全局序列扫描，回归严格平移等变架构，并通过低秩瓶颈（`rank=20/16`）将有符号小波注入压缩至紧凑体量（总参数仅 **`385,782`**）；
+  2. 保留并精炼 4 项直击 Exp 02 短板的核心机制：① 多窗口 `PanBase++`（`3×3 + 7×7` 局部回归 + Brovey + 加性 × 3 频段）；② 真原对偶双物理 DC（`k=0` `eta_spec` 零初始化避免与 `PanBase` 投影对抗 + 显式空间/PAN 反投影 $R^T(e_{pan}) + \beta_{hr}\odot e_{pan}$）+ **终阶后软光谱一致性投影** `alpha_final`（释放终阶卷积专注空间边缘锐度以拉升 SCC/Q）；③ 紧凑 MS-PAN 联合有符号小波细节注入（`tanh` 支持正负相关性）；④ `1/4×` `LL2` 注入原生 `lms` 并改用严格平移等变的 `5×5` 大核深度卷积（`20×20` 有效感受野，仅 1.6k 参数）+ 多尺度（`3×3 / d=2`）门控前馈。
+- **复杂度与合规核验**：`Params = 385,782`（`< 1.5M`），`GFLOPs = 23.16`（纯 PyTorch 标准算子，无未统计重算子）；通过 GPU `128×128 / 144×192 / 512×512` 任意分辨率验证。
+- **训练配方**：严格同口径 Stage 1 默认配方（`epochs=300`, `bs=4`, `AdamW(lr=4e-4, wd=1e-6)`, `Cosine(eta_min=1e-6)`, `clip=1.0`, `L1`, `seed=123`, `--augmentation none`）。
+- **状态**：运行中（预计 ~2.2 h）。

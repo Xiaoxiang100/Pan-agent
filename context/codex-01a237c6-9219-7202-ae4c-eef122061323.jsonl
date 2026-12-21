@@ -1,0 +1,29 @@
+{"time": "2026-12-02T17:21:31.549Z", "role": "user", "text": "落实单卡要求。当前正式队列在跑、持整轮 .queue_gpu.lock，每阶段 c.call(gpu=True)+wait_gpu；不要重启/发信号/运行GPU作业/改冻结文件或破坏设计哈希。请在本轮目录增加受支持的短测/预检入口，复用正在运行的队列持有的同 inode flock，按截止等待并查 GPU，避免并行启动。已冻结/完成预检后不要再执行会覆写冻结产物的短测，防重复登记；RUNBOOK（先确认未冻结）改用安全入口并明确冻结内部脚本别直接调用。CPU-only 测试含当前 queue lock 忙与屏蔽任务，不占卡不留将来作业。记录证据和变更路径；无需重做实验。"}
+{"time": "2026-12-02T17:21:33.773Z", "role": "assistant", "text": "我先核对本轮队列、锁和冻结产物的位置，再添加安全入口。验证只跑 CPU 检查，正式队列继续运行。"}
+{"time": "2026-12-02T17:21:36.362Z", "role": "tool", "text": "exec"}
+{"time": "2026-12-02T17:21:42.708Z", "role": "tool", "text": "exec"}
+{"time": "2026-12-02T17:21:47.946Z", "role": "tool", "text": "exec"}
+{"time": "2026-12-02T17:21:54.808Z", "role": "tool", "text": "exec"}
+{"time": "2026-12-02T17:22:50.845Z", "role": "tool", "text": "exec"}
+{"time": "2026-12-02T17:23:22.489Z", "role": "assistant", "text": "确认了正式队列持有 `.queue_gpu.lock` 的 inode `69269722524221`。本轮已经冻结并登记，新入口会直接拦下短测和重复冻结，状态命令仍可查看这把锁是否忙。"}
+{"time": "2026-12-02T17:23:53.903Z", "role": "tool", "text": "exec"}
+{"time": "2026-12-02T17:24:34.821Z", "role": "tool", "text": "exec"}
+{"time": "2026-12-02T17:25:09.170Z", "role": "tool", "text": "exec"}
+{"time": "2026-12-02T17:25:16.829Z", "role": "tool", "text": "exec"}
+{"time": "2026-12-02T17:25:25.491Z", "role": "tool", "text": "exec"}
+{"time": "2026-12-02T17:25:47.606Z", "role": "tool", "text": "exec"}
+{"time": "2026-12-02T17:25:59.925Z", "role": "tool", "text": "exec"}
+{"time": "2026-12-02T17:26:05.009Z", "role": "assistant", "text": "9 项 CPU 测试已通过。现场检查也确认锁仍由正式队列持有，短测和冻结都在启动子进程前被拦下。我已核对原有文件哈希，正在把结果和复现命令记入本轮目录。"}
+{"time": "2026-12-02T17:26:22.542Z", "role": "tool", "text": "exec"}
+{"time": "2026-12-02T17:26:40.286Z", "role": "tool", "text": "exec"}
+{"time": "2026-12-02T17:26:48.032Z", "role": "tool", "text": "exec"}
+{"time": "2026-12-02T17:26:51.525Z", "role": "tool", "text": "exec"}
+{"time": "2026-12-02T17:27:06.467Z", "role": "tool", "text": "exec"}
+{"time": "2026-12-02T17:27:46.466Z", "role": "tool", "text": "exec"}
+{"time": "2026-12-02T17:27:54.690Z", "role": "tool", "text": "exec"}
+{"time": "2026-12-02T17:28:00.880Z", "role": "tool", "text": "exec"}
+{"time": "2026-12-02T17:28:22.495Z", "role": "tool", "text": "exec"}
+{"time": "2026-12-02T17:28:25.966Z", "role": "tool", "text": "exec"}
+{"time": "2026-12-02T17:28:38.063Z", "role": "tool", "text": "exec"}
+{"time": "2026-12-02T17:28:51.358Z", "role": "tool", "text": "exec"}
+{"time": "2026-12-02T17:29:03.509Z", "role": "assistant", "text": "单卡入口已落实。它复用正式队列持有的 `.queue_gpu.lock`，最多等到本轮截止，每个 GPU 阶段开始前都查卡。预检完成后会拦下重复短测，冻结或登记后也会拦下重复冻结。\n\n9 项 CPU 测试全部通过。首次锁状态测试遇到 `/tmp` 的 inode 差异，移到队列所在的 Ceph 文件系统后通过。现场确认正式队列仍持有 inode `69269722524221`，训练已推进到第 105/300 轮。短测和冻结入口均返回 `3`，启动了 0 个子进程。67 个原有文件的哈希一致，设计哈希保持原值。本次没有重启、发信号、占卡或留下待运行作业。\n\n从本轮目录复查：\n\n```bash\nCUDA_VISIBLE_DEVICES= ../../.wv2-env/bin/python -B safe_preflight.py status\nCUDA_VISIBLE_DEVICES= ../../.wv2-env/bin/python -B -m unittest -v test_safe_preflight\n```\n\n变更文件：[安全入口]([LONG_VALUE_REMOVED].py)、[CPU 测试]([LONG_VALUE_REMOVED].py)、[RUNBOOK]([LONG_VALUE_REMOVED].zh.md)、[验证记录]([LONG_VALUE_REMOVED].zh.md)。"}

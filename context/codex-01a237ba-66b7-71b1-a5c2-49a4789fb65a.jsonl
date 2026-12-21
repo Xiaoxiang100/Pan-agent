@@ -1,0 +1,36 @@
+{"time": "2026-12-02T17:08:14.335Z", "role": "user", "text": "在共享工作区直接实现、测试、测速并实际排队（tmux），负责本轮的所有实验代码与运行文件，写在 [LONG_VALUE_REMOVED] 下，不碰其他人文件及我的 ROUND_PLAN.zh.md、round_context.json。请先核验本子线程 turn_context Sol high 并把路径/模型发我。在主线程 01a237b8-9387-76c1-8181-22eb3cbf5e3f、专用 /tmp/isowave-codex-0-ehni731e/app.sock 进行 thread/read 验证；退出回调显式传这两项且至多一次，保留 tmux。Unix 起止 1796231141–1796267141，现在~17962313xx。先查队列 GPU 截止。\n计划：用用户 conv_baseline.py 的普通 32 通道 HIN 卷积双塔、原有全部卷积块/5 ConvFuse/Refine+nearest MS 残差；不是 IsoWave。S=普通；A=在MS提取后/五融合前串入完整五尺度U（金字塔下/中/上、每级MS+PAN条件、上采样skip及上行真实 [MS LL,PAN H,D,V] 注入）；P=A但仅把两组原始条件在图内高宽各循环半幅，保持MS/PAN双塔和skip不移，处理顺序一致，条件值分布和网络相同。源文件是给定的两个baseline，读真实 forward，尽量忠实复用含 attention、交叉注入、skip、db1 系数/插值次序等，单模型≤1.5M、零KAN；必要时只轻量化U宽度/每级重复次数，记录原版/实测参数与所有差别，优先保住共同主干与全部5尺度。训练/小波/GPU移植做一致性核验；检查公共权重、A/P同初始化、执行顺序/skip/正确错位、梯度、独立样本增强流。复用上一轮成熟训练/正式与局部评分、callback框架，禁止误用上轮模型或GF2。全标签，种子123,124，从头，三臂同配方同一终点；预跑原始真实batch大小和反向，实测速率算六组完整轮数/评测余量，再冻结唯一终点，最多300轮，不用测试反馈调参。必要时短程，学习率配方/周期明确；评固定终点不要选最高。正式 WV2 NewPan完整同80，无TTA无输出修正；冻结报告两对逐种子A−S/A−P。整图每对每种子均值>=+0.05 dB 且逐图配对重抽95%下界>0才判该对通过；局部每对每种子原始浮点64尺度NIR反向双强三向系数MSE的相对下降>=3%、图级配对95%下界>0；沿用上轮mask/aggregation/bootstrap约定，报告图/点数、SAM和ERGAS、其余只作诊断。两种子均须过，分开机制、整图、整模块/真实位置解读。GF2沿用原准入（正式>42.5，核对项目原细则；不在本轮预算外启动）；优先完整 WV2 六组评测归档。封存端点判据/数据/初值/时间及hash后开跑。回报实际启动、队列、进程/首个有效训练证据、回调注册，或具体阻塞。期间可发主要阶段进度，不要等待10小时再回复。"}
+{"time": "2026-12-02T17:08:16.943Z", "role": "assistant", "text": "我先核验本线程模型、主线程回调连接和 GPU 队列，再读取两个原始模型和上一轮训练代码。所有新文件都会放在你指定的目录里。"}
+{"time": "2026-12-02T17:08:22.524Z", "role": "tool", "text": "exec"}
+{"time": "2026-12-02T17:08:32.527Z", "role": "tool", "text": "exec"}
+{"time": "2026-12-02T17:08:41.202Z", "role": "tool", "text": "exec"}
+{"time": "2026-12-02T17:08:48.906Z", "role": "tool", "text": "exec"}
+{"time": "2026-12-02T17:08:54.569Z", "role": "assistant", "text": "本子线程的 `turn_context` 已确认是 `gpt-6.2-sol`、`high`。[子线程记录](/m2v_intern/gaozhenkun/gaozhenkun/.[LONG_VALUE_REMOVED].jsonl)\n\n专用 socket 的 `thread/read` 返回了指定主线程 `01a237b8-9387-76c1-8181-22eb3cbf5e3f`，其 `turn_context` 是 Astra High。上一轮六组已结束，唯一一张 A800 当前空闲。本轮按单卡串行，硬截止 Unix `1796267141`。"}
+{"time": "2026-12-02T17:09:01.729Z", "role": "tool", "text": "exec"}
+{"time": "2026-12-02T17:09:03.685Z", "role": "tool", "text": "exec"}
+{"time": "2026-12-02T17:09:11.153Z", "role": "tool", "text": "exec"}
+{"time": "2026-12-02T17:09:34.205Z", "role": "tool", "text": "exec"}
+{"time": "2026-12-02T17:09:42.898Z", "role": "tool", "text": "exec"}
+{"time": "2026-12-02T17:10:26.125Z", "role": "tool", "text": "exec"}
+{"time": "2026-12-02T17:10:51.381Z", "role": "tool", "text": "exec"}
+{"time": "2026-12-02T17:10:59.292Z", "role": "tool", "text": "exec"}
+{"time": "2026-12-02T17:11:02.252Z", "role": "tool", "text": "exec"}
+{"time": "2026-12-02T17:12:08.554Z", "role": "tool", "text": "exec"}
+{"time": "2026-12-02T17:12:17.983Z", "role": "tool", "text": "exec"}
+{"time": "2026-12-02T17:12:30.186Z", "role": "assistant", "text": "普通组保留了原样的 32 通道卷积主干。A、P 都保留五尺度和两侧注入，U 内部缩到 `32/24/24/24/32` 通道，每级下行 1 块、上行 2 块。原尺寸加主干约 1521 万参数，精简后约 139 万。真实 batch 的测速已在 tmux 排队。"}
+{"time": "2026-12-02T17:13:33.037Z", "role": "tool", "text": "exec"}
+{"time": "2026-12-02T17:13:51.958Z", "role": "tool", "text": "exec"}
+{"time": "2026-12-02T17:14:12.653Z", "role": "tool", "text": "exec"}
+{"time": "2026-12-02T17:14:51.387Z", "role": "tool", "text": "exec"}
+{"time": "2026-12-02T17:15:45.035Z", "role": "tool", "text": "exec"}
+{"time": "2026-12-02T17:16:13.037Z", "role": "assistant", "text": "六组真实 batch 都跑完了 190 次前向、反向和优化。测速约为 S 每轮 6.5–15.3 秒、A/P 每轮 18.2–19.7 秒。原卷积前向逐值一致，GPU 小波、五尺度跳连、错位和增强检查都通过了。现在把这些实测结果和评测余量写进冻结记录。"}
+{"time": "2026-12-02T17:16:14.245Z", "role": "tool", "text": "exec"}
+{"time": "2026-12-02T17:17:24.161Z", "role": "tool", "text": "exec"}
+{"time": "2026-12-02T17:17:37.400Z", "role": "tool", "text": "exec"}
+{"time": "2026-12-02T17:17:42.686Z", "role": "tool", "text": "exec"}
+{"time": "2026-12-02T17:18:10.479Z", "role": "tool", "text": "exec"}
+{"time": "2026-12-02T17:18:25.557Z", "role": "assistant", "text": "正式队列已启动，`123_S` 完成了第 1 轮，平均 L1 为 `0.03210905`。六组共同固定在 300 轮，预算已留出 25 分钟做正式评测和归档。一次性退出回调已登记，我再核对落盘权重和进程状态。"}
+{"time": "2026-12-02T17:18:49.886Z", "role": "tool", "text": "exec"}
+{"time": "2026-12-02T17:19:05.657Z", "role": "tool", "text": "exec"}
+{"time": "2026-12-02T17:19:25.330Z", "role": "tool", "text": "exec"}
+{"time": "2026-12-02T17:19:37.274Z", "role": "tool", "text": "exec"}
+{"time": "2026-12-02T17:19:57.838Z", "role": "assistant", "text": "已在单张 A800 上启动正式 WV2 队列。`123_S` 已完成第 15 轮，平均训练 L1 为 `0.00699104`。第 10 轮的恢复权重已读回核验，包含 1,900 次优化更新。队列当前失败记录为 0。[训练日志]([LONG_VALUE_REMOVED].log) · [队列状态]([LONG_VALUE_REMOVED].json)\n\n六组按 `123_S → 123_A → 123_P → 124_S → 124_P → 124_A` 串行。每组从头训练 **300 轮、57,000 步**，用全部 760 对训练图，每批 4 对。学习率用 300 轮 cosine 从 `4e-4` 降至 `1e-6`。真实测速为 S 每轮 6.5–15.3 秒、A/P 每轮 18.2–19.7 秒。含 25 分钟评测和归档余量，保守估计 9 小时 32 分，硬截止 Unix `1796267141`。[冻结设计和哈希]([LONG_VALUE_REMOVED].json)\n\nS 保留原 32 通道卷积，652,044 参数。A/P 保留完整五尺度 U、跳连和两侧条件注入，U 宽度缩为 `32/24/24/24/32`，每尺度下行 1 块、上行 2 块，各 1,387,306 参数。P 在两组完整条件网格上各循环半幅。原卷积前向、原尺寸 U 的 CPU 参考前向、db1 系数、GPU 移植、公共初值、梯度、错位和增强流均已核验，NewPan 导出检查通过。[结构检查]([LONG_VALUE_REMOVED].json) · [变更文件和复现命令]([LONG_VALUE_REMOVED].zh.md)\n\n本子线程 `turn_context` 为 `gpt-6.2-sol`、`high`。[子线程记录](/m2v_intern/gaozhenkun/gaozhenkun/.[LONG_VALUE_REMOVED].jsonl)  \n专用 socket `/tmp/isowave-codex-0-ehni731e/app.sock` 已用 `thread/read` 验证主线程 `01a237b8-9387-76c1-8181-22eb3cbf5e3f`。队列 PID `3586204`，一次性退出回调监控 PID `3586209`，tmux 窗口保留。[回调登记]([LONG_VALUE_REMOVED].json)\n\n```bash\ntmux attach -t isowave-full-u-20261203:full-u-wv2-queue\n```\n\n六组正式 NewPan 80 图评分、两种子的 A−S / A−P 判定和退出回调送达均待队列完成。GF2 仅按正式 WV2 PSNR **严格大于 42.5 dB** 登记准入。"}
